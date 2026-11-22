@@ -23,11 +23,11 @@ export const AiPlatformEnum = {
   STABILITYAI: 'STABILITYAI', // Stability AI
   MIDJOURNEY: 'MIDJOURNEY', // Midjourney
   SUNO: 'SUNO', // Suno AI
-  // TODO DONE @AI：希望整合到腾讯、百度、豆包？你感觉我要不要修改下标志？YI_YAN 改成百度，它其实是文心一言（然后相关的包名都改了）tencent（已合并：平台标识改为 TENCENT、BAIDU、BYTEDANCE，文字识别按模型类型区分；包名、类名未改）
   TENCENT: 'TENCENT', // 腾讯
-  // TODO DONE @AI：这个也是噢，它其实是百度；（已并入上面的 BAIDU）
-  // TODO DONE @AI：火山引擎的包，字节？bytedance？这样就整体统一了。当然，讯飞那也要改；（已改为 BYTEDANCE；讯飞改为 IFLYTEK）
-  BYTEDANCE: 'BYTEDANCE' // 字节
+  BYTEDANCE: 'BYTEDANCE', // 字节
+  MINIMAX: 'MINIMAX', // MiniMax
+  KLING: 'KLING', // 可灵
+  GEMINI: 'GEMINI' // 谷歌 Gemini（视频生成为 Vertex AI Veo）
 }
 
 export const AiModelTypeEnum = {
@@ -38,7 +38,8 @@ export const AiModelTypeEnum = {
   EMBEDDING: 5, // 向量
   RERANK: 6, // 重排
   MUSIC: 7, // 音乐
-  OCR: 8 // 文字识别
+  OCR: 8, // 文字识别
+  ASR: 9 // 语音识别
 }
 
 /**
@@ -49,7 +50,13 @@ export const AiOcrStatusEnum = {
   FAIL: 30 // 识别失败
 }
 
-export const AiOcrTextMaxLength = 100000 // 文字识别修订文本的长度上限，与后端一致
+/**
+ * AI 语音识别状态的枚举，与后端 AiAsrStatusEnum 一致
+ */
+export const AiAsrStatusEnum = {
+  SUCCESS: 20, // 识别成功
+  FAIL: 30 // 识别失败
+}
 
 /**
  * AI 聊天消息类型的枚举
@@ -122,6 +129,133 @@ export const isAiMusicRunning = (status?: number) =>
   status === AiMusicStatusEnum.SAVING
 
 /**
+ * AI 视频状态的枚举，与后端 AiVideoStatusEnum 一致
+ */
+export const AiVideoStatusEnum = {
+  PENDING: 10, // 待处理
+  IN_PROGRESS: 20, // 生成中
+  SAVING: 30, // 转存中
+  SUCCESS: 40, // 已完成
+  FAIL: 50 // 已失败
+}
+
+/** AI 视频是否未结束：待处理、生成中、转存中 */
+export const isAiVideoRunning = (status?: number) =>
+  status === AiVideoStatusEnum.PENDING ||
+  status === AiVideoStatusEnum.IN_PROGRESS ||
+  status === AiVideoStatusEnum.SAVING
+
+/**
+ * AI 视频创作类型的枚举，与后端 AiVideoTypeEnum 一致
+ */
+export const AiVideoTypeEnum = {
+  GENERATE: 1, // 视频生成
+  AVATAR: 2, // 数字人口播
+  MOTION: 3 // 动作模仿
+}
+
+/**
+ * AI 视频生成方式的枚举，与后端 AiVideoModeEnum 一致
+ */
+export const AiVideoModeEnum = {
+  TEXT: 'text', // 文生视频
+  IMAGE: 'image', // 图生视频
+  FIRST_LAST: 'first_last', // 首尾帧
+  REFERENCE: 'reference' // 参考生视频
+}
+
+/** AI 视频生成方式的选项：创作面板使用的短名称 */
+export const AiVideoModeOptions = [
+  { label: '文生', value: AiVideoModeEnum.TEXT },
+  { label: '图生', value: AiVideoModeEnum.IMAGE },
+  { label: '首尾帧', value: AiVideoModeEnum.FIRST_LAST },
+  { label: '参考', value: AiVideoModeEnum.REFERENCE }
+]
+
+/** AI 视频生成模式（quality）的选项：可灵旧版接口 */
+export const AiVideoQualityOptions = [
+  { label: '标准', value: 'std' },
+  { label: '高品质', value: 'pro' }
+]
+
+/** AI 视频提示词扩写（promptExpansionMode）的选项：MiniMax H3 */
+export const AiVideoPromptExpansionModeOptions = [
+  { label: '关闭', value: 'disabled' },
+  { label: '均衡', value: 'balanced' },
+  { label: '质量', value: 'quality' }
+]
+
+/** AI 视频镜头类型（shotType）的选项：通义万相 */
+export const AiVideoShotTypeOptions = [
+  { label: '单镜头', value: 'single' },
+  { label: '多镜头', value: 'multi' }
+]
+
+/**
+ * AI 短剧生成状态的枚举：角色形象、场景、视觉资产、镜头视频、成片共用；为空表示未生成
+ */
+export const AiDramaStatusEnum = {
+  PENDING: 10, // 待处理
+  IN_PROGRESS: 20, // 生成中
+  SAVING: 30, // 转存中
+  SUCCESS: 40, // 已完成
+  FAIL: 50 // 已失败
+}
+
+/** AI 短剧是否生成中：待处理、生成中、转存中 */
+export const isAiDramaRunning = (status?: number) =>
+  status === AiDramaStatusEnum.PENDING ||
+  status === AiDramaStatusEnum.IN_PROGRESS ||
+  status === AiDramaStatusEnum.SAVING
+
+/**
+ * AI 短剧工作台步骤的枚举：只在前端使用，不保存到项目
+ */
+export const AiDramaStepEnum = {
+  IDEA: 1, // 故事想法
+  SCRIPT: 2, // 剧本审阅
+  ASSET: 3, // 资产配置
+  STORYBOARD: 4 // 分镜与成片
+}
+
+/**
+ * AI 短剧项目状态的枚举
+ */
+export const AiDramaProjectStatusEnum = {
+  DRAFT: 10, // 草稿
+  SCRIPT_CHANGED: 20, // 剧本已修改：需要重新分析资产、拆分分镜
+  STORYBOARD_READY: 30 // 分镜已就绪
+}
+
+/**
+ * AI 短剧画风的枚举
+ */
+export const AiDramaStyleEnum = {
+  SCRIPT_TONE: 1 // 随剧本基调
+}
+
+/**
+ * AI 短剧音频类型的枚举
+ */
+export const AiDramaAudioTypeEnum = {
+  SAMPLE: 1, // 角色样音
+  NARRATION: 2, // 旁白
+  DIALOGUE: 3, // 对白
+  BGM: 4, // 配乐
+  REFERENCE: 5 // 参考音频
+}
+
+/**
+ * AI 短剧视觉资产类型的枚举
+ */
+export const AiDramaVisualAssetKindEnum = {
+  PROP: 1, // 道具
+  SHOT_FRAME: 2, // 关键帧
+  ARCHIVED_PROP: 3, // 道具的历史版本
+  ARCHIVED_SHOT_FRAME: 4 // 关键帧的历史版本
+}
+
+/**
  * AI 音乐生成模式的枚举
  */
 export const AiMusicGenerateModeEnum = {
@@ -147,6 +281,14 @@ export const AiPptStatusEnum = {
 export const AiPptModeEnum = {
   DETAILED: 1, // 详细演示文稿
   SLIDES: 2 // 演示用幻灯片
+}
+
+/**
+ * AI 技能文件类型的枚举
+ */
+export const AiSkillFileTypeEnum = {
+  DIRECTORY: 1, // 目录
+  FILE: 2 // 文件
 }
 
 /**
