@@ -19,6 +19,12 @@ const materialId = computed({
 
 const materialList = ref<ImChannelMaterialRespVO[]>([])
 
+/** 格式化选中值 */
+function format(value?: number) {
+  const id = arguments.length > 0 ? value : props.modelValue
+  return materialList.value.find((item) => item.id === id)?.title ?? ''
+}
+
 watch(
   () => props.channelId,
   async (id) => {
@@ -27,10 +33,13 @@ watch(
   },
   { immediate: true }
 )
+
+/** 供父组件获取选项的显示文本 */
+defineExpose({ format })
 </script>
 
 <template>
-  <el-select v-model="materialId" :disabled="!channelId" class="!w-full">
-    <el-option v-for="m in materialList" :key="m.id" :label="m.title" :value="m.id" />
-  </el-select>
+  <ElSelect v-model="materialId" :disabled="!channelId" class="!w-full">
+    <ElOption v-for="m in materialList" :key="m.id" :label="m.title" :value="m.id" />
+  </ElSelect>
 </template>

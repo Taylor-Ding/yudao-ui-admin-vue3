@@ -61,16 +61,28 @@ function handleChange(val: number | number[] | undefined) {
   emit('change', item)
 }
 
+/** 格式化选中值 */
+function format(value?: number | number[]) {
+  const ids = arguments.length > 0 ? value : props.modelValue
+  return (Array.isArray(ids) ? ids : [ids])
+    .map((id) => allList.value.find((item) => item.id === id)?.name)
+    .filter(Boolean)
+    .join('、')
+}
+
 /** 初始化 */
 onMounted(async () => {
   // 加载角色精简列表
   allList.value = await getSimpleRoleList()
   filteredList.value = allList.value
 })
+
+/** 供父组件获取选项的显示文本 */
+defineExpose({ format })
 </script>
 
 <template>
-  <el-select
+  <ElSelect
     v-model="selectValue"
     :placeholder="placeholder"
     :disabled="disabled"
@@ -83,13 +95,13 @@ onMounted(async () => {
     class="!w-1/1"
     @change="handleChange"
   >
-    <el-option v-for="item in filteredList" :key="item.id" :label="item.name" :value="item.id">
+    <ElOption v-for="item in filteredList" :key="item.id" :label="item.name" :value="item.id">
       <div class="flex items-center gap-8px">
         <span>{{ item.name }}</span>
-        <el-tag v-if="item.code" size="small" type="info" class="ml-4px">
+        <ElTag v-if="item.code" size="small" type="info" class="ml-4px">
           {{ item.code }}
-        </el-tag>
+        </ElTag>
       </div>
-    </el-option>
-  </el-select>
+    </ElOption>
+  </ElSelect>
 </template>

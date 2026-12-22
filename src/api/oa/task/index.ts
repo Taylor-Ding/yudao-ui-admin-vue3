@@ -1,5 +1,6 @@
 import request from '@/config/axios'
 
+/** OA 任务接收人 Response VO */
 export interface OaTaskReceiverRespVO {
   id: number // 编号
   userId: number // 接收人用户编号
@@ -9,6 +10,7 @@ export interface OaTaskReceiverRespVO {
   updateTime: Date // 更新时间
 }
 
+/** OA 任务反馈日志 Response VO */
 export interface OaTaskLogRespVO {
   id: number // 编号
   userId: number // 反馈人用户编号
@@ -18,6 +20,7 @@ export interface OaTaskLogRespVO {
   createTime: Date // 反馈时间
 }
 
+/** OA 任务 Response VO */
 export interface OaTaskRespVO {
   id?: number // 任务编号
   publisherUserId?: number // 发布人用户编号
@@ -41,7 +44,7 @@ export interface OaTaskRespVO {
   updateTime?: Date // 修改时间
 }
 
-// OA 任务新增/修改 Request VO
+/** OA 任务新增/修改 Request VO */
 export interface OaTaskSaveReqVO {
   id?: number // 任务编号
   type: number // 任务类型
@@ -56,6 +59,7 @@ export interface OaTaskSaveReqVO {
   receiverUserIds: number[] // 接收人用户编号列表
 }
 
+/** OA 任务反馈新增 Request VO */
 export interface OaTaskFeedbackReqVO {
   taskId: number // 任务编号
   publisher: boolean // 是否从发布管理反馈
@@ -63,6 +67,7 @@ export interface OaTaskFeedbackReqVO {
   content?: string // 反馈内容
 }
 
+/** OA 任务完成排行 Response VO */
 export interface OaTaskRankingRespVO {
   userId: number // 用户编号
   userName?: string // 用户昵称
@@ -99,7 +104,7 @@ export const createTask = (data: OaTaskSaveReqVO) => {
   return request.post<number>({ url: '/oa/task/create', data })
 }
 
-/** 修改任务 */
+/** 更新任务 */
 export const updateTask = (data: OaTaskSaveReqVO) => {
   return request.put<boolean>({ url: '/oa/task/update', data })
 }

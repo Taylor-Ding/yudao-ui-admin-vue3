@@ -6,10 +6,10 @@ import type { IotDeviceSaveReqVO } from '@/api/iot/device/device'
 import type { IotProductRespVO } from '@/api/iot/product/product'
 
 import { createDevice, getDevice, updateDevice } from '@/api/iot/device/device'
-import { getSimpleDeviceGroupList } from '@/api/iot/device/group'
 import { getSimpleProductList } from '@/api/iot/product/product'
 import { MapDialog } from '@/components/map'
 import { ImageUpload } from '@/components/upload'
+import { DeviceGroupSelect } from '@/views/iot/device/group/components'
 
 defineOptions({ name: 'IoTDeviceForm' })
 const emit = defineEmits<{ success: [] }>()
@@ -40,7 +40,7 @@ const formData = ref<
 })
 
 const formRules = reactive({
-  productId: [{ required: true, message: '产品不能为空', trigger: 'blur' }],
+  productId: [{ required: true, message: '产品不能为空', trigger: 'change' }],
   deviceName: [
     { required: true, message: 'DeviceName 不能为空', trigger: 'blur' },
     {
@@ -121,7 +121,6 @@ const formRules = reactive({
 const formRef = ref<FormInstance>()
 const mapDialogRef = ref<InstanceType<typeof MapDialog>>()
 const products = ref<IotProductRespVO[]>([])
-const deviceGroups = ref<any[]>([])
 
 /** 打开表单 */
 async function open(id?: number) {
@@ -140,9 +139,8 @@ async function open(id?: number) {
     }
   }
 
-  // 加载产品和设备分组选项
+  // 加载产品选项
   products.value = await getSimpleProductList()
-  deviceGroups.value = await getSimpleDeviceGroupList()
 }
 
 /** 提交表单 */
@@ -223,75 +221,68 @@ defineExpose({ open })
 
 <template>
   <Dialog :title="title" v-model="dialogVisible">
-    <el-form
+    <ElForm
       ref="formRef"
       :model="formData"
       :rules="formRules"
       label-width="100px"
       v-loading="formLoading"
     >
-      <el-form-item label="产品" prop="productId">
-        <el-select
+      <ElFormItem label="产品" prop="productId">
+        <ElSelect
           v-model="formData.productId"
           placeholder="请选择产品"
           :disabled="!!formData.id"
           clearable
           @change="handleProductChange"
         >
-          <el-option
+          <ElOption
             v-for="product in products"
             :key="product.id"
             :label="product.name"
             :value="product.id"
           />
-        </el-select>
-      </el-form-item>
-      <el-form-item label="DeviceName" prop="deviceName">
-        <el-input
+        </ElSelect>
+      </ElFormItem>
+      <ElFormItem label="DeviceName" prop="deviceName">
+        <ElInput
           v-model="formData.deviceName"
           placeholder="请输入 DeviceName"
           :disabled="!!formData.id"
         />
-      </el-form-item>
+      </ElFormItem>
 
-      <el-collapse>
-        <el-collapse-item title="更多配置">
-          <el-form-item label="备注名称" prop="nickname">
-            <el-input v-model="formData.nickname" placeholder="请输入备注名称" />
-          </el-form-item>
-          <el-form-item label="设备图片" prop="picUrl">
+      <ElCollapse>
+        <ElCollapseItem title="更多配置">
+          <ElFormItem label="备注名称" prop="nickname">
+            <ElInput v-model="formData.nickname" placeholder="请输入备注名称" />
+          </ElFormItem>
+          <ElFormItem label="设备图片" prop="picUrl">
             <ImageUpload v-model="formData.picUrl" :height="'120px'" :width="'120px'" />
-          </el-form-item>
-          <el-form-item label="设备分组" prop="groupIds">
-            <el-select v-model="formData.groupIds" placeholder="请选择设备分组" multiple clearable>
-              <el-option
-                v-for="group in deviceGroups"
-                :key="group.id"
-                :label="group.name"
-                :value="group.id"
-              />
-            </el-select>
-          </el-form-item>
-          <el-form-item label="设备序列号" prop="serialNumber">
-            <el-input v-model="formData.serialNumber" placeholder="请输入设备序列号" />
-          </el-form-item>
-          <el-form-item label="设备位置" prop="longitude">
+          </ElFormItem>
+          <ElFormItem label="设备分组" prop="groupIds">
+            <DeviceGroupSelect v-model="formData.groupIds" multiple clearable />
+          </ElFormItem>
+          <ElFormItem label="设备序列号" prop="serialNumber">
+            <ElInput v-model="formData.serialNumber" placeholder="请输入设备序列号" />
+          </ElFormItem>
+          <ElFormItem label="设备位置" prop="longitude">
             <div class="flex items-center gap-2 w-full">
-              <el-input v-model="formData.longitude" placeholder="经度" class="flex-1">
+              <ElInput v-model="formData.longitude" placeholder="经度" class="flex-1">
                 <template #prepend>经度</template>
-              </el-input>
-              <el-input v-model="formData.latitude" placeholder="纬度" class="flex-1">
+              </ElInput>
+              <ElInput v-model="formData.latitude" placeholder="纬度" class="flex-1">
                 <template #prepend>纬度</template>
-              </el-input>
-              <el-button type="primary" @click="openMapDialog">坐标拾取</el-button>
+              </ElInput>
+              <ElButton type="primary" @click="openMapDialog">坐标拾取</ElButton>
             </div>
-          </el-form-item>
-        </el-collapse-item>
-      </el-collapse>
-    </el-form>
+          </ElFormItem>
+        </ElCollapseItem>
+      </ElCollapse>
+    </ElForm>
     <template #footer>
-      <el-button @click="submitForm" type="primary" :disabled="formLoading">确 定</el-button>
-      <el-button @click="dialogVisible = false">取 消</el-button>
+      <ElButton @click="submitForm" type="primary" :disabled="formLoading">确 定</ElButton>
+      <ElButton @click="dialogVisible = false">取 消</ElButton>
     </template>
   </Dialog>
   <!-- 地图选择弹窗 -->

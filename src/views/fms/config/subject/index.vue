@@ -66,10 +66,12 @@ async function handleDelete(row: FmsSubjectRespVO) {
   }
   try {
     await message.delConfirm(`确认删除科目“${row.code} ${row.name}”吗？`)
-    await deleteSubjectList(accountSetId.value, [row.id])
-    message.success(t('common.delSuccess'))
-    await handleRefresh()
-  } catch {}
+  } catch {
+    return
+  }
+  await deleteSubjectList(accountSetId.value, [row.id])
+  message.success(t('common.delSuccess'))
+  await handleRefresh()
 }
 
 /** 修改科目状态 */
@@ -77,21 +79,22 @@ async function handleStatusChange(row: FmsSubjectRespVO) {
   if (!accountSetId.value || row.status === undefined) {
     return
   }
+  const text = row.status === FMS_SUBJECT_STATUS.ENABLED ? '启用' : '禁用'
   try {
-    const text = row.status === FMS_SUBJECT_STATUS.ENABLED ? '启用' : '禁用'
     await message.confirm(`确认要${text}“${row.code} ${row.name}”科目吗？`)
     await updateSubjectStatus({
       accountSetId: accountSetId.value,
       ids: [row.id],
       status: row.status
     })
-    await handleRefresh()
   } catch {
     row.status =
       row.status === FMS_SUBJECT_STATUS.ENABLED
         ? FMS_SUBJECT_STATUS.DISABLED
         : FMS_SUBJECT_STATUS.ENABLED
+    return
   }
+  await handleRefresh()
 }
 
 /** 批量修改科目状态 */
@@ -102,7 +105,11 @@ async function handleBatchStatus(status: number) {
   const text = status === FMS_SUBJECT_STATUS.ENABLED ? '启用' : '禁用'
   try {
     await message.confirm(`确认要${text}选中的 ${selectedRows.value.length} 个科目吗？`)
-    batchLoading.value = true
+  } catch {
+    return
+  }
+  batchLoading.value = true
+  try {
     await updateSubjectStatus({
       accountSetId: accountSetId.value,
       ids: selectedRows.value.map((item) => item.id),
@@ -110,7 +117,6 @@ async function handleBatchStatus(status: number) {
     })
     message.success(t('common.updateSuccess'))
     await handleRefresh()
-  } catch {
   } finally {
     batchLoading.value = false
   }
@@ -128,14 +134,18 @@ async function handleDeleteBatch() {
   }
   try {
     await message.delConfirm(`确认删除选中的 ${selectedRows.value.length} 个科目吗？`)
-    batchLoading.value = true
+  } catch {
+    return
+  }
+  batchLoading.value = true
+  try {
     await deleteSubjectList(
       accountSetId.value,
       selectedRows.value.map((item) => item.id)
     )
+    selectedRows.value = []
     message.success(t('common.delSuccess'))
     await handleRefresh()
-  } catch {
   } finally {
     batchLoading.value = false
   }
@@ -171,10 +181,13 @@ async function handleExport() {
   }
   try {
     await message.exportConfirm()
-    exportLoading.value = true
+  } catch {
+    return
+  }
+  exportLoading.value = true
+  try {
     const data = await exportSubject({ accountSetId: accountSetId.value, type: subjectType.value })
     download.excel(data, '科目设置.xlsx')
-  } catch {
   } finally {
     exportLoading.value = false
   }
@@ -211,19 +224,19 @@ onMounted(handleRefresh)
   />
   <!-- 搜索工作栏 -->
   <ContentWrap>
-    <el-form class="-mb-15px" :inline="true" label-width="68px">
-      <el-form-item label="科目类别">
-        <el-select v-model="subjectType" class="!w-240px">
-          <el-option
+    <ElForm class="-mb-15px" :inline="true" label-width="68px">
+      <ElFormItem label="科目类别">
+        <ElSelect v-model="subjectType" class="!w-240px">
+          <ElOption
             v-for="item in subjectTypeOptions"
             :key="item.value"
             :label="item.label"
             :value="item.value"
           />
-        </el-select>
-      </el-form-item>
-      <el-form-item>
-        <el-button
+        </ElSelect>
+      </ElFormItem>
+      <ElFormItem>
+        <ElButton
           v-hasPermi="['fms:config:subject:create']"
           plain
           type="primary"
@@ -231,8 +244,8 @@ onMounted(handleRefresh)
           v-if="fmsStore.isAccountSetWritable"
         >
           <Icon class="mr-5px" icon="ep:plus" />新增
-        </el-button>
-        <el-button
+        </ElButton>
+        <ElButton
           v-hasPermi="['fms:config:subject:import']"
           plain
           type="warning"
@@ -240,8 +253,8 @@ onMounted(handleRefresh)
           v-if="fmsStore.isAccountSetWritable"
         >
           <Icon class="mr-5px" icon="ep:upload" />导入
-        </el-button>
-        <el-button
+        </ElButton>
+        <ElButton
           v-hasPermi="['fms:config:subject:export']"
           :loading="exportLoading"
           plain
@@ -249,8 +262,8 @@ onMounted(handleRefresh)
           @click="handleExport"
         >
           <Icon class="mr-5px" icon="ep:download" />导出
-        </el-button>
-        <el-dropdown
+        </ElButton>
+        <ElDropdown
           v-if="
             fmsStore.isAccountSetWritable &&
             (checkPermi(['fms:config:subject:update']) || checkPermi(['fms:config:subject:delete']))
@@ -259,35 +272,35 @@ onMounted(handleRefresh)
           class="ml-12px"
           @command="handleBatchCommand"
         >
-          <el-button :disabled="selectedRows.length === 0" :loading="batchLoading" plain>
+          <ElButton :disabled="selectedRows.length === 0" :loading="batchLoading" plain>
             <Icon class="mr-5px" icon="ep:operation" />批量操作
             <Icon class="ml-5px" icon="ep:arrow-down" />
-          </el-button>
+          </ElButton>
           <template #dropdown>
-            <el-dropdown-menu>
-              <el-dropdown-item v-if="checkPermi(['fms:config:subject:update'])" command="enable">
+            <ElDropdownMenu>
+              <ElDropdownItem v-if="checkPermi(['fms:config:subject:update'])" command="enable">
                 批量启用
-              </el-dropdown-item>
-              <el-dropdown-item v-if="checkPermi(['fms:config:subject:update'])" command="disable">
+              </ElDropdownItem>
+              <ElDropdownItem v-if="checkPermi(['fms:config:subject:update'])" command="disable">
                 批量禁用
-              </el-dropdown-item>
-              <el-dropdown-item
+              </ElDropdownItem>
+              <ElDropdownItem
                 v-if="checkPermi(['fms:config:subject:delete'])"
                 command="delete"
                 divided
               >
                 批量删除
-              </el-dropdown-item>
-            </el-dropdown-menu>
+              </ElDropdownItem>
+            </ElDropdownMenu>
           </template>
-        </el-dropdown>
-      </el-form-item>
-    </el-form>
+        </ElDropdown>
+      </ElFormItem>
+    </ElForm>
   </ContentWrap>
 
   <!-- 列表 -->
   <ContentWrap>
-    <el-table
+    <ElTable
       v-loading="loading"
       :data="list"
       :tree-props="{ children: 'children' }"
@@ -297,43 +310,43 @@ onMounted(handleRefresh)
       stripe
       @selection-change="handleSelectionChange"
     >
-      <el-table-column v-if="fmsStore.isAccountSetWritable" type="selection" width="48" />
-      <el-table-column label="编码" min-width="130" prop="code" />
-      <el-table-column label="名称" min-width="190" prop="name" show-overflow-tooltip />
-      <el-table-column label="类别" min-width="120">
+      <ElTableColumn v-if="fmsStore.isAccountSetWritable" type="selection" width="48" />
+      <ElTableColumn label="编码" min-width="130" prop="code" />
+      <ElTableColumn label="名称" min-width="190" prop="name" show-overflow-tooltip />
+      <ElTableColumn label="类别" min-width="120">
         <template #default="scope">
           <dict-tag
             :type="DICT_TYPE.FMS_SUBJECT_CATEGORY"
             :value="`${scope.row.type}-${scope.row.category}`"
           />
         </template>
-      </el-table-column>
-      <el-table-column align="center" label="余额方向" width="90">
+      </ElTableColumn>
+      <ElTableColumn align="center" label="余额方向" width="90">
         <template #default="scope">
           <dict-tag
             :type="DICT_TYPE.FMS_DEBIT_CREDIT_DIRECTION"
             :value="scope.row.balanceDirection"
           />
         </template>
-      </el-table-column>
-      <el-table-column label="辅助核算" min-width="150" show-overflow-tooltip>
+      </ElTableColumn>
+      <ElTableColumn label="辅助核算" min-width="150" show-overflow-tooltip>
         <template #default="scope">
           {{ scope.row.auxiliaryTypeNames?.join('、') }}
         </template>
-      </el-table-column>
-      <el-table-column align="center" label="数量" width="90">
+      </ElTableColumn>
+      <ElTableColumn align="center" label="数量" width="90">
         <template #default="scope">
           {{ scope.row.quantityAccounting ? scope.row.quantityUnit : '' }}
         </template>
-      </el-table-column>
-      <el-table-column align="center" label="现金项" width="90">
+      </ElTableColumn>
+      <ElTableColumn align="center" label="现金项" width="90">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.INFRA_BOOLEAN_STRING" :value="scope.row.cash" />
         </template>
-      </el-table-column>
-      <el-table-column align="center" label="状态" width="100">
+      </ElTableColumn>
+      <ElTableColumn align="center" label="状态" width="100">
         <template #default="scope">
-          <el-switch
+          <ElSwitch
             v-model="scope.row.status"
             :active-value="FMS_SUBJECT_STATUS.ENABLED"
             :disabled="!fmsStore.isAccountSetWritable || !checkPermi(['fms:config:subject:update'])"
@@ -341,10 +354,10 @@ onMounted(handleRefresh)
             @change="handleStatusChange(scope.row)"
           />
         </template>
-      </el-table-column>
-      <el-table-column align="center" fixed="right" label="操作" width="190">
+      </ElTableColumn>
+      <ElTableColumn align="center" fixed="right" label="操作" width="190">
         <template #default="scope">
-          <el-button
+          <ElButton
             v-hasPermi="['fms:config:subject:update']"
             link
             type="primary"
@@ -352,8 +365,8 @@ onMounted(handleRefresh)
             v-if="fmsStore.isAccountSetWritable"
           >
             编辑
-          </el-button>
-          <el-button
+          </ElButton>
+          <ElButton
             v-hasPermi="['fms:config:subject:create']"
             link
             type="primary"
@@ -361,8 +374,8 @@ onMounted(handleRefresh)
             v-if="fmsStore.isAccountSetWritable"
           >
             新增下级
-          </el-button>
-          <el-button
+          </ElButton>
+          <ElButton
             v-hasPermi="['fms:config:subject:delete']"
             link
             type="danger"
@@ -370,10 +383,10 @@ onMounted(handleRefresh)
             v-if="fmsStore.isAccountSetWritable"
           >
             删除
-          </el-button>
+          </ElButton>
         </template>
-      </el-table-column>
-    </el-table>
+      </ElTableColumn>
+    </ElTable>
   </ContentWrap>
 
   <!-- 添加或修改科目 -->

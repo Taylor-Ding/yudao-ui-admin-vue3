@@ -1,5 +1,6 @@
 import request from '@/config/axios'
 
+/** 公文收文 Response VO */
 export interface OaOfficialDocReceiveRespVO {
   id?: number // 编号
   sendId?: number // 来源发文编号
@@ -32,7 +33,7 @@ export interface OaOfficialDocReceiveRespVO {
   createTime?: Date // 创建时间
 }
 
-// 公文收文新增/修改 Request VO
+/** 公文收文新增/修改 Request VO */
 export interface OaOfficialDocReceiveSaveReqVO {
   id?: number // 编号
   receiveType?: number // 收文类型
@@ -80,7 +81,7 @@ export const createReceive = (data: OaOfficialDocReceiveSaveReqVO) => {
   return request.post<number>({ url: '/oa/officialdoc-receive/create', data })
 }
 
-/** 修改公文收文 */
+/** 更新公文收文 */
 export const updateReceive = (data: OaOfficialDocReceiveSaveReqVO) => {
   return request.put<boolean>({ url: '/oa/officialdoc-receive/update', data })
 }

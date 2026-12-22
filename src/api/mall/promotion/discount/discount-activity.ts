@@ -35,7 +35,7 @@ export interface DiscountActivitySaveReqVO {
   startTime: Date // 开始时间
   endTime: Date // 结束时间
   remark?: string // 备注
-  products: DiscountActivityProductVO[]
+  products: DiscountActivityProductVO[] // 商品列表
 }
 
 /** 查询限时折扣活动分页 */
@@ -48,7 +48,7 @@ export const getDiscountActivityPage = async (params: DiscountActivityPageReqVO)
 
 /** 查询限时折扣活动 */
 export const getDiscountActivity = async (id: number) => {
-  return await request.get<DiscountActivityRespVO>({
+  return await request.get<DiscountActivityRespVO | null>({
     url: '/promotion/discount-activity/get?id=' + id
   })
 }

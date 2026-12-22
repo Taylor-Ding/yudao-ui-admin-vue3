@@ -1,6 +1,7 @@
 import type { OaVoteOptionRespVO, OaVoteOptionSaveReqVO } from './vote'
 import request from '@/config/axios'
 
+/** OA 讨论 Response VO */
 export interface OaDiscussionRespVO {
   id?: number // 讨论编号
   userId?: number // 发布人用户编号
@@ -21,7 +22,7 @@ export interface OaDiscussionRespVO {
   createTime?: Date // 创建时间
 }
 
-// OA 讨论新增/修改 Request VO
+/** OA 讨论新增/修改 Request VO */
 export interface OaDiscussionSaveReqVO {
   id?: number // 讨论编号
   type: number // 讨论类型
@@ -63,7 +64,7 @@ export const createDiscussion = (data: OaDiscussionSaveReqVO) => {
   return request.post<number>({ url: '/oa/discussion/create', data })
 }
 
-/** 修改讨论 */
+/** 更新讨论 */
 export const updateDiscussion = (data: OaDiscussionSaveReqVO) => {
   return request.put<boolean>({ url: '/oa/discussion/update', data })
 }

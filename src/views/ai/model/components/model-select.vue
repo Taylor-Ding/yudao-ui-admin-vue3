@@ -39,14 +39,23 @@ async function getList() {
   emit('loaded', list.value)
 }
 
+/** 格式化选中值 */
+function format(value?: number) {
+  const id = arguments.length > 0 ? value : props.modelValue
+  return list.value.find((item) => item.id === id)?.name ?? ''
+}
+
 watch(() => [props.type, props.platform, props.providerId], getList, { immediate: true })
+
+/** 供父组件获取选项的显示文本 */
+defineExpose({ format })
 </script>
 
 <template>
-  <el-select v-bind="$attrs" v-model="selectValue" :placeholder="placeholder" filterable>
+  <ElSelect v-bind="$attrs" v-model="selectValue" :placeholder="placeholder" filterable>
     <template v-if="selectedModel" #prefix>
       <!-- 模型图标多为透明底 SVG：去掉 el-avatar 默认灰底，contain 不裁切；缺图时 CPU 用主题色 -->
-      <el-avatar
+      <ElAvatar
         :size="18"
         shape="square"
         fit="contain"
@@ -54,10 +63,10 @@ watch(() => [props.type, props.platform, props.providerId], getList, { immediate
         class="flex-shrink-0 !bg-transparent !text-[var(--el-color-primary)]"
       >
         <Icon icon="ep:cpu" :size="14" />
-      </el-avatar>
+      </ElAvatar>
     </template>
     <!-- 带简介的选项为两行，放开默认的单行高度 -->
-    <el-option
+    <ElOption
       v-for="item in list"
       :key="item.id"
       :label="item.name"
@@ -65,7 +74,7 @@ watch(() => [props.type, props.platform, props.providerId], getList, { immediate
       class="!h-auto !min-h-34px !py-4px"
     >
       <div class="flex items-center gap-8px overflow-hidden">
-        <el-avatar
+        <ElAvatar
           :size="24"
           shape="square"
           fit="contain"
@@ -73,7 +82,7 @@ watch(() => [props.type, props.platform, props.providerId], getList, { immediate
           class="flex-shrink-0 !bg-transparent !text-[var(--el-color-primary)]"
         >
           <Icon icon="ep:cpu" :size="18" />
-        </el-avatar>
+        </ElAvatar>
         <div class="min-w-0 flex-1 overflow-hidden">
           <div class="truncate leading-18px">{{ item.name }}</div>
           <div
@@ -85,6 +94,6 @@ watch(() => [props.type, props.platform, props.providerId], getList, { immediate
           </div>
         </div>
       </div>
-    </el-option>
-  </el-select>
+    </ElOption>
+  </ElSelect>
 </template>

@@ -5,11 +5,10 @@ import type { FormInstance } from 'element-plus'
 import type { CrmStatisticsPortraitReqVO } from '@/api/crm/statistics/portrait'
 import type { UserSimpleRespVO } from '@/api/system/user'
 
-import { getSimpleDeptList } from '@/api/system/dept'
 import { getSimpleUserList } from '@/api/system/user'
 import { useUserStore } from '@/store/modules/user'
 import { formatDateTime, beginOfDay, defaultShortcuts, endOfDay } from '@/utils/date'
-import { defaultProps, handleTree } from '@/utils/tree'
+import { DeptSelect } from '@/views/system/dept/components'
 
 import PortraitCustomerArea from './modules/portrait-customer-area.vue'
 import PortraitCustomerIndustry from './modules/portrait-customer-industry.vue'
@@ -28,7 +27,6 @@ const queryParams = reactive<CrmStatisticsPortraitReqVO>({
   ]
 })
 const queryFormRef = ref<FormInstance>()
-const deptList = ref<Tree[]>([])
 const userList = ref<UserSimpleRespVO[]>([])
 
 const userListByDeptId = computed(() =>
@@ -73,23 +71,22 @@ watch(activeTab, () => {
 
 /** 初始化 */
 onMounted(async () => {
-  deptList.value = handleTree(await getSimpleDeptList())
-  userList.value = handleTree(await getSimpleUserList())
+  userList.value = await getSimpleUserList()
 })
 </script>
 
 <template>
   <ContentWrap>
     <!-- 搜索工作栏 -->
-    <el-form
+    <ElForm
       ref="queryFormRef"
       :inline="true"
       :model="queryParams"
       class="-mb-15px"
       label-width="68px"
     >
-      <el-form-item label="时间范围" prop="orderDate">
-        <el-date-picker
+      <ElFormItem label="时间范围" prop="orderDate">
+        <ElDatePicker
           v-model="queryParams.times"
           :default-time="[new Date('1 00:00:00'), new Date('1 23:59:59')]"
           :shortcuts="defaultShortcuts"
@@ -99,61 +96,58 @@ onMounted(async () => {
           type="daterange"
           value-format="YYYY-MM-DD HH:mm:ss"
         />
-      </el-form-item>
-      <el-form-item label="归属部门" prop="deptId">
-        <el-tree-select
+      </ElFormItem>
+      <ElFormItem label="归属部门" prop="deptId">
+        <DeptSelect
           v-model="queryParams.deptId"
-          :data="deptList"
-          :props="defaultProps"
-          check-strictly
-          class="!w-240px"
-          node-key="id"
+          :clearable="false"
           placeholder="请选择归属部门"
-          @change="queryParams.userId = undefined"
+          class="!w-240px"
+          @update:model-value="queryParams.userId = undefined"
         />
-      </el-form-item>
-      <el-form-item label="员工" prop="userId">
-        <el-select v-model="queryParams.userId" class="!w-240px" clearable placeholder="员工">
-          <el-option
+      </ElFormItem>
+      <ElFormItem label="员工" prop="userId">
+        <ElSelect v-model="queryParams.userId" class="!w-240px" clearable placeholder="员工">
+          <ElOption
             v-for="(user, index) in userListByDeptId"
             :key="index"
             :label="user.nickname"
             :value="user.id"
           />
-        </el-select>
-      </el-form-item>
-      <el-form-item>
-        <el-button @click="handleQuery">
+        </ElSelect>
+      </ElFormItem>
+      <ElFormItem>
+        <ElButton @click="handleQuery">
           <Icon class="mr-5px" icon="ep:search" />
           搜索
-        </el-button>
-        <el-button @click="handleReset">
+        </ElButton>
+        <ElButton @click="handleReset">
           <Icon class="mr-5px" icon="ep:refresh" />
           重置
-        </el-button>
-      </el-form-item>
-    </el-form>
+        </ElButton>
+      </ElFormItem>
+    </ElForm>
   </ContentWrap>
 
   <!-- 客户统计 -->
-  <el-col>
-    <el-tabs v-model="activeTab">
+  <ElCol>
+    <ElTabs v-model="activeTab">
       <!-- 城市分布分析 -->
-      <el-tab-pane label="城市分布分析" lazy name="areaRef">
+      <ElTabPane label="城市分布分析" lazy name="areaRef">
         <PortraitCustomerArea ref="areaRef" :query-params="queryParams" />
-      </el-tab-pane>
+      </ElTabPane>
       <!-- 客户级别分析 -->
-      <el-tab-pane label="客户级别分析" lazy name="levelRef">
+      <ElTabPane label="客户级别分析" lazy name="levelRef">
         <PortraitCustomerLevel ref="levelRef" :query-params="queryParams" />
-      </el-tab-pane>
+      </ElTabPane>
       <!-- 客户来源分析 -->
-      <el-tab-pane label="客户来源分析" lazy name="sourceRef">
+      <ElTabPane label="客户来源分析" lazy name="sourceRef">
         <PortraitCustomerSource ref="sourceRef" :query-params="queryParams" />
-      </el-tab-pane>
+      </ElTabPane>
       <!-- 客户行业分析 -->
-      <el-tab-pane label="客户行业分析" lazy name="industryRef">
+      <ElTabPane label="客户行业分析" lazy name="industryRef">
         <PortraitCustomerIndustry ref="industryRef" :query-params="queryParams" />
-      </el-tab-pane>
-    </el-tabs>
-  </el-col>
+      </ElTabPane>
+    </ElTabs>
+  </ElCol>
 </template>

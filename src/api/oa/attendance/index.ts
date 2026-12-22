@@ -1,6 +1,7 @@
 import request from '@/config/axios'
 
 // TODO DONE @AI：VO 字段统一补充尾注释，对齐 System User API 风格。
+/** OA 考勤 Response VO */
 export interface OaAttendanceRespVO {
   id: number // 考勤编号
   userId: number // 用户编号
@@ -15,13 +16,14 @@ export interface OaAttendanceRespVO {
   createTime: Date | string // 创建时间
 }
 
-// OA 考勤修改 Request VO
+/** OA 考勤修改 Request VO */
 export interface OaAttendanceUpdateReqVO {
   id: number // 考勤编号
   status: number // 考勤状态
   remark?: string // 备注
 }
 
+/** OA 考勤周报 Response VO */
 export interface OaAttendanceWeekReportRespVO {
   userId: number // 用户编号
   userName?: string // 用户名称
@@ -38,6 +40,7 @@ export interface OaAttendanceWeekReportRespVO {
   }[] // 每日考勤列表
 }
 
+/** OA 考勤月报 Response VO */
 export interface OaAttendanceMonthReportRespVO {
   userId: number // 用户编号
   userName?: string // 用户名称
@@ -86,7 +89,7 @@ export const clockAttendance = () => {
   return request.post<number>({ url: '/oa/attendance/clock' })
 }
 
-/** 修改考勤记录 */
+/** 更新考勤记录 */
 export const updateAttendance = (data: OaAttendanceUpdateReqVO) => {
   return request.put<boolean>({ url: '/oa/attendance/update', data })
 }

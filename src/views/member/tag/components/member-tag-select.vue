@@ -44,19 +44,30 @@ function handleForm() {
   return formRef.value?.open()
 }
 
+/** 格式化选中值 */
+function format(value?: number[]) {
+  const ids = (arguments.length > 0 ? value : props.modelValue) ?? []
+  return ids
+    .map((id) => tags.value.find((item) => item.id === id)?.name)
+    .filter(Boolean)
+    .join('、')
+}
+
 /** 初始化 */
 onMounted(loadTagOptions)
 
+/** format 供父组件获取选项的显示文本 */
 defineExpose({
+  format,
   showAdd: props.showAdd
 })
 </script>
 
 <template>
-  <el-select v-model="tagIds" placeholder="请选择用户标签" clearable multiple class="!w-240px">
-    <el-option v-for="tag in tags" :key="tag.id" :label="tag.name" :value="tag.id" />
-  </el-select>
-  <el-button
+  <ElSelect v-model="tagIds" placeholder="请选择用户标签" clearable multiple class="!w-240px">
+    <ElOption v-for="tag in tags" :key="tag.id" :label="tag.name" :value="tag.id" />
+  </ElSelect>
+  <ElButton
     v-if="showAdd"
     v-hasPermi="['member:tag:create']"
     type="primary"
@@ -65,7 +76,7 @@ defineExpose({
     @click="handleForm()"
   >
     新增标签
-  </el-button>
+  </ElButton>
 
   <!-- 表单弹窗 -->
   <TagForm ref="formRef" @success="loadTagOptions" />

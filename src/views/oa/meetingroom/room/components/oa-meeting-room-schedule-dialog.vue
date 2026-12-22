@@ -23,8 +23,8 @@ const dayBookings = computed(() => {
   )
 }) // 当前日期的预定，包含跨日会议
 
-const slots = computed(() => {
-  return Array.from({ length: 48 }, (_, index) => {
+const slots = computed(() =>
+  Array.from({ length: 48 }, (_, index) => {
     const startTime = selectedDate.value + index * 30 * 60 * 1000
     const endTime = startTime + 30 * 60 * 1000
     const booking = dayBookings.value.find(
@@ -43,7 +43,7 @@ const slots = computed(() => {
           : '可预约')
     return { startTime, booking, expired, title }
   })
-}) // 生成半小时占用格，审批中的预定也占用时段
+) // 生成半小时占用格，审批中的预定也占用时段
 
 /** 打开预定信息 */
 async function open(roomId: number, roomName: string) {
@@ -148,7 +148,7 @@ defineExpose({ open })
                 </div>
                 <!-- 每格表示半小时 -->
                 <div class="grid grid-cols-[repeat(24,minmax(0,1fr))] gap-2px px-6px py-10px">
-                  <el-tooltip
+                  <ElTooltip
                     v-for="slot in slots.slice(period * 24, (period + 1) * 24)"
                     :key="slot.startTime"
                     :content="slot.title"
@@ -160,7 +160,7 @@ defineExpose({ open })
                         slot.expired ? 'bg-gray-200' : slot.booking ? 'bg-green-500' : 'bg-white'
                       "
                     ></div>
-                  </el-tooltip>
+                  </ElTooltip>
                 </div>
               </div>
             </div>
@@ -175,7 +175,7 @@ defineExpose({ open })
           <div class="mb-12px text-16px font-semibold">
             {{ formatDate(selectedDate, 'MM 月 DD 日') }}已预约
           </div>
-          <el-empty v-if="!dayBookings.length" description="暂无预约记录" :image-size="70" />
+          <ElEmpty v-if="!dayBookings.length" description="暂无预约记录" :image-size="70" />
           <div class="max-h-400px space-y-12px overflow-y-auto">
             <div
               v-for="booking in dayBookings"

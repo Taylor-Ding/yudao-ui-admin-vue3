@@ -2,10 +2,9 @@
 import type { GroupLite } from '../../../../types'
 import type { GroupMemberLite } from '../../../../components/group'
 
-import { ref, watch, nextTick, computed, provide } from 'vue'
+import { watch, nextTick, computed, provide } from 'vue'
 
 import { Icon } from '@/components/icon'
-import { useMessage } from '@/hooks/web/useMessage'
 import {
   getMemberDisplayName,
   isGroupQuit,
@@ -594,16 +593,16 @@ watch(
           </span>
           <div class="flex gap-3 items-center">
             <!-- 聊天历史 -->
-            <el-tooltip content="聊天历史" placement="bottom">
+            <ElTooltip content="聊天历史" placement="bottom">
               <Icon
                 icon="ep:chat-dot-round"
                 :size="20"
                 class="message-panel__header-icon cursor-pointer"
                 @click="historyDialogRef?.open()"
               />
-            </el-tooltip>
+            </ElTooltip>
             <!-- 通话入口：私聊弹「语音 / 视频」popover；群聊直接进选人弹窗 -->
-            <el-popover
+            <ElPopover
               v-if="isPrivate"
               v-model:visible="callPopoverVisible"
               placement="bottom-end"
@@ -634,17 +633,17 @@ watch(
                   <span>视频通话</span>
                 </div>
               </div>
-            </el-popover>
-            <el-tooltip v-else-if="!isQuitGroup" content="通话" placement="bottom">
+            </ElPopover>
+            <ElTooltip v-else-if="!isQuitGroup" content="通话" placement="bottom">
               <Icon
                 icon="ant-design:phone-outlined"
                 :size="20"
                 class="message-panel__header-icon cursor-pointer"
                 @click="handleGroupCall"
               />
-            </el-tooltip>
+            </ElTooltip>
             <!-- 信息抽屉入口：群聊有，私聊仅在对方是好友时显示（非好友会话抽屉内容为空，没意义） -->
-            <el-tooltip
+            <ElTooltip
               v-if="isGroup || (isPrivate && !showNotFriendBanner)"
               :content="isGroup ? '群聊信息' : '聊天信息'"
               placement="bottom"
@@ -655,7 +654,7 @@ watch(
                 class="message-panel__header-icon cursor-pointer"
                 @click="toggleSide"
               />
-            </el-tooltip>
+            </ElTooltip>
           </div>
         </div>
 

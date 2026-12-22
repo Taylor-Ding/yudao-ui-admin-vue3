@@ -1,5 +1,6 @@
 import request from '@/config/axios'
 
+/** 离职申请 Response VO */
 export interface OaResignApplyRespVO {
   id?: number // 编号
   title?: string // 标题
@@ -17,7 +18,7 @@ export interface OaResignApplyRespVO {
   startUserSelectAssignees?: Record<string, number[]> // 发起人自选审批人
 }
 
-// 离职申请新增/修改 Request VO
+/** 离职申请新增/修改 Request VO */
 export interface OaResignApplySaveReqVO {
   id?: number // 编号
   title?: string // 标题
@@ -34,7 +35,7 @@ export interface OaResignApplyPageReqVO extends PageParam {
   status?: number // 审批状态
 }
 
-/** 创建离职申请草稿 */
+/** 新增离职申请草稿 */
 export const createResignApply = (data: OaResignApplySaveReqVO) => {
   return request.post<number>({ url: '/oa/resign-apply/create', data })
 }
@@ -49,7 +50,7 @@ export const getResignApply = (id: number) => {
   return request.get<OaResignApplyRespVO>({ url: '/oa/resign-apply/get', params: { id } })
 }
 
-/** 修改离职申请草稿 */
+/** 更新离职申请草稿 */
 export const updateResignApply = (data: OaResignApplySaveReqVO) => {
   return request.put<boolean>({ url: '/oa/resign-apply/update', data })
 }

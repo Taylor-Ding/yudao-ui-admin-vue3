@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import type { HrmRecruitPostRespVO } from '@/api/hrm/recruit/post'
-import { getRecruitPost, getRecruitPostSimpleList } from '@/api/hrm/recruit/post'
+import { getRecruitPost, getSimpleRecruitPostList } from '@/api/hrm/recruit/post'
 
 defineOptions({ name: 'HrmRecruitPostSelect' })
 
@@ -73,11 +73,18 @@ function handleChange(value: number | undefined) {
 async function getPostList() {
   loading.value = true
   try {
-    postList.value = await getRecruitPostSimpleList()
+    postList.value = await getSimpleRecruitPostList()
     await ensureSelectedPost()
   } finally {
     loading.value = false
   }
+}
+
+/** 格式化选中值 */
+function format(value?: number) {
+  const id = arguments.length > 0 ? value : props.modelValue
+  const post = postOptions.value.find((item) => item.id === id)
+  return post ? (formatPostLabel(post) ?? '') : ''
 }
 
 watch(
@@ -89,10 +96,13 @@ watch(
 
 /** 初始化 */
 onMounted(getPostList)
+
+/** 供父组件获取选项的显示文本 */
+defineExpose({ format })
 </script>
 
 <template>
-  <el-select
+  <ElSelect
     v-model="selectValue"
     :clearable="clearable"
     :disabled="disabled"
@@ -102,11 +112,11 @@ onMounted(getPostList)
     class="w-full"
     @change="handleChange"
   >
-    <el-option
+    <ElOption
       v-for="post in postOptions"
       :key="post.id"
       :label="formatPostLabel(post)"
       :value="post.id"
     />
-  </el-select>
+  </ElSelect>
 </template>

@@ -2,10 +2,9 @@
 import type { ImForwardModeValue } from '@/views/im/utils'
 import type { Conversation, FriendLite, Message } from '@/views/im/home/types'
 
-import { computed, reactive, ref } from 'vue'
+import { computed } from 'vue'
 
 import { Icon } from '@/components/icon'
-import { useMessage } from '@/hooks/web/useMessage'
 
 import { createGroup } from '@/api/im/group'
 import { useConversationStore } from '@/views/im/home/store/conversation-store'
@@ -177,7 +176,10 @@ async function handleSend() {
     const tasks = targets.map(async (target) => {
       const forwardOk = await forwardToTarget(target)
       if (!forwardOk) {
-        return { target, ok: false }
+        return {
+          target,
+          ok: false
+        }
       }
       const ok = leaveText ? await send(leaveText, { conversation: target }) : true
       return { target, ok }
@@ -298,7 +300,7 @@ defineExpose({
     - footer slot 塞预览卡（合并 / 逐条不同视觉）+ 留言 + 提交按钮
     - 对外接口沿用：ref + open({ mode, messages, sourceConversation })
   -->
-  <el-dialog
+  <ElDialog
     v-model="visible"
     width="720px"
     :close-on-click-modal="false"
@@ -381,7 +383,7 @@ defineExpose({
 
             <!-- 留言（单行）：右侧表情按钮触发 FacePicker；选中 emoji 拼到末尾 -->
             <div class="relative">
-              <el-input v-model="leaveMessage" :maxlength="100" placeholder="给朋友留言">
+              <ElInput v-model="leaveMessage" :maxlength="100" placeholder="给朋友留言">
                 <template #suffix>
                   <Icon
                     icon="ant-design:smile-outlined"
@@ -390,7 +392,7 @@ defineExpose({
                     @click.stop="emojiVisible = !emojiVisible"
                   />
                 </template>
-              </el-input>
+              </ElInput>
               <FacePicker
                 v-model:visible="emojiVisible"
                 mode="emoji"
@@ -400,15 +402,15 @@ defineExpose({
             </div>
 
             <div class="flex gap-2 justify-end">
-              <el-button @click="visible = false">取消</el-button>
-              <el-button
+              <ElButton @click="visible = false">取消</ElButton>
+              <ElButton
                 type="primary"
                 :loading="sending"
                 :disabled="selectedKeys.length === 0"
                 @click="handleSend"
               >
                 {{ confirmButtonText }}
-              </el-button>
+              </ElButton>
             </div>
           </div>
         </template>
@@ -420,17 +422,17 @@ defineExpose({
 
     <!-- 好友视图的 dialog footer：建群并转发 -->
     <template v-if="view === 'contact'" #footer>
-      <el-button @click="visible = false">取消</el-button>
-      <el-button
+      <ElButton @click="visible = false">取消</ElButton>
+      <ElButton
         type="primary"
         :loading="sending"
         :disabled="selectedFriendIds.length === 0"
         @click="handleCreateGroupAndSend"
       >
         创建群聊并发送
-      </el-button>
+      </ElButton>
     </template>
-  </el-dialog>
+  </ElDialog>
 </template>
 
 <style scoped lang="scss">

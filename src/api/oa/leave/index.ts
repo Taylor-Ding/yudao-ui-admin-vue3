@@ -1,5 +1,6 @@
 import request from '@/config/axios'
 
+/** 请假申请 Response VO */
 export interface OaLeaveApplyRespVO {
   id?: number // 编号
   title?: string // 标题
@@ -18,7 +19,7 @@ export interface OaLeaveApplyRespVO {
   startUserSelectAssignees?: Record<string, number[]> // 发起人自选审批人
 }
 
-// 请假申请新增/修改 Request VO
+/** 请假申请新增/修改 Request VO */
 export interface OaLeaveApplySaveReqVO {
   id?: number // 编号
   title?: string // 标题
@@ -36,7 +37,7 @@ export interface OaLeaveApplyPageReqVO extends PageParam {
   status?: number // 审批状态
 }
 
-/** 创建请假申请草稿 */
+/** 新增请假申请草稿 */
 export const createLeaveApply = (data: OaLeaveApplySaveReqVO) => {
   return request.post<number>({ url: '/oa/leave-apply/create', data })
 }
@@ -51,7 +52,7 @@ export const getLeaveApply = (id: number) => {
   return request.get<OaLeaveApplyRespVO>({ url: '/oa/leave-apply/get', params: { id } })
 }
 
-/** 修改请假申请草稿 */
+/** 更新请假申请草稿 */
 export const updateLeaveApply = (data: OaLeaveApplySaveReqVO) => {
   return request.put<boolean>({ url: '/oa/leave-apply/update', data })
 }

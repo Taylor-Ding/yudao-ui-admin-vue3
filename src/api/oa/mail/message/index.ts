@@ -1,5 +1,6 @@
 import request from '@/config/axios'
 
+/** 企业邮箱邮件 Response VO */
 export interface MailMessageVO {
   id?: number // 邮件索引编号
   accountId: number // 邮箱账号编号
@@ -37,12 +38,12 @@ export const syncMailMessageList = (accountId: number) => {
   })
 }
 
-/** 获得邮件分页 */
+/** 查询邮件分页 */
 export const getMailMessagePage = (params: OaMailMessagePageReqVO) => {
   return request.get<PageResult<MailMessageVO>>({ url: '/oa/mail-message/page', params })
 }
 
-/** 获得邮件详情 */
+/** 查询邮件详情 */
 export const getMailMessage = (id: number) => {
   return request.get<MailMessageVO>({
     url: '/oa/mail-message/get',

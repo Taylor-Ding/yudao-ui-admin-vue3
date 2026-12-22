@@ -35,12 +35,24 @@ async function getList() {
   }
 }
 
+/** 格式化选中值 */
+function format(value?: string[]) {
+  const ids = (arguments.length > 0 ? value : modelValue.value) ?? []
+  return ids
+    .map((id) => options.value.find((item) => item.value === id)?.label)
+    .filter(Boolean)
+    .join('、')
+}
+
 /** 初始化 */
 onMounted(getList)
+
+/** 供父组件获取选项的显示文本 */
+defineExpose({ format })
 </script>
 
 <template>
-  <el-select
+  <ElSelect
     v-model="modelValue"
     multiple
     filterable
@@ -51,11 +63,11 @@ onMounted(getList)
     placeholder="请选择或输入邮箱地址"
     class="w-full"
   >
-    <el-option
+    <ElOption
       v-for="option in options"
       :key="option.value"
       :label="option.label"
       :value="option.value"
     />
-  </el-select>
+  </ElSelect>
 </template>

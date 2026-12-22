@@ -22,12 +22,21 @@ async function getList() {
   channelList.value = await getSimpleChannelList()
 }
 
+/** 格式化选中值 */
+function format(value?: number) {
+  const id = arguments.length > 0 ? value : props.modelValue
+  return channelList.value.find((item) => item.id === id)?.name ?? ''
+}
+
 /** 初始化 */
 onMounted(getList)
+
+/** 供父组件获取选项的显示文本 */
+defineExpose({ format })
 </script>
 
 <template>
-  <el-select v-model="channelId" class="!w-full">
-    <el-option v-for="c in channelList" :key="c.id" :label="c.name" :value="c.id" />
-  </el-select>
+  <ElSelect v-model="channelId" class="!w-full">
+    <ElOption v-for="c in channelList" :key="c.id" :label="c.name" :value="c.id" />
+  </ElSelect>
 </template>

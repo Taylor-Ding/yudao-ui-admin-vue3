@@ -5,7 +5,7 @@ import { getSimpleNotifyTemplateList } from '@/api/system/notify/template'
 
 defineOptions({ name: 'NotifyTemplateSelect' })
 
-withDefaults(
+const props = withDefaults(
   defineProps<{
     disabled?: boolean
     modelValue?: string
@@ -42,12 +42,22 @@ async function loadTemplateList() {
   }
 }
 
+/** 格式化选中值 */
+function format(value?: string) {
+  const code = arguments.length > 0 ? value : props.modelValue
+  const template = templateList.value.find((item) => item.code === code)
+  return template ? `${template.name}（${template.code}）` : ''
+}
+
 /** 初始化 */
 onMounted(loadTemplateList)
+
+/** 供父组件获取选项的显示文本 */
+defineExpose({ format })
 </script>
 
 <template>
-  <el-select
+  <ElSelect
     :model-value="modelValue"
     :placeholder="placeholder"
     :disabled="disabled"
@@ -57,11 +67,11 @@ onMounted(loadTemplateList)
     clearable
     @update:model-value="handleChange"
   >
-    <el-option
+    <ElOption
       v-for="template in templateList"
       :key="template.id"
       :label="`${template.name}（${template.code}）`"
       :value="template.code"
     />
-  </el-select>
+  </ElSelect>
 </template>

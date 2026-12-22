@@ -19,7 +19,7 @@ const defaultData: PmsProjectGroupSaveReqVO = { name: '' }
 const formData = ref<PmsProjectGroupSaveReqVO>({ ...defaultData })
 const formRules = reactive<FormRules<PmsProjectGroupSaveReqVO>>({
   name: [
-    { required: true, message: '分组名称不能为空', trigger: 'blur' },
+    { required: true, whitespace: true, message: '分组名称不能为空', trigger: 'blur' },
     { max: 20, message: '分组名称不能超过 20 个字符', trigger: 'blur' }
   ]
 })
@@ -71,25 +71,25 @@ defineExpose({ open })
 
 <template>
   <Dialog v-model="dialogVisible" :title="title" width="520px">
-    <el-form
+    <ElForm
       ref="formRef"
       v-loading="formLoading"
       :model="formData"
       :rules="formRules"
       label-width="92px"
     >
-      <el-form-item label="分组名称" prop="name">
-        <el-input
-          v-model.trim="formData.name"
+      <ElFormItem label="分组名称" prop="name">
+        <ElInput
+          v-model="formData.name"
           maxlength="20"
           placeholder="请输入分组名称"
           show-word-limit
         />
-      </el-form-item>
-    </el-form>
+      </ElFormItem>
+    </ElForm>
     <template #footer>
-      <el-button :disabled="formLoading" type="primary" @click="submitForm">确 定</el-button>
-      <el-button @click="dialogVisible = false">取 消</el-button>
+      <ElButton :disabled="formLoading" type="primary" @click="submitForm">确 定</ElButton>
+      <ElButton @click="dialogVisible = false">取 消</ElButton>
     </template>
   </Dialog>
 </template>

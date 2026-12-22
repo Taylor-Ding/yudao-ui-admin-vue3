@@ -30,12 +30,9 @@ const props = withDefaults(
     modelName?: string
     // 流程表单 ID
     modelFormId?: number
-    // 表单类型
-    modelFormType?: number
-    // 可发起流程的人员编号
-    startUserIds?: unknown[]
-    // 可发起流程的部门编号
-    startDeptIds?: unknown[]
+    modelFormType?: number // 表单类型
+    startUserIds?: unknown[] // 可发起流程的人员编号
+    startDeptIds?: unknown[] // 可发起流程的部门编号
   }>(),
   {
     modelFormType: BpmModelFormType.NORMAL
@@ -186,7 +183,7 @@ defineExpose({})
         {{ item.name }} : {{ NODE_DEFAULT_TEXT.get(item.type) }}
       </div>
       <template #footer>
-        <el-button type="primary" @click="errorDialogVisible = false">知道了</el-button>
+        <ElButton type="primary" @click="errorDialogVisible = false">知道了</ElButton>
       </template>
     </Dialog>
   </div>

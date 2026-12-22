@@ -17,6 +17,10 @@ defineProps<{
   references: string[] // 可引用变量
 }>()
 
+const emit = defineEmits<{
+  'resource-name': [id: number, name: string] // 选择工具后回传名称，用于节点卡片摘要
+}>()
+
 const config = defineModel<Record<string, any>>('config', { required: true })
 
 const timeout = WORKFLOW_TOOL_TIMEOUTS[AiWorkflowNodeTypeEnum.TOOL]
@@ -27,8 +31,11 @@ const focusedIndex = ref<number>() // 最近聚焦的入参下标，用于插入
 const selectedTool = computed(() => tools.value.find((tool) => tool.id === config.value.toolId))
 const schemaArguments = computed(() => getWorkflowSchemaArguments(selectedTool.value?.inputSchema)) // 选中工具的入参结构
 
-/** 切换工具：按入参结构重建入参，保留同名入参已填写的值 */
+/** 切换工具：回传名称，按入参结构重建入参，保留同名入参已填写的值 */
 function handleToolChange() {
+  if (selectedTool.value) {
+    emit('resource-name', selectedTool.value.id, selectedTool.value.name)
+  }
   const current: WorkflowNameValue[] = config.value.arguments || []
   config.value.arguments = schemaArguments.value.map((item) => ({
     name: item.name,
@@ -60,9 +67,9 @@ onMounted(getToolList)
 </script>
 
 <template>
-  <el-form label-position="top" size="default">
-    <el-form-item label="工具" required>
-      <el-select
+  <ElForm label-position="top" size="default">
+    <ElFormItem label="工具" required>
+      <ElSelect
         v-model="config.toolId"
         class="w-full"
         placeholder="请选择工具"
@@ -71,7 +78,7 @@ onMounted(getToolList)
         data-testid="workflow-tool-select"
         @change="handleToolChange"
       >
-        <el-option
+        <ElOption
           v-for="tool in tools"
           :key="tool.id"
           :label="tool.name"
@@ -85,16 +92,16 @@ onMounted(getToolList)
           >
             需确认，不能在工作流里执行
           </span>
-        </el-option>
-      </el-select>
+        </ElOption>
+      </ElSelect>
       <div class="mt-4px text-12px leading-18px text-[var(--el-text-color-secondary)]">
         {{
           selectedTool?.description ||
           '列出你可用的工具（启用，且已公开或由你创建）；运行时按发起用户再次校验'
         }}
       </div>
-    </el-form-item>
-    <el-form-item label="入参">
+    </ElFormItem>
+    <ElFormItem label="入参">
       <NameValueList
         v-model="config.arguments"
         field="arguments"
@@ -102,9 +109,9 @@ onMounted(getToolList)
         @focus="(_field, index) => (focusedIndex = index)"
       />
       <SchemaArgumentHint :schema-arguments="schemaArguments" />
-    </el-form-item>
-    <el-form-item label="超时（秒）">
-      <el-input-number
+    </ElFormItem>
+    <ElFormItem label="超时（秒）">
+      <ElInputNumber
         v-model="config.timeoutSeconds"
         class="!w-full"
         :min="1"
@@ -114,7 +121,7 @@ onMounted(getToolList)
         controls-position="right"
         :placeholder="`默认 ${timeout.default}`"
       />
-    </el-form-item>
+    </ElFormItem>
     <div class="mb-8px text-12px leading-18px text-[var(--el-text-color-secondary)]">
       入参的值整串只是一个引用时保留原始类型，其它文本按工具的入参结构转成数字、布尔、对象、数组；
       调用前需要用户确认的工具不能执行，需要人工把关时在前面加「人工确认」节点；不重试
@@ -125,5 +132,5 @@ onMounted(getToolList)
       >（结果是 JSON 时的解析结果）
     </div>
     <NodeReferenceTags :references="references" @insert="handleInsert" />
-  </el-form>
+  </ElForm>
 </template>

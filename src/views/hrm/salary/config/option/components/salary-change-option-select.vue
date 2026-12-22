@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import type { HrmSalaryChangeOptionVO } from '@/api/hrm/salary/config/change-template'
 import type { HrmSalaryOptionRespVO } from '@/api/hrm/salary/config/option'
-import { getSalaryOptionSimpleList } from '@/api/hrm/salary/config/option'
+import { getSimpleSalaryOptionList } from '@/api/hrm/salary/config/option'
 
 defineOptions({ name: 'HrmSalaryChangeOptionSelect' })
 
@@ -47,7 +47,7 @@ async function init(selectAll: boolean) {
   if (optionList.value.length === 0) {
     loading.value = true
     try {
-      optionList.value = await getSalaryOptionSimpleList(true)
+      optionList.value = await getSimpleSalaryOptionList(true)
     } finally {
       loading.value = false
     }
@@ -61,7 +61,7 @@ defineExpose({ init })
 </script>
 
 <template>
-  <el-select
+  <ElSelect
     v-model="selectedCodes"
     :disabled="disabled"
     :loading="loading"
@@ -70,11 +70,11 @@ defineExpose({ init })
     filterable
     multiple
   >
-    <el-option
+    <ElOption
       v-for="option in optionList"
       :key="option.code"
       :label="`${option.name} / ${option.code}`"
       :value="option.code"
     />
-  </el-select>
+  </ElSelect>
 </template>

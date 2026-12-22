@@ -3,13 +3,12 @@
 import type { FormInstance, FormRules } from 'element-plus'
 
 import type { DeptSaveReqVO } from '@/api/system/dept'
-import type { UserSimpleRespVO } from '@/api/system/user'
 
 import { createDept, getDept, getSimpleDeptList, updateDept } from '@/api/system/dept'
-import { getSimpleUserList } from '@/api/system/user'
 import { DICT_TYPE, CommonStatusEnum } from '@/utils/constants'
 import { getIntDictOptions } from '@/utils/dict'
 import { defaultProps, handleTree } from '@/utils/tree'
+import { UserSelect } from '@/views/system/user/components'
 
 defineOptions({ name: 'SystemDeptForm' })
 const emit = defineEmits<{ success: [] }>()
@@ -40,7 +39,6 @@ const formRules = reactive<FormRules<DeptSaveReqVO>>({
 })
 const formRef = ref<FormInstance>()
 const deptTree = ref<Tree[]>([]) // 上级部门选项
-const userList = ref<UserSimpleRespVO[]>([]) // 负责人选项
 
 /** 打开表单 */
 async function open(id?: number, parentId?: number) {
@@ -55,8 +53,6 @@ async function open(id?: number, parentId?: number) {
       // 新增下级时，预设上级部门
       formData.value.parentId = parentId
     }
-    // 加载负责人选项
-    userList.value = await getSimpleUserList()
     // 加载部门树
     await loadDeptTree()
   } catch (error) {
@@ -115,15 +111,15 @@ defineExpose({ open })
 
 <template>
   <Dialog v-model="dialogVisible" :title="title">
-    <el-form
+    <ElForm
       ref="formRef"
       v-loading="formLoading"
       :model="formData"
       :rules="formRules"
       label-width="80px"
     >
-      <el-form-item label="上级部门" prop="parentId">
-        <el-tree-select
+      <ElFormItem label="上级部门" prop="parentId">
+        <ElTreeSelect
           v-model="formData.parentId"
           :data="deptTree"
           :props="defaultProps"
@@ -131,48 +127,41 @@ defineExpose({ open })
           default-expand-all
           placeholder="请选择上级部门"
         />
-      </el-form-item>
-      <el-form-item label="部门名称" prop="name">
-        <el-input v-model="formData.name" placeholder="请输入部门名称" />
-      </el-form-item>
-      <el-form-item label="显示顺序" prop="sort">
-        <el-input-number
+      </ElFormItem>
+      <ElFormItem label="部门名称" prop="name">
+        <ElInput v-model="formData.name" placeholder="请输入部门名称" />
+      </ElFormItem>
+      <ElFormItem label="显示顺序" prop="sort">
+        <ElInputNumber
           v-model="formData.sort"
           :min="0"
           controls-position="right"
           placeholder="请输入显示顺序"
         />
-      </el-form-item>
-      <el-form-item label="负责人" prop="leaderUserId">
-        <el-select v-model="formData.leaderUserId" clearable placeholder="请选择负责人">
-          <el-option
-            v-for="item in userList"
-            :key="item.id"
-            :label="item.nickname"
-            :value="item.id"
-          />
-        </el-select>
-      </el-form-item>
-      <el-form-item label="联系电话" prop="phone">
-        <el-input v-model="formData.phone" maxlength="11" placeholder="请输入联系电话" />
-      </el-form-item>
-      <el-form-item label="邮箱" prop="email">
-        <el-input v-model="formData.email" maxlength="50" placeholder="请输入邮箱" />
-      </el-form-item>
-      <el-form-item label="状态" prop="status">
-        <el-select v-model="formData.status" clearable placeholder="请选择状态">
-          <el-option
+      </ElFormItem>
+      <ElFormItem label="负责人" prop="leaderUserId">
+        <UserSelect v-model="formData.leaderUserId" placeholder="请选择负责人" />
+      </ElFormItem>
+      <ElFormItem label="联系电话" prop="phone">
+        <ElInput v-model="formData.phone" maxlength="11" placeholder="请输入联系电话" />
+      </ElFormItem>
+      <ElFormItem label="邮箱" prop="email">
+        <ElInput v-model="formData.email" maxlength="50" placeholder="请输入邮箱" />
+      </ElFormItem>
+      <ElFormItem label="状态" prop="status">
+        <ElSelect v-model="formData.status" clearable placeholder="请选择状态">
+          <ElOption
             v-for="dict in getIntDictOptions(DICT_TYPE.COMMON_STATUS)"
             :key="dict.value"
             :label="dict.label"
             :value="dict.value"
           />
-        </el-select>
-      </el-form-item>
-    </el-form>
+        </ElSelect>
+      </ElFormItem>
+    </ElForm>
     <template #footer>
-      <el-button :disabled="formLoading" type="primary" @click="submitForm">确 定</el-button>
-      <el-button @click="dialogVisible = false">取 消</el-button>
+      <ElButton :disabled="formLoading" type="primary" @click="submitForm">确 定</ElButton>
+      <ElButton @click="dialogVisible = false">取 消</ElButton>
     </template>
   </Dialog>
 </template>

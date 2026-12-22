@@ -18,7 +18,7 @@ import {
   MesDvMaintenRecordStatusEnum,
   MesDvSubjectTypeEnum
 } from '@/utils/constants'
-import { UserSelectV2 } from '@/views/system/user/components'
+import { UserDialogSelect } from '@/views/system/user/components'
 
 import MaintenRecordLineList from './line-list.vue'
 
@@ -67,7 +67,13 @@ async function open(type: string, id?: number) {
   if (id) {
     formLoading.value = true
     try {
-      formData.value = await getMaintenRecord(id)
+      const data = await getMaintenRecord(id)
+      if (!data) {
+        message.warning('记录不存在或已删除')
+        dialogVisible.value = false
+        return
+      }
+      formData.value = data
     } catch (error) {
       dialogVisible.value = false
       throw error
@@ -123,7 +129,11 @@ async function handleSubmit() {
   }
   try {
     await message.confirm('确认提交该保养记录？【提交后将不能修改】')
-    formLoading.value = true
+  } catch {
+    return
+  }
+  formLoading.value = true
+  try {
     // 1. 表单有修改时，先保存
     if (JSON.stringify(formData.value) !== originalFormData.value) {
       const data = formData.value as any
@@ -135,7 +145,6 @@ async function handleSubmit() {
     dialogVisible.value = false
     // 发送操作成功的事件
     emit('success')
-  } catch {
   } finally {
     formLoading.value = false
   }
@@ -153,7 +162,7 @@ defineExpose({ open })
 
 <template>
   <Dialog :title="title" v-model="dialogVisible" width="900px">
-    <el-form
+    <ElForm
       ref="formRef"
       v-loading="formLoading"
       :model="formData"
@@ -161,64 +170,64 @@ defineExpose({ open })
       label-width="100px"
       :disabled="isDetail"
     >
-      <el-row>
-        <el-col :span="8">
-          <el-form-item label="设备" prop="machineryId">
+      <ElRow>
+        <ElCol :span="8">
+          <ElFormItem label="设备" prop="machineryId">
             <DvMachinerySelect v-model="formData.machineryId" />
-          </el-form-item>
-        </el-col>
-        <el-col :span="8">
-          <el-form-item label="保养计划" prop="planId">
+          </ElFormItem>
+        </ElCol>
+        <ElCol :span="8">
+          <ElFormItem label="保养计划" prop="planId">
             <DvCheckPlanSelect
               v-model="formData.planId"
               :type="MesDvSubjectTypeEnum.MAINTENANCE"
               :status="MesDvCheckPlanStatusEnum.ENABLED"
             />
-          </el-form-item>
-        </el-col>
-        <el-col :span="8">
-          <el-form-item label="保养人" prop="userId">
-            <UserSelectV2 v-model="formData.userId" placeholder="请选择保养人" />
-          </el-form-item>
-        </el-col>
-      </el-row>
-      <el-row>
-        <el-col :span="8">
-          <el-form-item label="保养时间" prop="maintenTime">
-            <el-date-picker
+          </ElFormItem>
+        </ElCol>
+        <ElCol :span="8">
+          <ElFormItem label="保养人" prop="userId">
+            <UserDialogSelect v-model="formData.userId" placeholder="请选择保养人" />
+          </ElFormItem>
+        </ElCol>
+      </ElRow>
+      <ElRow>
+        <ElCol :span="8">
+          <ElFormItem label="保养时间" prop="maintenTime">
+            <ElDatePicker
               v-model="formData.maintenTime"
               type="datetime"
               value-format="x"
               placeholder="选择保养时间"
             />
-          </el-form-item>
-        </el-col>
-      </el-row>
-      <el-row>
-        <el-col :span="24">
-          <el-form-item label="备注" prop="remark">
-            <el-input v-model="formData.remark" type="textarea" placeholder="请输入备注" />
-          </el-form-item>
-        </el-col>
-      </el-row>
-    </el-form>
+          </ElFormItem>
+        </ElCol>
+      </ElRow>
+      <ElRow>
+        <ElCol :span="24">
+          <ElFormItem label="备注" prop="remark">
+            <ElInput v-model="formData.remark" type="textarea" placeholder="请输入备注" />
+          </ElFormItem>
+        </ElCol>
+      </ElRow>
+    </ElForm>
     <template v-if="formData.id">
-      <el-divider content-position="center">保养项目</el-divider>
+      <ElDivider content-position="center">保养项目</ElDivider>
       <MaintenRecordLineList :record-id="formData.id" :disabled="isDetail" />
     </template>
     <template #footer>
-      <el-button v-if="isEditable" :disabled="formLoading" type="primary" @click="submitForm">
+      <ElButton v-if="isEditable" :disabled="formLoading" type="primary" @click="submitForm">
         保 存
-      </el-button>
-      <el-button
+      </ElButton>
+      <ElButton
         v-if="isEditable && formData.status === MesDvMaintenRecordStatusEnum.PREPARE"
         :disabled="formLoading"
         type="warning"
         @click="handleSubmit"
       >
         提 交
-      </el-button>
-      <el-button @click="dialogVisible = false">关 闭</el-button>
+      </ElButton>
+      <ElButton @click="dialogVisible = false">关 闭</ElButton>
     </template>
   </Dialog>
 </template>

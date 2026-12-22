@@ -2,7 +2,7 @@
 import type { HrmPerformanceAssessmentTemplateRespVO } from '@/api/hrm/performance/config/assessment-template'
 import {
   getPerformanceAssessmentTemplate,
-  getPerformanceAssessmentTemplateSimpleList
+  getSimplePerformanceAssessmentTemplateList
 } from '@/api/hrm/performance/config/assessment-template'
 
 defineOptions({ name: 'HrmPerformanceAssessmentTemplateSelect' })
@@ -64,11 +64,17 @@ async function ensureSelectedTemplate() {
 async function getTemplateList() {
   loading.value = true
   try {
-    templateList.value = await getPerformanceAssessmentTemplateSimpleList()
+    templateList.value = await getSimplePerformanceAssessmentTemplateList()
     await ensureSelectedTemplate()
   } finally {
     loading.value = false
   }
+}
+
+/** 格式化选中值 */
+function format(value?: number) {
+  const id = arguments.length > 0 ? value : props.modelValue
+  return templateOptions.value.find((template) => template.id === id)?.name ?? ''
 }
 
 watch(
@@ -80,10 +86,13 @@ watch(
 
 /** 初始化 */
 onMounted(getTemplateList)
+
+/** 供父组件获取选项的显示文本 */
+defineExpose({ format })
 </script>
 
 <template>
-  <el-select
+  <ElSelect
     v-model="selectValue"
     :clearable="clearable"
     :disabled="disabled"
@@ -92,11 +101,11 @@ onMounted(getTemplateList)
     :placeholder="placeholder"
     class="w-full"
   >
-    <el-option
+    <ElOption
       v-for="template in templateOptions"
       :key="template.id"
       :label="template.name"
       :value="template.id"
     />
-  </el-select>
+  </ElSelect>
 </template>

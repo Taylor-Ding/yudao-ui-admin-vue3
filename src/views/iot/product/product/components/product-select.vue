@@ -33,12 +33,21 @@ async function getProductList() {
   }
 }
 
+/** 格式化选中值 */
+function format(value?: number) {
+  const id = arguments.length > 0 ? value : props.modelValue
+  return productList.value.find((item) => item.id === id)?.name ?? ''
+}
+
 /** 初始化 */
 onMounted(getProductList)
+
+/** 供父组件获取选项的显示文本 */
+defineExpose({ format })
 </script>
 
 <template>
-  <el-select
+  <ElSelect
     :model-value="modelValue"
     @update:model-value="handleChange"
     placeholder="请选择产品"
@@ -47,11 +56,11 @@ onMounted(getProductList)
     class="w-full"
     :loading="loading"
   >
-    <el-option
+    <ElOption
       v-for="product in productList"
       :key="product.id"
       :label="product.name"
       :value="product.id"
     />
-  </el-select>
+  </ElSelect>
 </template>

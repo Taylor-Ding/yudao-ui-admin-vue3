@@ -91,9 +91,11 @@ async function handleBeforeClose(done: () => void) {
   }
   try {
     await message.confirm('当前修改尚未保存，确定放弃编辑吗？')
-    edited.value = false
-    done()
-  } catch {}
+  } catch {
+    return
+  }
+  edited.value = false
+  done()
 }
 
 /** 放弃编辑 */
@@ -104,9 +106,11 @@ async function handleCancel() {
   }
   try {
     await message.confirm('当前修改尚未保存，确定放弃编辑吗？')
-    edited.value = false
-    dialogVisible.value = false
-  } catch {}
+  } catch {
+    return
+  }
+  edited.value = false
+  dialogVisible.value = false
 }
 
 /** 保存批量编辑 */
@@ -147,12 +151,12 @@ defineExpose({ open })
     width="calc(100vw - 32px)"
   >
     <!-- 员工工资列表 -->
-    <el-table v-loading="loading" :data="list" border height="calc(100vh - 300px)">
-      <el-table-column fixed="left" label="员工姓名" min-width="130" prop="employeeName" />
-      <el-table-column fixed="left" label="工号" prop="jobNumber" width="120" />
-      <el-table-column fixed="left" label="部门" min-width="130" prop="deptName" />
-      <el-table-column fixed="left" label="岗位" min-width="130" prop="postName" />
-      <el-table-column
+    <ElTable v-loading="loading" :data="list" border height="calc(100vh - 300px)">
+      <ElTableColumn fixed="left" label="员工姓名" min-width="130" prop="employeeName" />
+      <ElTableColumn fixed="left" label="工号" prop="jobNumber" width="120" />
+      <ElTableColumn fixed="left" label="部门" min-width="130" prop="deptName" />
+      <ElTableColumn fixed="left" label="岗位" min-width="130" prop="postName" />
+      <ElTableColumn
         v-for="option in editableOptions"
         :key="option.code"
         :label="option.name"
@@ -160,7 +164,7 @@ defineExpose({ open })
         min-width="150"
       >
         <template #default="scope">
-          <el-input-number
+          <ElInputNumber
             :model-value="getSalaryOptionNumberValue(scope.row, option.code)"
             :controls="false"
             :max="100000000"
@@ -170,18 +174,18 @@ defineExpose({ open })
             @update:model-value="(value) => handleOptionUpdate(scope.row, option.code, value)"
           />
         </template>
-      </el-table-column>
-    </el-table>
+      </ElTableColumn>
+    </ElTable>
     <!-- 表单按钮 -->
     <template #footer>
-      <el-button
+      <ElButton
         :disabled="loading || editedEmployeeIdSet.size === 0"
         type="primary"
         @click="submitForm"
       >
         保 存
-      </el-button>
-      <el-button @click="handleCancel">放弃编辑</el-button>
+      </ElButton>
+      <ElButton @click="handleCancel">放弃编辑</ElButton>
     </template>
   </Dialog>
 </template>

@@ -1,5 +1,6 @@
 import request from '@/config/axios'
 
+/** 公文发文 Response VO */
 export interface OaOfficialDocSendRespVO {
   id?: number // 编号
   templateId?: number // 套红模板编号
@@ -31,7 +32,7 @@ export interface OaOfficialDocSendRespVO {
   createTime?: Date // 创建时间
 }
 
-// 公文发文新增/修改 Request VO
+/** 公文发文新增/修改 Request VO */
 export interface OaOfficialDocSendSaveReqVO {
   id?: number // 编号
   templateId?: number // 套红模板编号
@@ -77,7 +78,7 @@ export const createSend = (data: OaOfficialDocSendSaveReqVO) => {
   return request.post<number>({ url: '/oa/officialdoc-send/create', data })
 }
 
-/** 修改公文发文 */
+/** 更新公文发文 */
 export const updateSend = (data: OaOfficialDocSendSaveReqVO) => {
   return request.put<boolean>({ url: '/oa/officialdoc-send/update', data })
 }

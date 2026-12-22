@@ -1,5 +1,6 @@
 import request from '@/config/axios'
 
+/** 还车申请 Response VO */
 export interface OaVehicleReturnRespVO {
   id?: number // 编号
   no?: string // 还车申请单号（后端生成）
@@ -24,7 +25,7 @@ export interface OaVehicleReturnRespVO {
   createTime?: Date // 创建时间
 }
 
-// 还车申请新增/修改 Request VO
+/** 还车申请新增/修改 Request VO */
 export interface OaVehicleReturnSaveReqVO {
   id?: number // 编号
   applyId?: number // 用车申请编号
@@ -64,7 +65,7 @@ export const createVehicleReturn = (data: OaVehicleReturnSaveReqVO) => {
   return request.post<number>({ url: '/oa/vehicle-return/create', data })
 }
 
-/** 修改还车申请草稿 */
+/** 更新还车申请草稿 */
 export const updateVehicleReturn = (data: OaVehicleReturnSaveReqVO) => {
   return request.put<boolean>({ url: '/oa/vehicle-return/update', data })
 }

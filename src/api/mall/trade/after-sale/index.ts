@@ -49,8 +49,8 @@ export interface AfterSaleRespPageItemVO {
   receiveReason?: string // 收货备注
   id: number // 售后编号
   createTime: Date // 创建时间
-  properties?: ProductPropertyValueDetailRespVO[]
-  user?: MemberUserRespVO
+  properties?: ProductPropertyValueDetailRespVO[] // 商品属性数组
+  user?: MemberUserRespVO // 用户信息
 }
 
 /** 售后订单的详情 Response VO */
@@ -83,10 +83,10 @@ export interface AfterSaleDetailRespVO {
   receiveTime?: Date // 收货时间
   receiveReason?: string // 收货备注
   id: number // 售后编号
-  order?: TradeOrderRespVO
-  orderItem?: TradeOrderItemRespVO
-  user?: MemberUserRespVO
-  logs?: AfterSaleLogRespVO[]
+  order?: TradeOrderRespVO // 订单基本信息
+  orderItem?: TradeOrderItemRespVO // 订单项
+  user?: MemberUserRespVO // 用户信息
+  logs?: AfterSaleLogRespVO[] // 售后日志
 }
 
 /** 交易售后日志 Response VO */
@@ -123,7 +123,9 @@ export const getAfterSalePage = async (params: AfterSalePageReqVO) => {
 
 /** 查询售后订单详情 */
 export const getAfterSaleDetail = async (id: number) => {
-  return await request.get<AfterSaleDetailRespVO>({ url: '/trade/after-sale/get-detail?id=' + id })
+  return await request.get<AfterSaleDetailRespVO | null>({
+    url: '/trade/after-sale/get-detail?id=' + id
+  })
 }
 
 /** 同意售后 */

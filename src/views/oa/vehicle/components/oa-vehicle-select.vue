@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { OaVehicleRespVO } from '@/api/oa/vehicle'
+
 import { useFormItem } from 'element-plus'
 
 import OaVehicleSelectDialog from './oa-vehicle-select-dialog.vue'
@@ -70,7 +71,7 @@ watch(
 <template>
   <div class="w-full">
     <!-- 已选车辆 -->
-    <el-input
+    <ElInput
       :model-value="selectedItem?.no || ''"
       :placeholder="placeholder"
       :disabled="disabled"
@@ -91,7 +92,7 @@ watch(
         />
         <Icon v-else icon="ep:search" />
       </template>
-    </el-input>
+    </ElInput>
     <!-- 车辆选择弹窗 -->
     <OaVehicleSelectDialog ref="selectDialogRef" @selected="handleSelected" />
   </div>

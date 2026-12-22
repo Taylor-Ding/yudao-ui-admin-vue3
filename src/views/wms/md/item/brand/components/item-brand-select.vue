@@ -53,15 +53,24 @@ function handleChange(value: number | undefined) {
   )
 }
 
+/** 格式化选中值 */
+function format(value?: number) {
+  const id = arguments.length > 0 ? value : props.modelValue
+  return brandList.value.find((item) => item.id === id)?.name ?? ''
+}
+
 /** 初始化 */
 onMounted(async () => {
   brandList.value = await getSimpleItemBrandList()
   filteredList.value = brandList.value
 })
+
+/** 供父组件获取选项的显示文本 */
+defineExpose({ format })
 </script>
 
 <template>
-  <el-select
+  <ElSelect
     v-bind="$attrs"
     v-model="selectValue"
     :clearable="clearable"
@@ -72,11 +81,11 @@ onMounted(async () => {
     filterable
     @change="handleChange"
   >
-    <el-option
+    <ElOption
       v-for="brand in filteredList"
       :key="brand.id!"
       :label="brand.name"
       :value="brand.id!"
     />
-  </el-select>
+  </ElSelect>
 </template>

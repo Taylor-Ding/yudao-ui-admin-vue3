@@ -2,10 +2,9 @@
 import type { CardTarget } from '../../../utils'
 import type { Conversation, FriendLite } from '../../types'
 
-import { computed, ref } from 'vue'
+import { computed } from 'vue'
 
 import { Icon } from '@/components/icon'
-import { useMessage } from '@/hooks/web/useMessage'
 
 import { createGroup } from '@/api/im/group'
 import CardBubble from '@/views/im/home/components/card/card-bubble.vue'
@@ -111,7 +110,10 @@ async function handleSend() {
     const tasks = targets.map(async (conversation) => {
       const cardOk = await sendRaw(ImContentType.CARD, cardContent, { conversation })
       if (!cardOk) {
-        return { conversation, ok: false }
+        return {
+          conversation,
+          ok: false
+        }
       }
       const ok = leaveText ? await send(leaveText, { conversation }) : true
       return { conversation, ok }
@@ -224,7 +226,7 @@ defineExpose({
     - 失败的消息以 FAILED 状态留在对应会话气泡里，供右键重试
     - 对外接口：ref + open({ target })，不再走 v-model
   -->
-  <el-dialog
+  <ElDialog
     v-model="visible"
     width="720px"
     :close-on-click-modal="false"
@@ -264,7 +266,7 @@ defineExpose({
 
             <!-- 留言（单行）：右侧表情按钮触发 FacePicker；选中 emoji 拼到末尾 -->
             <div class="relative">
-              <el-input v-model="leaveMessage" :maxlength="100" placeholder="给朋友留言">
+              <ElInput v-model="leaveMessage" :maxlength="100" placeholder="给朋友留言">
                 <template #suffix>
                   <Icon
                     icon="ant-design:smile-outlined"
@@ -273,7 +275,7 @@ defineExpose({
                     @click.stop="emojiVisible = !emojiVisible"
                   />
                 </template>
-              </el-input>
+              </ElInput>
               <FacePicker
                 v-model:visible="emojiVisible"
                 mode="emoji"
@@ -284,15 +286,15 @@ defineExpose({
 
             <!-- 操作按钮：选 0/1 显示「发送」、多个显示「分别发送(n)」 -->
             <div class="flex gap-2 justify-end">
-              <el-button @click="visible = false">取消</el-button>
-              <el-button
+              <ElButton @click="visible = false">取消</ElButton>
+              <ElButton
                 type="primary"
                 :loading="sending"
                 :disabled="selectedKeys.length === 0"
                 @click="handleSend"
               >
                 {{ selectedKeys.length > 1 ? `分别发送（${selectedKeys.length}）` : '发送' }}
-              </el-button>
+              </ElButton>
             </div>
           </div>
         </template>
@@ -304,17 +306,17 @@ defineExpose({
 
     <!-- 好友视图的 dialog footer：建群并发送 -->
     <template v-if="view === 'contact'" #footer>
-      <el-button @click="visible = false">取消</el-button>
-      <el-button
+      <ElButton @click="visible = false">取消</ElButton>
+      <ElButton
         type="primary"
         :loading="sending"
         :disabled="selectedFriendIds.length === 0"
         @click="handleCreateGroupAndSend"
       >
         创建群聊并发送
-      </el-button>
+      </ElButton>
     </template>
-  </el-dialog>
+  </ElDialog>
 </template>
 
 <style scoped lang="scss">

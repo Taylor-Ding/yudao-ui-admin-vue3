@@ -5,14 +5,13 @@ import type { FormInstance, FormRules } from 'element-plus'
 import type { CrmBusinessRespVO, CrmBusinessSaveReqVO } from '@/api/crm/business'
 import type { CrmBusinessStatusRespVO } from '@/api/crm/business/status'
 import type { CrmCustomerRespVO } from '@/api/crm/customer'
-import type { UserSimpleRespVO } from '@/api/system/user'
 
 import { createBusiness, getBusiness, updateBusiness } from '@/api/crm/business'
 import { getSimpleBusinessStatusTypeList } from '@/api/crm/business/status'
 import { getSimpleCustomerList } from '@/api/crm/customer'
-import { getSimpleUserList } from '@/api/system/user'
 import { formatYuan, multiplyAmount, percentToRatio } from '@/utils'
 import { getCurrentUserId } from '@/utils/auth'
+import { UserSelect } from '@/views/system/user/components'
 
 import BusinessProductForm from './product-form.vue'
 
@@ -53,13 +52,12 @@ function buildDefaultData(): BusinessFormData {
 const formData = ref<BusinessFormData>(buildDefaultData())
 const formRules = reactive<FormRules>({
   name: [{ required: true, message: '商机名称不能为空', trigger: 'blur' }],
-  customerId: [{ required: true, message: '客户不能为空', trigger: 'blur' }],
-  ownerUserId: [{ required: true, message: '负责人不能为空', trigger: 'blur' }],
-  statusTypeId: [{ required: true, message: '商机状态组不能为空', trigger: 'blur' }],
+  customerId: [{ required: true, message: '客户不能为空', trigger: 'change' }],
+  ownerUserId: [{ required: true, message: '负责人不能为空', trigger: 'change' }],
+  statusTypeId: [{ required: true, message: '商机状态组不能为空', trigger: 'change' }],
   discountPercent: [{ required: true, message: '整单折扣不能为空', trigger: 'blur' }]
 })
 const formRef = ref<FormInstance>()
-const userOptions = ref<UserSimpleRespVO[]>([])
 const statusTypeList = ref<CrmBusinessStatusRespVO[]>([])
 const customerList = ref<CrmCustomerRespVO[]>([])
 const subTabsName = ref('product') // 子表 tab
@@ -117,7 +115,6 @@ async function open(id?: number, customerId?: number, contactId?: number) {
   }
   customerList.value = await getSimpleCustomerList()
   statusTypeList.value = await getSimpleBusinessStatusTypeList()
-  userOptions.value = await getSimpleUserList()
   // 新增时默认负责人为当前用户
   if (!formData.value.id) {
     formData.value.ownerUserId = getCurrentUserId()
@@ -165,106 +162,104 @@ defineExpose({ open })
 
 <template>
   <Dialog :title="title" v-model="dialogVisible" width="1280">
-    <el-form
+    <ElForm
       ref="formRef"
       :model="formData"
       :rules="formRules"
       label-width="120px"
       v-loading="formLoading"
     >
-      <el-row>
-        <el-col :span="8">
-          <el-form-item label="商机名称" prop="name">
-            <el-input v-model="formData.name" placeholder="请输入商机名称" />
-          </el-form-item>
-        </el-col>
-        <el-col :span="8">
-          <el-form-item label="负责人" prop="ownerUserId">
-            <el-select v-model="formData.ownerUserId" :disabled="!!formData.id" class="w-1/1">
-              <el-option
-                v-for="item in userOptions"
-                :key="item.id"
-                :label="item.nickname"
-                :value="item.id"
-              />
-            </el-select>
-          </el-form-item>
-        </el-col>
-        <el-col :span="8">
-          <el-form-item label="客户名称" prop="customerId">
-            <el-select
+      <ElRow>
+        <ElCol :span="8">
+          <ElFormItem label="商机名称" prop="name">
+            <ElInput v-model="formData.name" placeholder="请输入商机名称" />
+          </ElFormItem>
+        </ElCol>
+        <ElCol :span="8">
+          <ElFormItem label="负责人" prop="ownerUserId">
+            <UserSelect
+              v-model="formData.ownerUserId"
+              :disabled="!!formData.id"
+              :clearable="false"
+              placeholder="请选择负责人"
+            />
+          </ElFormItem>
+        </ElCol>
+        <ElCol :span="8">
+          <ElFormItem label="客户名称" prop="customerId">
+            <ElSelect
               :disabled="formData.customerDefault"
               v-model="formData.customerId"
               placeholder="请选择客户"
               class="w-1/1"
             >
-              <el-option
+              <ElOption
                 v-for="item in customerList"
                 :key="item.id"
                 :label="item.name"
                 :value="item.id"
               />
-            </el-select>
-          </el-form-item>
-        </el-col>
-      </el-row>
-      <el-row>
-        <el-col :span="8">
-          <el-form-item label="商机状态组" prop="statusTypeId">
-            <el-select
+            </ElSelect>
+          </ElFormItem>
+        </ElCol>
+      </ElRow>
+      <ElRow>
+        <ElCol :span="8">
+          <ElFormItem label="商机状态组" prop="statusTypeId">
+            <ElSelect
               v-model="formData.statusTypeId"
               placeholder="请选择商机状态组"
               clearable
               class="w-1/1"
               :disabled="!!formData.id"
             >
-              <el-option
+              <ElOption
                 v-for="item in statusTypeList"
                 :key="item.id!"
                 :label="item.name"
                 :value="item.id!"
               />
-            </el-select>
-          </el-form-item>
-        </el-col>
-        <el-col :span="8">
-          <el-form-item label="预计成交日期" prop="dealTime">
-            <el-date-picker
+            </ElSelect>
+          </ElFormItem>
+        </ElCol>
+        <ElCol :span="8">
+          <ElFormItem label="预计成交日期" prop="dealTime">
+            <ElDatePicker
               v-model="formData.dealTime"
               type="date"
               value-format="x"
               placeholder="选择预计成交日期"
               class="!w-1/1"
             />
-          </el-form-item>
-        </el-col>
-        <el-col :span="8">
-          <el-form-item label="备注" prop="remark">
-            <el-input type="textarea" v-model="formData.remark" placeholder="请输入备注" />
-          </el-form-item>
-        </el-col>
-      </el-row>
+          </ElFormItem>
+        </ElCol>
+        <ElCol :span="8">
+          <ElFormItem label="备注" prop="remark">
+            <ElInput type="textarea" v-model="formData.remark" placeholder="请输入备注" />
+          </ElFormItem>
+        </ElCol>
+      </ElRow>
       <!-- 产品清单 -->
       <ContentWrap>
-        <el-tabs v-model="subTabsName" class="-mt-15px -mb-10px">
-          <el-tab-pane label="产品清单" name="product">
+        <ElTabs v-model="subTabsName" class="-mt-15px -mb-10px">
+          <ElTabPane label="产品清单" name="product">
             <BusinessProductForm
               ref="productFormRef"
               :products="formData.products"
               :disabled="false"
             />
-          </el-tab-pane>
-        </el-tabs>
+          </ElTabPane>
+        </ElTabs>
       </ContentWrap>
-      <el-row>
-        <el-col :span="8">
-          <el-form-item label="产品总金额" prop="totalProductPrice">
-            <el-input disabled v-model="formData.totalProductPrice" :formatter="formatYuan" />
-          </el-form-item>
-        </el-col>
-        <el-col :span="8">
-          <el-form-item label="整单折扣（%）" prop="discountPercent">
-            <el-input-number
+      <ElRow>
+        <ElCol :span="8">
+          <ElFormItem label="产品总金额" prop="totalProductPrice">
+            <ElInput disabled v-model="formData.totalProductPrice" :formatter="formatYuan" />
+          </ElFormItem>
+        </ElCol>
+        <ElCol :span="8">
+          <ElFormItem label="整单折扣（%）" prop="discountPercent">
+            <ElInputNumber
               v-model="formData.discountPercent"
               placeholder="请输入整单折扣"
               controls-position="right"
@@ -272,23 +267,23 @@ defineExpose({ open })
               :precision="2"
               class="!w-1/1"
             />
-          </el-form-item>
-        </el-col>
-        <el-col :span="8">
-          <el-form-item label="折扣后金额" prop="price">
-            <el-input
+          </ElFormItem>
+        </ElCol>
+        <ElCol :span="8">
+          <ElFormItem label="折扣后金额" prop="price">
+            <ElInput
               disabled
               v-model="formData.totalPrice"
               placeholder="请输入商机金额"
               :formatter="formatYuan"
             />
-          </el-form-item>
-        </el-col>
-      </el-row>
-    </el-form>
+          </ElFormItem>
+        </ElCol>
+      </ElRow>
+    </ElForm>
     <template #footer>
-      <el-button @click="submitForm" type="primary" :disabled="formLoading">确 定</el-button>
-      <el-button @click="dialogVisible = false">取 消</el-button>
+      <ElButton @click="submitForm" type="primary" :disabled="formLoading">确 定</ElButton>
+      <ElButton @click="dialogVisible = false">取 消</ElButton>
     </template>
   </Dialog>
 </template>

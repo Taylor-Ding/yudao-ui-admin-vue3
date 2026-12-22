@@ -1,5 +1,6 @@
 import request from '@/config/axios'
 
+/** 加班申请 Response VO */
 export interface OaOvertimeApplyRespVO {
   id?: number // 编号
   title?: string // 标题
@@ -17,7 +18,7 @@ export interface OaOvertimeApplyRespVO {
   startUserSelectAssignees?: Record<string, number[]> // 发起人自选审批人
 }
 
-// 加班申请新增/修改 Request VO
+/** 加班申请新增/修改 Request VO */
 export interface OaOvertimeApplySaveReqVO {
   id?: number // 编号
   title?: string // 标题
@@ -34,7 +35,7 @@ export interface OaOvertimeApplyPageReqVO extends PageParam {
   status?: number // 审批状态
 }
 
-/** 创建加班申请草稿 */
+/** 新增加班申请草稿 */
 export const createOvertimeApply = (data: OaOvertimeApplySaveReqVO) => {
   return request.post<number>({ url: '/oa/overtime-apply/create', data })
 }
@@ -49,7 +50,7 @@ export const getOvertimeApply = (id: number) => {
   return request.get<OaOvertimeApplyRespVO>({ url: '/oa/overtime-apply/get', params: { id } })
 }
 
-/** 修改加班申请草稿 */
+/** 更新加班申请草稿 */
 export const updateOvertimeApply = (data: OaOvertimeApplySaveReqVO) => {
   return request.put<boolean>({ url: '/oa/overtime-apply/update', data })
 }

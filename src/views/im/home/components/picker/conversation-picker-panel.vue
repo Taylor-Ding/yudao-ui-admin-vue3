@@ -1,10 +1,9 @@
 <script lang="ts" setup>
 import type { Conversation } from '../../types'
 
-import { computed, ref } from 'vue'
+import { computed } from 'vue'
 
 import { Icon } from '@/components/icon'
-import { useMessage } from '@/hooks/web/useMessage'
 import { ImConversationType } from '@/utils/constants'
 
 import UserAvatar from '../user/user-avatar.vue'
@@ -136,14 +135,14 @@ function handleToggle(conversation: Conversation) {
     >
       <!-- 搜索框 -->
       <div class="flex-shrink-0 px-3 py-2">
-        <el-input v-model="keyword" placeholder="搜索" clearable>
+        <ElInput v-model="keyword" placeholder="搜索" clearable>
           <template #prefix>
             <Icon icon="ant-design:search-outlined" />
           </template>
-        </el-input>
+        </ElInput>
       </div>
 
-      <el-scrollbar class="flex-1">
+      <ElScrollbar class="flex-1">
         <!-- 最近转发横向头像区：keyword 为空 + 有最近转发数据时展示 -->
         <template v-if="showRecentSection">
           <div class="flex justify-between items-center pl-3 pr-2 pb-1.5">
@@ -283,7 +282,7 @@ function handleToggle(conversation: Conversation) {
         >
           {{ keyword ? '没有满足条件的会话' : '暂无会话' }}
         </div>
-      </el-scrollbar>
+      </ElScrollbar>
     </div>
 
     <!-- 右栏 -->
@@ -296,7 +295,7 @@ function handleToggle(conversation: Conversation) {
       </div>
 
       <!-- 已选预览：按 selectedKeys 数组顺序（点击顺序）展示 -->
-      <el-scrollbar class="flex-1">
+      <ElScrollbar class="flex-1">
         <div
           v-for="conversation in selectedConversations"
           :key="getConversationKey(conversation)"
@@ -334,7 +333,7 @@ function handleToggle(conversation: Conversation) {
         >
           从左侧选择好友或群聊
         </div>
-      </el-scrollbar>
+      </ElScrollbar>
 
       <!-- 业务壳塞预览卡 / 留言 / 提交按钮的位置 -->
       <div
