@@ -15,7 +15,6 @@ import FmsVoucherTemplateCategoryForm from './modules/category-form.vue'
 
 defineOptions({ name: 'FmsVoucherTemplate' })
 
-const { t } = useI18n()
 const message = useMessage()
 const router = useRouter()
 const fmsStore = useFmsStore()
@@ -87,7 +86,7 @@ async function handleDeleteCategory(row: FmsVoucherTemplateCategoryRespVO) {
   }
   // 发起删除
   await deleteVoucherTemplateCategory(accountSetId.value, row.id)
-  message.success(t('common.delSuccess'))
+  message.success('删除成功')
   // 刷新列表
   await handleRefresh()
 }
@@ -109,7 +108,7 @@ async function handleDeleteTemplate(row: FmsVoucherTemplateRespVO) {
   }
   // 发起删除
   await deleteVoucherTemplate(accountSetId.value, row.id)
-  message.success(t('common.delSuccess'))
+  message.success('删除成功')
   // 刷新列表
   await handleRefresh()
 }
@@ -119,7 +118,7 @@ onActivated(handleRefresh)
 </script>
 
 <template>
-  <doc-alert
+  <DocAlert
     title="【设置】凭证字、常用摘要、凭证模板"
     url="https://doc.iocoder.cn/fms/config/voucher/"
   />

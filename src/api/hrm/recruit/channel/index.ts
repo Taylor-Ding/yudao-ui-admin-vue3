@@ -2,7 +2,7 @@ import request from '@/config/axios'
 
 /** 招聘渠道 VO */
 export interface HrmRecruitChannelRespVO {
-  id?: number // 招聘渠道编号
+  id: number // 招聘渠道编号
   systemFlag?: boolean // 是否系统内置
   status?: number // 状态
   name: string // 渠道名称
@@ -22,7 +22,7 @@ export interface HrmRecruitChannelSaveReqVO {
 /** 招聘渠道状态修改 VO */
 export interface HrmRecruitChannelStatusReqVO {
   id: number // 招聘渠道编号
-  status: number // 状态
+  status: number // 状态，参见 CommonStatusEnum 枚举
 }
 
 /** 招聘渠道删除 VO */

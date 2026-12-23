@@ -75,7 +75,7 @@ async function submitForm() {
       // 版式内容不回传
       const { id, code, name, remark, version } = data
       await updatePrint({ id, code, name, remark, version })
-      message.success('修改成功')
+      message.success('操作成功')
     } else {
       await createPrint(data)
       message.success('新增成功，可在列表点「设计」编辑版式')

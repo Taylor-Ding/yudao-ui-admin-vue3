@@ -2,21 +2,21 @@ import request from '@/config/axios'
 
 /** 出差申请 Response VO */
 export interface OaTravelApplyRespVO {
-  id?: number // 编号
+  id: number // 编号
   no?: string // 单据编号
   reason?: string // 出差事由
   startTime?: Date // 开始日期
   endTime?: Date // 结束日期
   days?: number // 出差天数
   companion?: string // 同行人
-  estimatedPrice?: number // 预计费用
-  reimburseStatus?: boolean // 报销状态
-  status?: number // 审批状态
+  estimatedPrice?: number // 预计费用（元）
+  reimburseStatus?: boolean // 报销状态，true 已报销
+  status?: number // 审批状态，参见 BpmProcessInstanceStatusEnum 枚举
   processInstanceId?: string // 流程实例编号
   creator?: string // 申请人编号
   creatorName?: string // 申请人姓名
   deptId?: number // 申请部门编号
-  deptName?: string // 申请部门名称
+  deptName?: string // 申请部门
   createTime?: Date // 创建时间
   remark?: string // 备注
   items: TravelApplyItemVO[] // 明细
@@ -25,14 +25,14 @@ export interface OaTravelApplyRespVO {
 
 /** 出差申请新增/修改 Request VO */
 export interface OaTravelApplySaveReqVO {
-  id?: number // 编号
+  id?: number // 编号，新建时不传
   reason?: string // 出差事由
   startTime?: Date // 开始日期
   endTime?: Date // 结束日期
   companion?: string // 同行人
-  estimatedPrice?: number // 预计费用
+  estimatedPrice?: number // 预计费用（元）
   remark?: string // 备注
-  items: TravelApplyItemVO[] // 明细
+  items: TravelApplyItemVO[] // 行程明细
   fileUrls: string[] // 附件地址列表
 }
 
@@ -42,7 +42,7 @@ export interface TravelApplyItemVO {
   arrivalAreaId?: number // 到达地区编号
   startTime?: Date // 开始日期
   endTime?: Date // 结束日期
-  transportType?: number // 交通方式
+  transportType?: number // 交通方式，字典 oa_transport_type
   remark?: string // 备注
 }
 

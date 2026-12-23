@@ -98,13 +98,13 @@ async function submitForm() {
     const data = formData.value as MesWmMiscReceiptSaveReqVO
     if (formType.value === 'create') {
       const res = await createMiscReceipt(data)
-      message.success('新增成功')
+      message.success('操作成功')
       formData.value.id = res
       formData.value.status = MesWmMiscReceiptStatusEnum.PREPARE
       formType.value = 'update'
     } else {
       await updateMiscReceipt(data)
-      message.success('修改成功')
+      message.success('操作成功')
     }
     // 更新快照
     originalFormData.value = JSON.stringify(formData.value)

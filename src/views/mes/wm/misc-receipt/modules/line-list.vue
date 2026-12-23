@@ -131,11 +131,10 @@ async function submitForm() {
     const data = formData.value as MesWmMiscReceiptLineSaveReqVO
     if (lineFormType.value === 'create') {
       await createMiscReceiptLine(data)
-      message.success('新增成功')
     } else {
       await updateMiscReceiptLine(data)
-      message.success('修改成功')
     }
+    message.success('操作成功')
     dialogVisible.value = false
     // 刷新列表
     await handleRefresh()

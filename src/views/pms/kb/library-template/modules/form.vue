@@ -113,11 +113,10 @@ async function submitForm() {
   try {
     if (!formData.value.id) {
       await createKnowledgeLibraryTemplate(formData.value)
-      message.success('新增成功')
     } else {
       await updateKnowledgeLibraryTemplate(formData.value)
-      message.success('修改成功')
     }
+    message.success('操作成功')
     dialogVisible.value = false
     // 发送操作成功的事件
     emit('success')

@@ -42,7 +42,6 @@ export interface IotProductRespVO {
   scriptContent?: string // 数据解析脚本（JS ES5）
   scriptEnabled?: boolean // 是否启用数据解析脚本
   createTime: Date // 创建时间
-  deviceCount?: number // 设备数量（前端扩展：详情页通过 getDeviceCount 回填，后端 VO 不返回）
 }
 
 /** IoT 产品数据解析脚本更新 Request VO（只提交需要修改的字段） */
@@ -56,7 +55,7 @@ export interface IotProductScriptUpdateReqVO {
 export interface IotProductScriptDebugReqVO {
   id: number // 产品编号
   scriptContent: string // 数据解析脚本（JS ES5）
-  direction: 'decode' | 'encode' // 方向：decode 上行解码，encode 下行编码
+  direction: string // 方向，参见 IotProductScriptDirectionEnum 枚举
   inputHex?: string // 上行原始字节的 HEX（decode 时必填，允许空格）
   message?: {
     method: string // 请求方法，参见 IotDeviceMessageMethodEnum 枚举；只支持 thing.property.set、thing.service.invoke
@@ -76,7 +75,7 @@ export interface IotProductScriptDebugError {
 export interface IotProductScriptDebugRespVO {
   success: boolean // 是否成功
   durationMs: number // 执行耗时（毫秒）
-  message?: any // decode：解析出的消息；为空表示没有业务消息（只记录原始消息）
+  message?: Record<string, unknown> | null // decode：解析出的消息；为空表示没有业务消息（只记录原始消息）
   standard?: boolean // encode：是否走标准 JSON 下发
   outputHex?: string // encode：下行字节的 HEX
   error?: IotProductScriptDebugError // 失败信息

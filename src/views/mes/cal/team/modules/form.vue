@@ -87,11 +87,10 @@ async function submitForm() {
     const data = formData.value as MesCalTeamSaveReqVO
     if (formType.value === 'create') {
       await createTeam(data)
-      message.success('新增成功')
     } else {
       await updateTeam(data)
-      message.success('修改成功')
     }
+    message.success('操作成功')
     dialogVisible.value = false
     // 发送操作成功的事件
     emit('success')

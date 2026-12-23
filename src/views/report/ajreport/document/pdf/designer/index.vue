@@ -51,6 +51,7 @@ const IO_MODE = { SERVER: 'server', BROWSER: 'browser' } as const // 导入的�
 const route = useRoute()
 const router = useRouter()
 const message = useMessage()
+const { t } = useI18n()
 
 const hasDesignPermission = checkPermi([AJ_PERMISSION.DOCUMENT.design])
 const reportCode = route.query.reportCode as string | undefined
@@ -157,7 +158,7 @@ function goBack() {
   if (window.history.length > 1) {
     router.back()
   } else {
-    router.push('/report/aj/document')
+    router.push({ name: 'ReportAjDocument' })
   }
 }
 
@@ -560,7 +561,7 @@ async function save() {
       version: pdfVersion
     })
     savedSetParam = setParams
-    message.success('保存成功')
+    message.success(t('common.saveSuccess'))
   } catch (error: any) {
     // 接口错误宿主已提示；文档未就绪等本地错误在此提示
     if (error instanceof Error && !(error as any).isAxiosError) {

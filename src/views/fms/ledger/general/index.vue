@@ -65,7 +65,7 @@ function handleQuery(value: Omit<FmsLedgerListReqVO, 'accountSetId'>) {
 /** 打开科目明细账 */
 function openDetail(row: FmsLedgerGeneralRespVO) {
   router.push({
-    path: '/fms/ledger/detail',
+    name: 'FmsDetailLedger',
     query: {
       subjectId: row.subjectId,
       startMonth: queryParams.startMonth,
@@ -106,7 +106,7 @@ onMounted(init)
 </script>
 
 <template>
-  <doc-alert title="【账簿】账簿管理" url="https://doc.iocoder.cn/fms/ledger/" />
+  <DocAlert title="【账簿】账簿管理" url="https://doc.iocoder.cn/fms/ledger/" />
   <!-- 搜索工作栏 -->
   <ContentWrap>
     <FmsLedgerSearchBar

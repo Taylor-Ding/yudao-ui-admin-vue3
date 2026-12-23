@@ -15,7 +15,6 @@ import { ClueForm } from './components'
 defineOptions({ name: 'CrmClue' })
 
 const message = useMessage()
-const { t } = useI18n()
 const { push } = useRouter()
 
 const loading = ref(true)
@@ -82,7 +81,7 @@ async function handleDelete(id: number) {
   }
   // 发起删除
   await deleteClue(id)
-  message.success(t('common.delSuccess'))
+  message.success('删除成功')
   // 刷新列表
   await handleRefresh()
 }
@@ -248,7 +247,7 @@ onMounted(handleRefresh)
     <ElTable v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
       <ElTableColumn label="线索名称" align="center" prop="name" fixed="left" width="160">
         <template #default="scope">
-          <ElLink :underline="false" type="primary" @click="handleDetail(scope.row.id)">
+          <ElLink underline="never" type="primary" @click="handleDetail(scope.row.id)">
             {{ scope.row.name }}
           </ElLink>
         </template>

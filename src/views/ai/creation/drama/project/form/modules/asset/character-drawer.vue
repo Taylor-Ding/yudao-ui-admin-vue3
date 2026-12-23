@@ -100,7 +100,7 @@ async function handleSave() {
     } else {
       characterId.value = await createDramaCharacter(data)
     }
-    message.success('保存成功')
+    message.success(t('common.saveSuccess'))
     emit('refresh')
   } finally {
     saving.value = false
@@ -137,7 +137,7 @@ async function handleCreateAppearance() {
 /** 保存形象设定 */
 async function handleSaveAppearance(appearance: AiDramaAppearanceRespVO) {
   await updateDramaAppearance({ id: appearance.id, ...appearanceForms[appearance.id] })
-  message.success('保存成功')
+  message.success(t('common.saveSuccess'))
   emit('refresh')
 }
 
@@ -159,7 +159,7 @@ async function handleDeleteCandidate(appearance: AiDramaAppearanceRespVO, index:
     return
   }
   await deleteDramaAppearanceCandidate(appearance.id, index)
-  message.success(t('common.delSuccess'))
+  message.success('删除成功')
   emit('refresh')
 }
 
@@ -190,7 +190,7 @@ async function handleDeleteAppearance(id: number) {
     return
   }
   await deleteDramaAppearance(id)
-  message.success(t('common.delSuccess'))
+  message.success('删除成功')
   emit('refresh')
 }
 
@@ -205,7 +205,7 @@ async function handleUploadAudio() {
     fileUrl: uploadAudioUrl.value
   })
   uploadAudioUrl.value = ''
-  message.success('保存成功')
+  message.success(t('common.saveSuccess'))
   emit('refresh')
 }
 
@@ -223,7 +223,7 @@ async function handleDeleteAudio(id: number) {
     return
   }
   await deleteDramaAudio(id)
-  message.success(t('common.delSuccess'))
+  message.success('删除成功')
   emit('refresh')
 }
 

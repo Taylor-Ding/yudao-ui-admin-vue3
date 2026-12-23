@@ -61,7 +61,7 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <doc-alert title="【薪资】月度工资、工资条" url="https://doc.iocoder.cn/hrm/salary/payroll/" />
+  <DocAlert title="【薪资】月度工资、工资条" url="https://doc.iocoder.cn/hrm/salary/payroll/" />
 
   <!-- 搜索工作栏 -->
   <ContentWrap>
@@ -94,7 +94,7 @@ onMounted(handleRefresh)
     <ElTable v-loading="loading" :data="list" :show-overflow-tooltip="true" :stripe="true">
       <ElTableColumn fixed="left" label="工资表" min-width="180" prop="title">
         <template #default="scope">
-          <ElLink :underline="false" type="primary" @click="handleDetail(scope.row.id)">
+          <ElLink underline="never" type="primary" @click="handleDetail(scope.row.id)">
             {{ scope.row.title }}
           </ElLink>
         </template>

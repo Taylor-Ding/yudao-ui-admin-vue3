@@ -21,7 +21,6 @@ type FollowUpContact = CrmContactRespVO // 从联系人列表选择的联系人
 defineOptions({ name: 'FollowUpRecordForm' })
 const emit = defineEmits<{ success: [] }>()
 
-const { t } = useI18n()
 const message = useMessage()
 
 const dialogVisible = ref(false)
@@ -71,7 +70,7 @@ async function submitForm() {
       businessIds: formData.value.businesses.map((item) => item.id)
     } as CrmFollowUpRecordSaveReqVO
     await createFollowUpRecord(data)
-    message.success(t('common.createSuccess'))
+    message.success('操作成功')
     dialogVisible.value = false
     // 发送操作成功的事件
     emit('success')
@@ -110,7 +109,6 @@ function handleAddBusiness(_businessIds: number[], newBusinesses: CrmBusinessRes
 
 /** 重置表单 */
 function resetForm() {
-  formRef.value?.resetFields()
   formData.value = {
     bizId: undefined,
     bizType: undefined,
@@ -122,6 +120,7 @@ function resetForm() {
     businesses: [],
     contacts: []
   }
+  formRef.value?.resetFields()
 }
 
 /** 供父组件打开表单弹窗 */

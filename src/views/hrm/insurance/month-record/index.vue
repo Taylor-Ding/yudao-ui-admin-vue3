@@ -112,7 +112,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <doc-alert title="【社保】社保管理" url="https://doc.iocoder.cn/hrm/insurance/" />
+  <DocAlert title="【社保】社保管理" url="https://doc.iocoder.cn/hrm/insurance/" />
 
   <ContentWrap>
     <div class="mb-16px flex items-center justify-between">
@@ -140,7 +140,7 @@ onMounted(() => {
     <ElTable v-loading="loading" :data="list" :show-overflow-tooltip="true" :stripe="true">
       <ElTableColumn fixed="left" label="社保表" min-width="190" prop="title">
         <template #default="scope">
-          <ElLink :underline="false" type="primary" @click="handleDetail(scope.row.id)">
+          <ElLink underline="never" type="primary" @click="handleDetail(scope.row.id)">
             {{ scope.row.title }}
           </ElLink>
         </template>

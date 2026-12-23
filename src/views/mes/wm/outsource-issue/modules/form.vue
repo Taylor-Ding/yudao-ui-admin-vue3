@@ -34,7 +34,6 @@ const emit = defineEmits<{ success: [] }>()
 
 const message = useMessage()
 const dialogVisible = ref(false)
-const formLoading = ref(false)
 const formType = ref<string>('create') // 表单的类型：create / update / stock / finish / detail
 const isEditable = computed(() => ['create', 'update'].includes(formType.value))
 const isStock = computed(() => formType.value === 'stock') // 是否为拣货模式
@@ -51,6 +50,7 @@ const title = computed(() => {
   }
   return titles[formType.value] || formType.value
 })
+const formLoading = ref(false)
 const defaultData: Partial<MesWmOutsourceIssueRespVO> = {
   id: undefined,
   code: undefined,
@@ -120,14 +120,14 @@ async function submitForm() {
     const data = formData.value as MesWmOutsourceIssueSaveReqVO
     if (formType.value === 'create') {
       const res = await createOutsourceIssue(data)
-      message.success('新增成功')
+      message.success('操作成功')
       // 创建成功后，更新表单数据和状态为编辑模式
       formData.value.id = res
       formData.value.status = MesWmOutsourceIssueStatusEnum.PREPARE
       formType.value = 'update'
     } else {
       await updateOutsourceIssue(data)
-      message.success('修改成功')
+      message.success('操作成功')
     }
     // 更新快照
     originalFormData.value = JSON.stringify(formData.value)

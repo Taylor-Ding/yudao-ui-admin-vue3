@@ -1,7 +1,9 @@
 <script lang="ts" setup>
 import type { TableColumnCtx } from 'element-plus'
-import type { HrmInsuranceMonthEmployeeRecordRespVO } from '@/api/hrm/insurance/month-record/employee'
-import type { HrmInsuranceSchemeProjectRespVO } from '@/api/hrm/insurance/scheme'
+import type {
+  HrmInsuranceMonthEmployeeProjectRespVO,
+  HrmInsuranceMonthEmployeeRecordRespVO
+} from '@/api/hrm/insurance/month-record/employee'
 import { DICT_TYPE, HrmInsuranceSchemeType } from '@/utils/constants'
 import { getInsuranceMonthEmployeeRecord } from '@/api/hrm/insurance/month-record/employee'
 import {
@@ -17,7 +19,7 @@ defineProps<{
   editable?: boolean
 }>()
 
-type DetailProject = HrmInsuranceSchemeProjectRespVO & { totalAmount: number }
+type DetailProject = HrmInsuranceMonthEmployeeProjectRespVO & { totalAmount: number }
 interface SummaryParam {
   columns: TableColumnCtx<DetailProject>[]
   data: DetailProject[]
@@ -94,7 +96,7 @@ defineExpose({ open })
         <div class="min-w-0">
           <div class="flex items-center gap-10px">
             <span class="truncate text-20px font-600">{{ detail?.employeeName }}</span>
-            <dict-tag :type="DICT_TYPE.HRM_INSURANCE_EMP_STATUS" :value="detail?.status ?? ''" />
+            <DictTag :type="DICT_TYPE.HRM_INSURANCE_EMP_STATUS" :value="detail?.status ?? ''" />
           </div>
           <div class="mt-6px text-13px text-[var(--el-text-color-secondary)]">
             {{ detail?.postName }}
@@ -116,7 +118,7 @@ defineExpose({ open })
 
       <ElDescriptions :column="3" border class="mb-20px">
         <ElDescriptionsItem label="性别">
-          <dict-tag
+          <DictTag
             v-if="detail?.sex != null"
             :type="DICT_TYPE.SYSTEM_USER_SEX"
             :value="detail.sex"
@@ -126,7 +128,7 @@ defineExpose({ open })
         <ElDescriptionsItem label="工号">{{ detail?.jobNumber }}</ElDescriptionsItem>
         <ElDescriptionsItem label="部门">{{ detail?.deptName }}</ElDescriptionsItem>
         <ElDescriptionsItem label="员工状态">
-          <dict-tag
+          <DictTag
             v-if="detail?.employeeStatus != null"
             :type="DICT_TYPE.HRM_EMPLOYEE_STATUS"
             :value="detail.employeeStatus"

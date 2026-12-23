@@ -2,11 +2,7 @@
 <script lang="ts" setup>
 import type { CodegenDetailRespVO, CodegenUpdateReqVO } from '@/api/infra/codegen'
 
-import {
-  createEmptyCodegenTableRespVO,
-  getCodegenDetail,
-  updateCodegenTable
-} from '@/api/infra/codegen'
+import { createEmptyCodegenTable, getCodegenDetail, updateCodegenTable } from '@/api/infra/codegen'
 import { useTagsViewStore } from '@/store/modules/tagsView'
 import { parseId } from '@/utils'
 
@@ -16,7 +12,6 @@ import GenerateInfoForm from '../modules/generation-info.vue'
 
 defineOptions({ name: 'InfraCodegenEditTable' })
 
-const { t } = useI18n()
 const message = useMessage()
 const { push, currentRoute } = useRouter()
 const { query } = useRoute()
@@ -27,7 +22,7 @@ const activeName = ref('colum')
 const basicInfoRef = ref<InstanceType<typeof BasicInfoForm>>()
 const generateInfoRef = ref<InstanceType<typeof GenerateInfoForm>>()
 const formData = ref<CodegenDetailRespVO>({
-  table: createEmptyCodegenTableRespVO(),
+  table: createEmptyCodegenTable(),
   columns: []
 })
 
@@ -61,7 +56,7 @@ async function submitForm() {
   try {
     // 提交请求
     await updateCodegenTable(formData.value as CodegenUpdateReqVO)
-    message.success(t('common.updateSuccess'))
+    message.success('操作成功')
     handleClose()
   } finally {
     formLoading.value = false

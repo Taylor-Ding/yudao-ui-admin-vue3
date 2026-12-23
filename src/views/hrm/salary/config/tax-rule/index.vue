@@ -9,7 +9,6 @@ import SalaryTaxRuleForm from './modules/salary-tax-rule-form.vue'
 defineOptions({ name: 'HrmSalaryTaxRule' })
 
 const message = useMessage() // 消息弹窗
-const { t } = useI18n() // 国际化
 const loading = ref(false) // 列表加载中
 const list = ref<HrmSalaryTaxRuleRespVO[]>([]) // 计税规则列表
 const formRef = ref<InstanceType<typeof SalaryTaxRuleForm>>() // 计税规则表单
@@ -41,7 +40,7 @@ async function handleDelete(id?: number) {
   }
   // 发起删除
   await deleteSalaryTaxRule(id)
-  message.success(t('common.delSuccess'))
+  message.success('删除成功')
   // 刷新列表
   await handleRefresh()
 }
@@ -51,7 +50,7 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <doc-alert
+  <DocAlert
     title="【薪资】计薪设置、薪资档案、月度工资、工资条"
     url="https://doc.iocoder.cn/hrm/salary/config/"
   />
@@ -80,7 +79,7 @@ onMounted(handleRefresh)
       />
       <ElTableColumn label="个税类型" align="center" prop="type" width="140">
         <template #default="scope">
-          <dict-tag :type="DICT_TYPE.HRM_SALARY_TAX_TYPE" :value="scope.row.type" />
+          <DictTag :type="DICT_TYPE.HRM_SALARY_TAX_TYPE" :value="scope.row.type" />
         </template>
       </ElTableColumn>
       <ElTableColumn label="计税周期" align="center" prop="cycleType" min-width="360">

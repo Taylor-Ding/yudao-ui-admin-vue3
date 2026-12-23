@@ -1,5 +1,4 @@
-<!-- AI Agent 编排台：新增、修改【我的】Agent。左栏是基础信息、模型与对话设定，右栏是能力配置与能力预览；运行控制等在「高级设置」里。
-     智能体类型为「远端 A2A」时，右栏换成 A2A 连接配置，本地的模型、系统指令、能力配置与高级设置不生效 -->
+<!-- AI Agent 编排台：新增、修改【我的】Agent -->
 <script setup lang="ts">
 import type {
   AiAgentA2aConfig,
@@ -38,7 +37,6 @@ import AgentResourceCard from './modules/resource-card.vue'
 
 defineOptions({ name: 'AiAgentDesign' })
 
-const { t } = useI18n()
 const message = useMessage()
 const route = useRoute()
 const router = useRouter()
@@ -196,11 +194,10 @@ async function submitForm(chat: boolean) {
     const create = creating.value
     if (create) {
       formData.value.id = await createAgentMy(data)
-      message.success(t('common.createSuccess'))
     } else {
       await updateAgentMy(data)
-      message.success(t('common.updateSuccess'))
     }
+    message.success('操作成功')
     promptBackup.value = undefined
     // 去对话；或者新增后换到这个 Agent 的编排地址，继续编辑时走修改
     if (chat) {
@@ -255,7 +252,6 @@ watch(activeTab, async (tab) => {
   }
 })
 
-/** 系统指令的 AI 生成、AI 优化：复用草稿接口，只取其中的系统指令；替换前留一份备份用于撤销 */
 const promptLoading = ref(false) // 生成中
 const promptBackup = ref<string>() // 替换前的系统指令；undefined 表示没有可撤销的内容
 let promptController: AbortController | undefined // 进行中请求的取消控制器
@@ -286,7 +282,7 @@ async function generatePrompt(optimize: boolean) {
       return
     }
   }
-  // 提交请求
+  // 提交请求：复用草稿接口，只取其中的系统指令
   const controller = new AbortController()
   promptController = controller
   promptLoading.value = true

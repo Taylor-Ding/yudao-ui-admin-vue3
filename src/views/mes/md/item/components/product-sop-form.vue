@@ -23,7 +23,6 @@ const props = defineProps<{
 
 const isReadOnly = computed(() => props.formType === 'detail')
 
-const { t } = useI18n()
 const message = useMessage()
 const loading = ref(false)
 const list = ref<MesMdProductSopRespVO[]>([])
@@ -112,11 +111,10 @@ async function submitForm() {
     const data = formData.value as MesMdProductSopSaveReqVO
     if (data.id) {
       await updateProductSop(data)
-      message.success(t('common.updateSuccess'))
     } else {
       await createProductSop(data)
-      message.success(t('common.createSuccess'))
     }
+    message.success('操作成功')
     dialogVisible.value = false
     // 刷新列表
     await handleRefresh()

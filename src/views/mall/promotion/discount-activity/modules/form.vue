@@ -229,11 +229,10 @@ async function submitForm() {
     // 提交请求
     if (!formData.value.id) {
       await createDiscountActivity(data)
-      message.success(t('common.createSuccess'))
     } else {
       await updateDiscountActivity(data)
-      message.success(t('common.updateSuccess'))
     }
+    message.success('操作成功')
     dialogVisible.value = false
     emit('success')
   } finally {
@@ -284,14 +283,14 @@ async function resetForm() {
 
 /** 删除 SPU */
 function deleteSpu(spuId: number) {
-  spuIds.value.splice(
-    spuIds.value.findIndex((item) => item == spuId),
-    1
-  )
-  spuPropertyList.value.splice(
-    spuPropertyList.value.findIndex((item) => item.spuId == spuId),
-    1
-  )
+  const spuIdIndex = spuIds.value.indexOf(spuId)
+  if (spuIdIndex !== -1) {
+    spuIds.value.splice(spuIdIndex, 1)
+  }
+  const propertyIndex = spuPropertyList.value.findIndex((item) => item.spuId === spuId)
+  if (propertyIndex !== -1) {
+    spuPropertyList.value.splice(propertyIndex, 1)
+  }
 }
 
 /** 供父组件打开表单弹窗 */

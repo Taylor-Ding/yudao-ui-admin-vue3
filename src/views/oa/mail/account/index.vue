@@ -17,7 +17,6 @@ import MailAccountForm from './modules/mail-account-form.vue'
 
 defineOptions({ name: 'OaMailAccount' })
 
-const { t } = useI18n() // 国际化
 const message = useMessage() // 消息弹窗
 
 const loading = ref(false) // 列表加载状态
@@ -100,7 +99,7 @@ async function handleDelete(id: number) {
   }
   // 发起删除
   await deleteMailAccount(id)
-  message.success(t('common.delSuccess'))
+  message.success('删除成功')
   // 刷新列表
   await handleRefresh()
 }
@@ -110,7 +109,7 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <doc-alert title="【办公】企业邮箱" url="https://doc.iocoder.cn/oa/mail/" />
+  <DocAlert title="【办公】企业邮箱" url="https://doc.iocoder.cn/oa/mail/" />
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm
@@ -169,7 +168,7 @@ onMounted(handleRefresh)
       </ElTableColumn>
       <ElTableColumn label="状态" width="100">
         <template #default="{ row }">
-          <dict-tag :type="DICT_TYPE.COMMON_STATUS" :value="row.status" />
+          <DictTag :type="DICT_TYPE.COMMON_STATUS" :value="row.status" />
         </template>
       </ElTableColumn>
       <ElTableColumn label="操作" width="300">

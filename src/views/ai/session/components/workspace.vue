@@ -374,7 +374,7 @@ defineExpose({ refresh })
       <span class="flex-shrink-0 text-14px font-600 text-[var(--el-text-color-primary)]">
         工作空间
       </span>
-      <dict-tag
+      <DictTag
         v-if="workspace?.backendType"
         :type="DICT_TYPE.AI_SANDBOX_BACKEND_TYPE"
         :value="workspace.backendType"

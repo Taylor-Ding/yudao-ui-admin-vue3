@@ -19,7 +19,6 @@ const props = defineProps<{
   disabled?: boolean
 }>()
 
-const { t } = useI18n()
 const message = useMessage()
 
 const loading = ref(false)
@@ -37,7 +36,7 @@ const title = computed(() => {
 const formLoading = ref(false)
 const formType = ref('')
 const isDetail = computed(() => formType.value === 'detail')
-const formData = ref<MesProTaskSaveReqVO>({})
+const formData = ref<Partial<MesProTaskSaveReqVO>>({})
 const formRules = reactive<FormRules>({
   workstationId: [{ required: true, message: '工作站不能为空', trigger: 'change' }],
   quantity: [
@@ -106,11 +105,10 @@ async function submitForm() {
     const data = formData.value
     if (formType.value === 'create') {
       await createTask(data)
-      message.success(t('common.createSuccess'))
     } else {
       await updateTask(data)
-      message.success(t('common.updateSuccess'))
     }
+    message.success('操作成功')
     dialogVisible.value = false
     await handleRefresh()
   } finally {
@@ -127,7 +125,7 @@ async function handleDelete(id: number) {
   }
   // 发起删除
   await deleteTask(id)
-  message.success(t('common.delSuccess'))
+  message.success('删除成功')
   // 刷新列表
   await handleRefresh()
 }

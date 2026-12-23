@@ -13,7 +13,6 @@ import FmsAuxiliaryTypeForm from './modules/type-form.vue'
 defineOptions({ name: 'FmsAuxiliary' })
 
 const message = useMessage()
-const { t } = useI18n()
 const route = useRoute()
 const fmsStore = useFmsStore()
 
@@ -70,7 +69,7 @@ async function handleDelete(item: FmsAuxiliaryTypeRespVO) {
     return
   }
   await deleteAuxiliaryType(accountSetId.value, item.id)
-  message.success(t('common.delSuccess'))
+  message.success('删除成功')
   await handleRefresh()
 }
 
@@ -87,7 +86,7 @@ watch(
 </script>
 
 <template>
-  <doc-alert
+  <DocAlert
     title="【设置】币别、科目、辅助核算、初始余额"
     url="https://doc.iocoder.cn/fms/config/accounting/"
   />

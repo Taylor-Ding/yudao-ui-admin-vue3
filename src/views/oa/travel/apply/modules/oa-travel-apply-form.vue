@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { OaTravelApplyRespVO } from '@/api/oa/travel/apply'
+import type { OaTravelApplyRespVO, OaTravelApplySaveReqVO } from '@/api/oa/travel/apply'
 import type { FormInstance } from 'element-plus'
 
 import dayjs from 'dayjs'
@@ -21,7 +21,7 @@ const message = useMessage()
 const dialogVisible = ref(false)
 const dialogTitle = ref('')
 const formLoading = ref(false)
-const formData = ref<OaTravelApplyRespVO>({
+const formData = ref<OaTravelApplySaveReqVO & Partial<OaTravelApplyRespVO>>({
   status: BpmProcessInstanceStatus.NOT_START,
   items: [],
   fileUrls: []
@@ -94,7 +94,7 @@ async function submitForm() {
     } else {
       formData.value.id = await createTravelApply(formData.value)
     }
-    message.success('保存成功')
+    message.success(t('common.saveSuccess'))
     dialogVisible.value = false
     emit('success')
   } finally {

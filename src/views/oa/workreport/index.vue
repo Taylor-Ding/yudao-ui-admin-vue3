@@ -24,7 +24,6 @@ import OaWorkReportForm from './oa-work-report-form.vue'
 
 defineOptions({ name: 'OaWorkReport' })
 
-const { t } = useI18n()
 const message = useMessage()
 
 const loading = ref(true)
@@ -133,7 +132,7 @@ async function handleDelete(id: number) {
   }
   // 发起删除
   await deleteWorkReport(id)
-  message.success(t('common.delSuccess'))
+  message.success('删除成功')
   // 刷新列表
   await handleRefresh()
 }
@@ -143,7 +142,7 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <doc-alert
+  <DocAlert
     title="【协作】日程、任务、计划与汇报"
     url="https://doc.iocoder.cn/oa/collaboration/work/"
   />
@@ -264,19 +263,19 @@ onMounted(handleRefresh)
     <ElTable v-loading="loading" :data="list">
       <ElTableColumn label="单据编号" prop="no" width="185" show-overflow-tooltip>
         <template #default="scope">
-          <ElLink type="primary" :underline="false" @click="handleForm('detail', scope.row.id)">
+          <ElLink type="primary" underline="never" @click="handleForm('detail', scope.row.id)">
             {{ scope.row.no }}
           </ElLink>
         </template>
       </ElTableColumn>
       <ElTableColumn label="状态" prop="status" width="90">
         <template #default="scope">
-          <dict-tag :type="DICT_TYPE.OA_WORK_REPORT_STATUS" :value="scope.row.status" />
+          <DictTag :type="DICT_TYPE.OA_WORK_REPORT_STATUS" :value="scope.row.status" />
         </template>
       </ElTableColumn>
       <ElTableColumn label="汇报类型" width="100">
         <template #default="scope">
-          <dict-tag :type="DICT_TYPE.OA_WORK_REPORT_TYPE" :value="scope.row.type" />
+          <DictTag :type="DICT_TYPE.OA_WORK_REPORT_TYPE" :value="scope.row.type" />
         </template>
       </ElTableColumn>
       <ElTableColumn
@@ -287,7 +286,7 @@ onMounted(handleRefresh)
       />
       <ElTableColumn label="汇报标题" prop="title" min-width="220" show-overflow-tooltip>
         <template #default="scope">
-          <ElLink type="primary" :underline="false" @click="handleForm('detail', scope.row.id)">
+          <ElLink type="primary" underline="never" @click="handleForm('detail', scope.row.id)">
             {{ scope.row.title }}
           </ElLink>
         </template>

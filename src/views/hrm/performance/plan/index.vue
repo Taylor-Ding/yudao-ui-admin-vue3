@@ -19,7 +19,6 @@ import { formatHrmDateRange } from '@/views/hrm/utils'
 defineOptions({ name: 'HrmPerformancePlan' })
 
 const message = useMessage() // 消息弹窗
-const { t } = useI18n() // 国际化
 const { push } = useRouter() // 路由操作
 const loading = ref(false) // 列表的加载中
 const total = ref(0) // 列表的总页数
@@ -145,7 +144,7 @@ async function handleAction(
   } else {
     await terminatePerformancePlan(plan.id!)
   }
-  message.success(t('common.updateSuccess'))
+  message.success('操作成功')
   await refresh()
 }
 
@@ -158,7 +157,7 @@ async function handleDelete(plan: HrmPerformancePlanRespVO) {
   }
   // 发起删除
   await deletePerformancePlan(plan.id!)
-  message.success(t('common.delSuccess'))
+  message.success('删除成功')
   await refresh()
 }
 
@@ -167,7 +166,7 @@ onMounted(refresh)
 </script>
 
 <template>
-  <doc-alert
+  <DocAlert
     title="【绩效】绩效模板、绩效计划"
     url="https://doc.iocoder.cn/hrm/performance/template-plan/"
   />
@@ -249,12 +248,12 @@ onMounted(refresh)
       </ElTableColumn>
       <ElTableColumn label="状态" align="center" prop="status" width="100">
         <template #default="scope">
-          <dict-tag :type="DICT_TYPE.HRM_PERFORMANCE_PLAN_STATUS" :value="scope.row.status" />
+          <DictTag :type="DICT_TYPE.HRM_PERFORMANCE_PLAN_STATUS" :value="scope.row.status" />
         </template>
       </ElTableColumn>
       <ElTableColumn label="阶段" align="center" prop="stageType" width="110">
         <template #default="scope">
-          <dict-tag :type="DICT_TYPE.HRM_PERFORMANCE_STAGE_STATUS" :value="scope.row.stageType" />
+          <DictTag :type="DICT_TYPE.HRM_PERFORMANCE_STAGE_STATUS" :value="scope.row.stageType" />
         </template>
       </ElTableColumn>
       <ElTableColumn label="阶段人数" min-width="260">

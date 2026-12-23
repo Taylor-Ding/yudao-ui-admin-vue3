@@ -12,7 +12,6 @@ import SalaryChangeTemplateForm from './modules/salary-change-template-form.vue'
 defineOptions({ name: 'HrmSalaryChangeTemplate' })
 
 const message = useMessage() // 消息弹窗
-const { t } = useI18n() // 国际化
 const loading = ref(false) // 列表的加载中
 const list = ref<HrmSalaryChangeTemplateRespVO[]>([]) // 列表的数据
 const formRef = ref<InstanceType<typeof SalaryChangeTemplateForm>>() // 表单 Ref
@@ -41,7 +40,7 @@ async function handleDelete(id: number) {
   }
   // 发起删除
   await deleteSalaryChangeTemplate(id)
-  message.success(t('common.delSuccess'))
+  message.success('删除成功')
   // 刷新列表
   await handleRefresh()
 }
@@ -51,7 +50,7 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <doc-alert
+  <DocAlert
     title="【薪资】计薪设置、薪资档案、月度工资、工资条"
     url="https://doc.iocoder.cn/hrm/salary/config/"
   />

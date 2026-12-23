@@ -2,16 +2,16 @@
 <script lang="ts" setup>
 import type { FormInstance } from 'element-plus'
 
-import type { DictDataPageReqVO, DictDataRespVO } from '@/api/system/dict/dict.data'
-import type { DictTypeSimpleRespVO } from '@/api/system/dict/dict.type'
+import type { DictDataPageReqVO, DictDataRespVO } from '@/api/system/dict/data'
+import type { DictTypeSimpleRespVO } from '@/api/system/dict/type'
 
 import {
   deleteDictData,
   deleteDictDataList,
   exportDictData,
   getDictDataPage
-} from '@/api/system/dict/dict.data'
-import { getSimpleDictTypeList } from '@/api/system/dict/dict.type'
+} from '@/api/system/dict/data'
+import { getSimpleDictTypeList } from '@/api/system/dict/type'
 import { useDictStore } from '@/store/modules/dict'
 import { DICT_TYPE } from '@/utils/constants'
 import { getIntDictOptions } from '@/utils/dict'
@@ -23,7 +23,6 @@ import DictDataForm from './modules/form.vue'
 defineOptions({ name: 'SystemDictData' })
 
 const message = useMessage()
-const { t } = useI18n()
 const dictStore = useDictStore()
 const route = useRoute()
 
@@ -93,7 +92,7 @@ async function handleDelete(id: number) {
   }
   // 发起删除
   await deleteDictData(id)
-  message.success(t('common.delSuccess'))
+  message.success('删除成功')
   refreshDictCache()
   // 刷新列表
   await handleRefresh()
@@ -114,7 +113,7 @@ async function handleDeleteBatch() {
   // 发起批量删除
   await deleteDictDataList(checkedIds.value)
   checkedIds.value = []
-  message.success(t('common.delSuccess'))
+  message.success('删除成功')
   refreshDictCache()
   // 刷新列表
   await handleRefresh()

@@ -11,7 +11,6 @@ import { formatDateTime, dateTimeColumnFormatter } from '@/utils/date'
 
 defineOptions({ name: 'PayDemoOrder' })
 
-const { t } = useI18n()
 const router = useRouter()
 const message = useMessage()
 
@@ -116,7 +115,7 @@ async function submitForm() {
   try {
     // 提交请求
     await createDemoOrder(formData.value as PayDemoOrderCreateReqVO)
-    message.success(t('common.createSuccess'))
+    message.success('操作成功')
     dialogVisible.value = false
   } finally {
     formLoading.value = false
@@ -137,10 +136,10 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <doc-alert title="支付宝支付接入" url="https://doc.iocoder.cn/pay/alipay-pay-demo/" />
-  <doc-alert title="支付宝、微信退款接入" url="https://doc.iocoder.cn/pay/refund-demo/" />
-  <doc-alert title="微信公众号支付接入" url="https://doc.iocoder.cn/pay/wx-pub-pay-demo/" />
-  <doc-alert title="微信小程序支付接入" url="https://doc.iocoder.cn/pay/wx-lite-pay-demo/" />
+  <DocAlert title="支付宝支付接入" url="https://doc.iocoder.cn/pay/alipay-pay-demo/" />
+  <DocAlert title="支付宝、微信退款接入" url="https://doc.iocoder.cn/pay/refund-demo/" />
+  <DocAlert title="微信公众号支付接入" url="https://doc.iocoder.cn/pay/wx-pub-pay-demo/" />
+  <DocAlert title="微信小程序支付接入" url="https://doc.iocoder.cn/pay/wx-lite-pay-demo/" />
 
   <!-- 操作工具栏 -->
   <ElRow :gutter="10" class="mb8">

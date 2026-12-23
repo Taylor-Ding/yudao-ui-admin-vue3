@@ -21,6 +21,7 @@ defineOptions({ name: 'AiDramaIdeaStep' })
 const props = defineProps<{ detail?: AiDramaProjectDetailRespVO }>()
 const emit = defineEmits<{ refresh: []; next: [step: number]; created: [id: number] }>()
 const message = useMessage()
+const { t } = useI18n()
 
 const formRef = ref<FormInstance>()
 const project = props.detail?.project
@@ -109,7 +110,7 @@ async function handleSave() {
       return
     }
     if (project) {
-      message.success('保存成功')
+      message.success(t('common.saveSuccess'))
       emit('refresh')
     } else {
       message.success('创建成功')
@@ -145,7 +146,7 @@ if (!project) {
   watchJob()
   onMounted(() => (clock = setInterval(() => (now.value = Date.now()), 1000)))
   onBeforeUnmount(() => clock && clearInterval(clock))
-  // 生成成功：进入新项目的剧本审阅；离开新建页时只提示，不跳转（见 useScriptCreate）
+  /** 生成成功：进入新项目的剧本审阅；离开新建页时只提示，不跳转（见 useScriptCreate） */
   watch(
     () => createJob.value?.status,
     (status) => {

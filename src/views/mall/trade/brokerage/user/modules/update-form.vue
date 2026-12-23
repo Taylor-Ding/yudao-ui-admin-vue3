@@ -5,12 +5,12 @@ import type { FormInstance } from 'element-plus'
 import type { BrokerageUserRespVO } from '@/api/mall/trade/brokerage/user'
 
 import { getBrokerageUser, updateBindUser } from '@/api/mall/trade/brokerage/user'
+import { parseId } from '@/utils'
 import { formatDateTime } from '@/utils/date'
 
 defineOptions({ name: 'BrokerageUserUpdateForm' })
 const emit = defineEmits<{ success: [value: boolean] }>()
 
-const { t } = useI18n()
 const message = useMessage()
 
 const dialogVisible = ref(false)
@@ -46,7 +46,7 @@ async function submitForm() {
     return
   }
   // 未查找到合适的上级
-  if (!bindUser.value) {
+  if (!bindUser.value || bindUser.value.id !== parseId(formData.value.bindUserId)) {
     message.error('请先查询并确认推广人')
     return
   }
@@ -55,7 +55,7 @@ async function submitForm() {
   try {
     // 提交请求
     await updateBindUser(formData.value)
-    message.success(t('common.updateSuccess'))
+    message.success('操作成功')
     dialogVisible.value = false
     emit('success', true)
   } finally {
@@ -75,7 +75,7 @@ function resetForm() {
 
 /** 查询推广员 */
 async function handleGetUser() {
-  if (formData.value.bindUserId == formData.value.id) {
+  if (parseId(formData.value.bindUserId) === formData.value.id) {
     message.error('不能绑定自己为推广人')
     return
   }

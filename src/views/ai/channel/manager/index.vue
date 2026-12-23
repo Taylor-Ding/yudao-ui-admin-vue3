@@ -12,7 +12,6 @@ import { getChannelPage, updateChannelStatus } from '@/api/ai/channel'
 defineOptions({ name: 'AiChannelManager' })
 
 const message = useMessage()
-const { t } = useI18n()
 
 const loading = ref(true)
 const list = ref<AiChannelRespVO[]>([])
@@ -65,7 +64,7 @@ async function handleStatusChange(row: AiChannelRespVO) {
     row.status = enable ? CommonStatusEnum.DISABLE : CommonStatusEnum.ENABLE
     return
   }
-  message.success(t('common.updateSuccess'))
+  message.success('操作成功')
   await handleRefresh()
 }
 
@@ -138,7 +137,7 @@ onMounted(handleRefresh)
       <ElTableColumn label="渠道名称" align="center" prop="name" min-width="140" />
       <ElTableColumn label="渠道类型" align="center" prop="type" width="100">
         <template #default="scope">
-          <dict-tag :type="DICT_TYPE.AI_CHANNEL_TYPE" :value="scope.row.type" />
+          <DictTag :type="DICT_TYPE.AI_CHANNEL_TYPE" :value="scope.row.type" />
         </template>
       </ElTableColumn>
       <ElTableColumn label="所属用户" align="center" min-width="110">

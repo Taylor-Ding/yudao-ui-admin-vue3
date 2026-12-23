@@ -13,7 +13,6 @@ import OaAnnouncementForm from './modules/oa-announcement-form.vue'
 defineOptions({ name: 'OaAnnouncementList' })
 
 const message = useMessage()
-const { t } = useI18n()
 
 const loading = ref(true)
 const list = ref<OaAnnouncementRespVO[]>([])
@@ -79,7 +78,7 @@ async function handleDelete(id?: number) {
   }
   // 删除本人发布的公告
   await deleteAnnouncement(id)
-  message.success(t('common.delSuccess'))
+  message.success('删除成功')
   // 刷新列表
   await handleRefresh()
 }
@@ -89,7 +88,7 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <doc-alert
+  <DocAlert
     title="【协作】公告、讨论、通讯录与笔记"
     url="https://doc.iocoder.cn/oa/collaboration/communication/"
   />
@@ -183,12 +182,12 @@ onMounted(handleRefresh)
       </ElTableColumn>
       <ElTableColumn label="类型" prop="type" width="90">
         <template #default="scope">
-          <dict-tag :type="DICT_TYPE.OA_ANNOUNCEMENT_TYPE" :value="scope.row.type ?? ''" />
+          <DictTag :type="DICT_TYPE.OA_ANNOUNCEMENT_TYPE" :value="scope.row.type ?? ''" />
         </template>
       </ElTableColumn>
       <ElTableColumn label="优先级" prop="priority" width="100">
         <template #default="scope">
-          <dict-tag :type="DICT_TYPE.OA_PRIORITY" :value="scope.row.priority" />
+          <DictTag :type="DICT_TYPE.OA_PRIORITY" :value="scope.row.priority" />
         </template>
       </ElTableColumn>
       <ElTableColumn label="发布人" prop="publisherUserName" min-width="120" show-overflow-tooltip>

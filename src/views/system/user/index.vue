@@ -93,7 +93,7 @@ async function handleDelete(id: number) {
   }
   // 发起删除
   await deleteUser(id)
-  message.success(t('common.delSuccess'))
+  message.success('删除成功')
   // 刷新列表
   await handleRefresh()
 }
@@ -113,7 +113,7 @@ async function handleDeleteBatch() {
   // 发起批量删除
   await deleteUserList(checkedIds.value)
   checkedIds.value = []
-  message.success(t('common.delSuccess'))
+  message.success('删除成功')
   // 刷新列表
   await handleRefresh()
 }
@@ -163,8 +163,7 @@ function handleCommand(command: string, row: UserRespVO) {
     case 'handleDelete':
       return handleDelete(row.id)
     case 'handleResetPwd':
-      handleResetPwd(row)
-      break
+      return handleResetPwd(row)
     case 'handleAssignRole':
       handleAssignRole(row)
       break
@@ -175,6 +174,7 @@ function handleCommand(command: string, row: UserRespVO) {
 
 /** 重置用户密码 */
 async function handleResetPwd(row: UserRespVO) {
+  let password: string
   try {
     const result = await ElMessageBox.prompt(
       '请输入"' + row.username + '"的新密码',
@@ -186,11 +186,13 @@ async function handleResetPwd(row: UserRespVO) {
         inputValidator: (value) => (value.length >= 4 && value.length <= 16) || '密码长度为 4-16 位'
       }
     )
-    const password = result.value
-    // 发起重置
-    await resetUserPassword(row.id, password)
-    message.success('修改成功，新密码是：' + password)
-  } catch {}
+    password = result.value
+  } catch {
+    return
+  }
+  // 发起重置
+  await resetUserPassword(row.id, password)
+  message.success('修改成功，新密码是：' + password)
 }
 
 /** 分配用户角色 */

@@ -88,7 +88,7 @@ onMounted(handleRefresh)
     </ElTableColumn>
     <ElTableColumn label="到期提醒" prop="expireRemind" width="100">
       <template #default="{ row }">
-        <dict-tag :type="DICT_TYPE.INFRA_BOOLEAN_STRING" :value="row.expireRemind" />
+        <DictTag :type="DICT_TYPE.INFRA_BOOLEAN_STRING" :value="row.expireRemind" />
       </template>
     </ElTableColumn>
     <ElTableColumn label="备注" prop="remark" min-width="160" />

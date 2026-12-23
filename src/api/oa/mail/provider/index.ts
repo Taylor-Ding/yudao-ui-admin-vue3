@@ -1,9 +1,5 @@
 import request from '@/config/axios'
 
-/** 查询服务配置精简列表 */
-export const getSimpleMailProviderList = () =>
-  request.get<OaMailProviderRespVO[]>({ url: '/oa/mail-provider/simple-list' })
-
 export interface MailConnectionConfig {
   host: string // 服务器域名
   port: number // 服务器端口
@@ -13,7 +9,7 @@ export interface MailConnectionConfig {
 
 /** 邮箱服务配置 Response VO */
 export interface OaMailProviderRespVO {
-  id?: number // 服务配置编号
+  id: number // 服务配置编号
   name: string // 名称
   imap: MailConnectionConfig // 收信连接
   smtp: MailConnectionConfig // 发信连接
@@ -28,6 +24,10 @@ export interface OaMailProviderSaveReqVO {
   smtp: MailConnectionConfig // 发信连接
   status: number // 状态
 }
+
+/** 查询服务配置精简列表 */
+export const getSimpleMailProviderList = () =>
+  request.get<OaMailProviderRespVO[]>({ url: '/oa/mail-provider/simple-list' })
 
 /** 查询服务配置列表 */
 export const getMailProviderList = (status?: number) =>

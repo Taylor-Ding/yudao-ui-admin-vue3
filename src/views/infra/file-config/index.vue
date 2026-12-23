@@ -21,7 +21,6 @@ import FileConfigForm from './modules/form.vue'
 defineOptions({ name: 'InfraFileConfig' })
 
 const message = useMessage()
-const { t } = useI18n()
 
 const loading = ref(true)
 const total = ref(0)
@@ -75,7 +74,7 @@ async function handleDelete(id: number) {
   }
   // 发起删除
   await deleteFileConfig(id)
-  message.success(t('common.delSuccess'))
+  message.success('删除成功')
   // 刷新列表
   await handleRefresh()
 }
@@ -95,7 +94,7 @@ async function handleDeleteBatch() {
   // 发起批量删除
   await deleteFileConfigList(checkedIds.value)
   checkedIds.value = []
-  message.success(t('common.delSuccess'))
+  message.success('删除成功')
   // 刷新列表
   await handleRefresh()
 }
@@ -108,7 +107,7 @@ async function handleMaster(id: number) {
     return
   }
   await updateFileConfigMaster(id)
-  message.success(t('common.updateSuccess'))
+  message.success('操作成功')
   await handleRefresh()
 }
 
@@ -128,7 +127,7 @@ onMounted(handleQuery)
 </script>
 
 <template>
-  <doc-alert title="上传下载" url="https://doc.iocoder.cn/file/" />
+  <DocAlert title="上传下载" url="https://doc.iocoder.cn/file/" />
 
   <!-- 搜索 -->
   <ContentWrap>
@@ -206,13 +205,13 @@ onMounted(handleQuery)
       <ElTableColumn label="配置名" align="center" prop="name" />
       <ElTableColumn label="存储器" align="center" prop="storage">
         <template #default="scope">
-          <dict-tag :type="DICT_TYPE.INFRA_FILE_STORAGE" :value="scope.row.storage" />
+          <DictTag :type="DICT_TYPE.INFRA_FILE_STORAGE" :value="scope.row.storage" />
         </template>
       </ElTableColumn>
       <ElTableColumn label="备注" align="center" prop="remark" />
       <ElTableColumn label="主配置" align="center" prop="primary">
         <template #default="scope">
-          <dict-tag :type="DICT_TYPE.INFRA_BOOLEAN_STRING" :value="scope.row.master" />
+          <DictTag :type="DICT_TYPE.INFRA_BOOLEAN_STRING" :value="scope.row.master" />
         </template>
       </ElTableColumn>
       <ElTableColumn

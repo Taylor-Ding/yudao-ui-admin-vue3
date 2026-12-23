@@ -32,7 +32,6 @@ const emit = defineEmits<{
 type TreeNode = Parameters<AllowDropFunction>[1]
 
 const message = useMessage()
-const { t } = useI18n()
 
 const treeRef = ref<TreeInstance>()
 const loading = ref(false) // 树的加载中
@@ -128,24 +127,28 @@ async function handleNodeDrop(draggingNode: TreeNode, dropNode: TreeNode, dropTy
 async function handleCreate(directory: boolean) {
   const node = selectedNode.value
   const parentId = node ? (isDirectory(node) ? node.id : node.parentId) : 0
+  // 输入名称
+  let name: string
   try {
-    // 输入名称
     const { value } = await ElMessageBox.prompt(
       directory ? '请输入目录名称' : '请输入文件名（含扩展名，如 guide.md）',
       directory ? '新建目录' : '新建文件',
       { inputPattern: /\S/, inputErrorMessage: '名称不能为空' }
     )
-    // 发起新建
-    await createSkillFile({
-      skillId: props.skillId,
-      parentId,
-      name: value.trim(),
-      type: directory ? AiSkillFileTypeEnum.DIRECTORY : AiSkillFileTypeEnum.FILE
-    })
-    message.success(t('common.createSuccess'))
-    // 刷新文件树
-    await loadTree()
-  } catch {}
+    name = value.trim()
+  } catch {
+    return
+  }
+  // 发起新建
+  await createSkillFile({
+    skillId: props.skillId,
+    parentId,
+    name,
+    type: directory ? AiSkillFileTypeEnum.DIRECTORY : AiSkillFileTypeEnum.FILE
+  })
+  message.success('操作成功')
+  // 刷新文件树
+  await loadTree()
 }
 
 /** 重命名 */
@@ -154,19 +157,23 @@ async function handleRename() {
   if (!node || node.locked) {
     return
   }
+  // 输入新名称
+  let name: string
   try {
-    // 输入新名称
     const { value } = await ElMessageBox.prompt('请输入新的名称', '重命名', {
       inputValue: node.name,
       inputPattern: /\S/,
       inputErrorMessage: '名称不能为空'
     })
-    // 发起重命名
-    await renameSkillFile({ id: node.id, name: value.trim() })
-    message.success(t('common.updateSuccess'))
-    // 刷新文件树
-    await loadTree()
-  } catch {}
+    name = value.trim()
+  } catch {
+    return
+  }
+  // 发起重命名
+  await renameSkillFile({ id: node.id, name })
+  message.success('操作成功')
+  // 刷新文件树
+  await loadTree()
 }
 
 /** 删除 */
@@ -183,7 +190,7 @@ async function handleDelete() {
   }
   // 发起删除
   await deleteSkillFile(node.id)
-  message.success(t('common.delSuccess'))
+  message.success('删除成功')
   // 刷新文件树
   await loadTree()
 }

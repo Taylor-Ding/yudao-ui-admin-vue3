@@ -82,7 +82,7 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <doc-alert
+  <DocAlert
     title="【协作】日程、任务、计划与汇报"
     url="https://doc.iocoder.cn/oa/collaboration/work/"
   />
@@ -154,7 +154,7 @@ onMounted(handleRefresh)
     <ElTable v-loading="loading" :data="list">
       <ElTableColumn label="任务标题" prop="title" min-width="200" show-overflow-tooltip>
         <template #default="scope">
-          <ElLink type="primary" :underline="false" @click="handleDetail(scope.row.id)">
+          <ElLink type="primary" underline="never" @click="handleDetail(scope.row.id)">
             {{ scope.row.title }}
           </ElLink>
           <ElTag v-if="scope.row.top" class="ml-6px" size="small" type="danger">置顶</ElTag>
@@ -162,7 +162,7 @@ onMounted(handleRefresh)
       </ElTableColumn>
       <ElTableColumn label="类型" prop="type" width="90">
         <template #default="scope">
-          <dict-tag :type="DICT_TYPE.OA_TASK_TYPE" :value="scope.row.type ?? ''" />
+          <DictTag :type="DICT_TYPE.OA_TASK_TYPE" :value="scope.row.type ?? ''" />
         </template>
       </ElTableColumn>
       <ElTableColumn label="接收人" min-width="160" show-overflow-tooltip>
@@ -177,7 +177,7 @@ onMounted(handleRefresh)
       </ElTableColumn>
       <ElTableColumn label="总体状态" width="105">
         <template #default="scope">
-          <dict-tag :type="DICT_TYPE.OA_TASK_STATUS" :value="scope.row.status" />
+          <DictTag :type="DICT_TYPE.OA_TASK_STATUS" :value="scope.row.status" />
         </template>
       </ElTableColumn>
       <ElTableColumn label="进度" min-width="150">

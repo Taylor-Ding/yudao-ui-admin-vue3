@@ -3,7 +3,7 @@
 import type { FormInstance, FormRules } from 'element-plus'
 
 import type {
-  CrmProductCategoryCreateReqVO,
+  CrmProductCategorySaveReqVO,
   CrmProductCategoryRespVO
 } from '@/api/crm/product/category'
 
@@ -17,19 +17,18 @@ import {
 defineOptions({ name: 'CrmProductCategoryForm' })
 const emit = defineEmits<{ success: [] }>()
 
-const { t } = useI18n()
 const message = useMessage()
 
 const dialogVisible = ref(false)
 const title = computed(() => `${formData.value.id ? '编辑' : '新增'}产品分类`)
 const formLoading = ref(false)
-const defaultData: Partial<CrmProductCategoryCreateReqVO> = {
+const defaultData: Partial<CrmProductCategorySaveReqVO> = {
   id: undefined,
   name: undefined,
   parentId: undefined
 }
-const formData = ref<Partial<CrmProductCategoryCreateReqVO>>({ ...defaultData })
-const formRules = reactive<FormRules<CrmProductCategoryCreateReqVO>>({
+const formData = ref<Partial<CrmProductCategorySaveReqVO>>({ ...defaultData })
+const formRules = reactive<FormRules<CrmProductCategorySaveReqVO>>({
   name: [{ required: true, message: '名称不能为空', trigger: 'blur' }],
   parentId: [{ required: true, message: '父级分类不能为空', trigger: 'change' }]
 })
@@ -69,14 +68,13 @@ async function submitForm() {
   formLoading.value = true
   try {
     // 提交请求
-    const data = formData.value as CrmProductCategoryCreateReqVO
+    const data = formData.value as CrmProductCategorySaveReqVO
     if (!formData.value.id) {
       await createProductCategory(data)
-      message.success(t('common.createSuccess'))
     } else {
       await updateProductCategory(data)
-      message.success(t('common.updateSuccess'))
     }
+    message.success('操作成功')
     dialogVisible.value = false
     // 发送操作成功的事件
     emit('success')

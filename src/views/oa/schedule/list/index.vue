@@ -13,7 +13,6 @@ import { OaScheduleForm, OaScheduleDetail } from '../components'
 defineOptions({ name: 'OaScheduleList' })
 
 const message = useMessage()
-const { t } = useI18n()
 const userStore = useUserStoreWithOut()
 
 const loading = ref(true)
@@ -78,7 +77,7 @@ async function handleDelete(id: number) {
   }
   // 发起删除
   await deleteSchedule(id)
-  message.success(t('common.delSuccess'))
+  message.success('删除成功')
   // 刷新列表
   await handleRefresh()
 }
@@ -88,7 +87,7 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <doc-alert
+  <DocAlert
     title="【协作】日程、任务、计划与汇报"
     url="https://doc.iocoder.cn/oa/collaboration/work/"
   />
@@ -169,19 +168,19 @@ onMounted(handleRefresh)
     <ElTable v-loading="loading" :data="list">
       <ElTableColumn label="标题" prop="title" min-width="180" show-overflow-tooltip>
         <template #default="{ row }">
-          <ElLink type="primary" :underline="false" @click="handleDetail(row.id)">
+          <ElLink type="primary" underline="never" @click="handleDetail(row.id)">
             {{ row.title }}
           </ElLink>
         </template>
       </ElTableColumn>
       <ElTableColumn label="类型" width="100">
         <template #default="scope">
-          <dict-tag :type="DICT_TYPE.OA_SCHEDULE_TYPE" :value="scope.row.type ?? ''" />
+          <DictTag :type="DICT_TYPE.OA_SCHEDULE_TYPE" :value="scope.row.type ?? ''" />
         </template>
       </ElTableColumn>
       <ElTableColumn label="优先级" width="90">
         <template #default="scope">
-          <dict-tag :type="DICT_TYPE.OA_PRIORITY" :value="scope.row.priority" />
+          <DictTag :type="DICT_TYPE.OA_PRIORITY" :value="scope.row.priority" />
         </template>
       </ElTableColumn>
       <ElTableColumn
@@ -209,7 +208,7 @@ onMounted(handleRefresh)
       />
       <ElTableColumn label="提醒" width="70">
         <template #default="scope">
-          <dict-tag :type="DICT_TYPE.INFRA_BOOLEAN_STRING" :value="scope.row.remind" />
+          <DictTag :type="DICT_TYPE.INFRA_BOOLEAN_STRING" :value="scope.row.remind" />
         </template>
       </ElTableColumn>
       <ElTableColumn label="操作" align="center" width="140" fixed="right">

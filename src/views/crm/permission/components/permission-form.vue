@@ -12,16 +12,13 @@ import { UserSelect } from '@/views/system/user/components'
 defineOptions({ name: 'CrmPermissionForm' })
 const emit = defineEmits<{ success: [] }>()
 
-const { t } = useI18n()
 const message = useMessage()
 
 const dialogVisible = ref(false)
 const formType = ref('') // 表单的类型：create - 新增；update - 修改
 const title = computed(() => `${formType.value === 'update' ? '编辑' : '新增'}团队成员`)
 const formLoading = ref(false)
-const formData = ref<CrmPermissionSaveReqVO & CrmPermissionUpdateReqVO>(
-  {} as CrmPermissionSaveReqVO & CrmPermissionUpdateReqVO
-)
+const formData = ref<Partial<CrmPermissionSaveReqVO & CrmPermissionUpdateReqVO>>({})
 const formRules = reactive<FormRules>({
   userId: [{ required: true, message: '人员不能为空', trigger: 'change' }],
   level: [{ required: true, message: '权限级别不能为空', trigger: 'blur' }]
@@ -67,12 +64,11 @@ async function submitForm() {
     // 提交请求
     const data = formData.value
     if (formType.value === 'create') {
-      await createPermission(unref(data))
-      message.success(t('common.createSuccess'))
+      await createPermission(unref(data) as CrmPermissionSaveReqVO)
     } else {
-      await updatePermission(unref(data))
-      message.success(t('common.updateSuccess'))
+      await updatePermission(unref(data) as CrmPermissionUpdateReqVO)
     }
+    message.success('操作成功')
     dialogVisible.value = false
     // 发送操作成功的事件
     emit('success')
@@ -83,9 +79,8 @@ async function submitForm() {
 
 /** 重置表单 */
 function resetForm(bizType: number, bizId: number) {
+  formData.value = { bizType, bizId }
   formRef.value?.resetFields()
-  formData.value = {} as CrmPermissionSaveReqVO & CrmPermissionUpdateReqVO
-  formData.value = { ...formData.value, bizType, bizId }
 }
 
 defineExpose({ open, openUpdateLevel })

@@ -19,7 +19,6 @@ import AttendanceClockForm from './attendance-clock-form.vue'
 defineOptions({ name: 'HrmAttendanceClockRecordList' })
 
 const message = useMessage()
-const { t } = useI18n()
 const loading = ref(false)
 const exportLoading = ref(false)
 const batchDeleteLoading = ref(false)
@@ -92,7 +91,7 @@ async function handleDelete(id?: number) {
   }
   // 发起删除
   await deleteAttendanceClock(id)
-  message.success(t('common.delSuccess'))
+  message.success('删除成功')
   // 刷新列表
   await handleRefresh()
 }
@@ -125,7 +124,7 @@ async function handleDeleteBatch() {
     // 发起删除
     await deleteAttendanceClockList(checkedIds.value)
     checkedIds.value = []
-    message.success(t('common.delSuccess'))
+    message.success('删除成功')
     // 刷新列表
     await handleRefresh()
   } finally {
@@ -268,7 +267,7 @@ onMounted(handleRefresh)
       <ElTableColumn label="岗位" prop="postName" width="120" show-overflow-tooltip />
       <ElTableColumn label="打卡类型" prop="type" width="100">
         <template #default="scope">
-          <dict-tag :type="DICT_TYPE.HRM_ATTENDANCE_CLOCK_TYPE" :value="scope.row.type" />
+          <DictTag :type="DICT_TYPE.HRM_ATTENDANCE_CLOCK_TYPE" :value="scope.row.type" />
         </template>
       </ElTableColumn>
       <ElTableColumn
@@ -285,12 +284,12 @@ onMounted(handleRefresh)
       />
       <ElTableColumn label="状态" prop="status" width="90">
         <template #default="scope">
-          <dict-tag :type="DICT_TYPE.HRM_ATTENDANCE_CLOCK_STATUS" :value="scope.row.status" />
+          <DictTag :type="DICT_TYPE.HRM_ATTENDANCE_CLOCK_STATUS" :value="scope.row.status" />
         </template>
       </ElTableColumn>
       <ElTableColumn label="打卡来源" prop="sourceType" width="105">
         <template #default="scope">
-          <dict-tag :type="DICT_TYPE.HRM_ATTENDANCE_CLOCK_SOURCE" :value="scope.row.sourceType" />
+          <DictTag :type="DICT_TYPE.HRM_ATTENDANCE_CLOCK_SOURCE" :value="scope.row.sourceType" />
         </template>
       </ElTableColumn>
       <ElTableColumn label="打卡地点" prop="address" width="130" show-overflow-tooltip />

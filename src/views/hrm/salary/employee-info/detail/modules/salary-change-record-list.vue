@@ -21,7 +21,6 @@ const emit = defineEmits<{
 }>() // 定义 edit/change 事件
 
 const message = useMessage() // 消息弹窗
-const { t } = useI18n() // 国际化
 const loading = ref(false) // 列表加载中
 const recordList = ref<HrmSalaryChangeRecordRespVO[]>([]) // 定薪/调薪记录
 
@@ -58,7 +57,7 @@ async function handleCancel(recordId?: number) {
     return
   }
   await cancelSalaryChangeRecord(recordId)
-  message.success(t('common.updateSuccess'))
+  message.success('操作成功')
   await handleRefresh()
   emit('change')
 }
@@ -75,7 +74,7 @@ async function handleDelete(recordId?: number) {
   }
   // 发起删除
   await deleteSalaryChangeRecord(recordId)
-  message.success(t('common.delSuccess'))
+  message.success('删除成功')
   // 刷新列表
   await handleRefresh()
   emit('change')
@@ -97,7 +96,7 @@ defineExpose({ handleRefresh })
       </ElTableColumn>
       <ElTableColumn align="center" label="调整原因" prop="changeReason" width="120">
         <template #default="scope">
-          <dict-tag
+          <DictTag
             v-if="scope.row.changeReason != null"
             :type="DICT_TYPE.HRM_SALARY_CHANGE_REASON"
             :value="scope.row.changeReason"
@@ -127,7 +126,7 @@ defineExpose({ handleRefresh })
       </ElTableColumn>
       <ElTableColumn align="center" label="状态" prop="status" width="110">
         <template #default="scope">
-          <dict-tag
+          <DictTag
             v-if="scope.row.status != null"
             :type="DICT_TYPE.HRM_SALARY_CHANGE_RECORD_STATUS"
             :value="scope.row.status"

@@ -1,7 +1,11 @@
 <script setup lang="ts">
 import type { OaOfficialDocReceiveRespVO } from '@/api/oa/officialdoc/receive'
 import type { FormInstance, FormRules } from 'element-plus'
-import { createReceive, getReceive, updateReceive } from '@/api/oa/officialdoc/receive'
+import {
+  createOfficialDocReceive,
+  getOfficialDocReceive,
+  updateOfficialDocReceive
+} from '@/api/oa/officialdoc/receive'
 import { DICT_TYPE } from '@/utils/constants'
 import { getIntDictOptions } from '@/utils/dict'
 import { DeptSelect } from '@/views/system/dept/components'
@@ -22,7 +26,7 @@ const userStore = useUserStore()
 const dialogVisible = ref(false)
 const dialogTitle = ref('')
 const formLoading = ref(false)
-const formData = ref<OaOfficialDocReceiveRespVO>({
+const formData = ref<Partial<OaOfficialDocReceiveRespVO>>({
   id: undefined,
   title: '',
   documentNo: '',
@@ -60,7 +64,7 @@ async function open(id?: number) {
     formData.value.id = id
     formLoading.value = true
     try {
-      formData.value = await getReceive(id)
+      formData.value = await getOfficialDocReceive(id)
     } catch (error) {
       dialogVisible.value = false
       throw error
@@ -82,12 +86,11 @@ async function submitForm() {
   try {
     const data = formData.value
     if (!formData.value.id) {
-      await createReceive(data)
-      message.success(t('common.createSuccess'))
+      await createOfficialDocReceive(data)
     } else {
-      await updateReceive(data)
-      message.success(t('common.updateSuccess'))
+      await updateOfficialDocReceive(data)
     }
+    message.success('操作成功')
     dialogVisible.value = false
     // 发送操作成功的事件
     emit('success')

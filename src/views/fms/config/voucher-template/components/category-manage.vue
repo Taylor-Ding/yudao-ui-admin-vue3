@@ -85,13 +85,13 @@ async function saveCategory() {
         accountSetId: props.accountSetId,
         name: categoryFormData.name
       })
-      message.success('修改成功')
+      message.success('操作成功')
     } else {
       const categoryId = await createVoucherTemplateCategory({
         accountSetId: props.accountSetId,
         name: categoryFormData.name
       })
-      message.success('新增成功')
+      message.success('操作成功')
       await handleRefresh()
       emit('select', categoryId)
       resetCategoryForm()

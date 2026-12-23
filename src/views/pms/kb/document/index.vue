@@ -265,7 +265,7 @@ async function deleteDocument(document: PmsKnowledgeDocumentRespVO) {
 
 /** 从知识库主页进入限定当前知识库的搜索 */
 function handleLibrarySearch() {
-  router.push({ path: '/pms/kb/search', query: { libraryId: String(libraryId.value) } })
+  router.push({ name: 'PmsKnowledgeSearch', query: { libraryId: String(libraryId.value) } })
 }
 
 /** 打开知识库主页 */
@@ -411,7 +411,7 @@ async function handleExitLibrary() {
   // 发起退出
   await exitKnowledgeLibrary(libraryId.value)
   message.success('已退出知识库')
-  await router.push('/pms/kb/library')
+  await router.push({ name: 'PmsKnowledgeLibrary' })
 }
 
 /** 内容变化后刷新目录与选中内容 */

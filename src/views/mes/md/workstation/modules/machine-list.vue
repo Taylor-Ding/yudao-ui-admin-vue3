@@ -21,7 +21,6 @@ const props = defineProps<{
   formType: string // 业务表单的类型
 }>()
 
-const { t } = useI18n()
 const message = useMessage()
 const isDetail = computed(() => props.formType === 'detail')
 
@@ -72,7 +71,7 @@ async function submitForm() {
     // 提交请求
     const data = formData.value as MesMdWorkstationMachineSaveReqVO
     await createWorkstationMachine(data)
-    message.success(t('common.createSuccess'))
+    message.success('操作成功')
     dialogVisible.value = false
     // 刷新列表
     await handleRefresh()

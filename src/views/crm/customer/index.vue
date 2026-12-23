@@ -16,7 +16,6 @@ import CustomerImportForm from './modules/import-form.vue'
 defineOptions({ name: 'CrmCustomer' })
 
 const message = useMessage()
-const { t } = useI18n()
 const { currentRoute, push } = useRouter()
 
 const loading = ref(true)
@@ -82,7 +81,7 @@ async function handleDelete(id: number) {
   }
   // 发起删除
   await deleteCustomer(id)
-  message.success(t('common.delSuccess'))
+  message.success('删除成功')
   // 刷新列表
   await handleRefresh()
 }
@@ -243,7 +242,7 @@ onMounted(handleRefresh)
     <ElTable v-loading="loading" :data="list" :show-overflow-tooltip="true" :stripe="true">
       <ElTableColumn align="center" fixed="left" label="客户名称" prop="name" width="160">
         <template #default="scope">
-          <ElLink :underline="false" type="primary" @click="handleDetail(scope.row.id)">
+          <ElLink underline="never" type="primary" @click="handleDetail(scope.row.id)">
             {{ scope.row.name }}
           </ElLink>
         </template>

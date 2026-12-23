@@ -205,7 +205,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <doc-alert
+  <DocAlert
     title="【协作】公告、讨论、通讯录与笔记"
     url="https://doc.iocoder.cn/oa/collaboration/communication/"
   />
@@ -341,12 +341,12 @@ onMounted(() => {
           <ElTableColumn label="目录" prop="categoryName" width="120" />
           <ElTableColumn label="类型" width="100">
             <template #default="scope">
-              <dict-tag :type="DICT_TYPE.OA_NOTE_TYPE" :value="scope.row.type ?? ''" />
+              <DictTag :type="DICT_TYPE.OA_NOTE_TYPE" :value="scope.row.type ?? ''" />
             </template>
           </ElTableColumn>
           <ElTableColumn label="优先级" width="90">
             <template #default="scope">
-              <dict-tag :type="DICT_TYPE.OA_PRIORITY" :value="scope.row.priority" />
+              <DictTag :type="DICT_TYPE.OA_PRIORITY" :value="scope.row.priority" />
             </template>
           </ElTableColumn>
           <ElTableColumn label="创建人" prop="creatorUserName" width="120" />

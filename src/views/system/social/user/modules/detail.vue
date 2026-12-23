@@ -5,7 +5,7 @@ import { getSocialUser } from '@/api/system/social/user'
 import { DICT_TYPE } from '@/utils/constants'
 
 const dialogVisible = ref(false)
-const detailData = ref({} as SocialUserRespVO)
+const detailData = ref<Partial<SocialUserRespVO>>({})
 
 /** 打开弹窗 */
 async function open(id: number) {
@@ -26,14 +26,18 @@ defineExpose({ open })
   <Dialog v-model="dialogVisible" title="详情" width="800">
     <ElDescriptions :column="1" border>
       <ElDescriptionsItem label="社交平台" min-width="160">
-        <DictTag :type="DICT_TYPE.SYSTEM_SOCIAL_TYPE" :value="detailData.type" />
+        <DictTag
+          v-if="detailData.type !== undefined"
+          :type="DICT_TYPE.SYSTEM_SOCIAL_TYPE"
+          :value="detailData.type"
+        />
       </ElDescriptionsItem>
       <ElDescriptionsItem label="用户昵称" min-width="120">
         {{ detailData.nickname }}
       </ElDescriptionsItem>
-      <ElDescriptions label="用户头像" min-width="120">
+      <ElDescriptionsItem label="用户头像" min-width="120">
         <ElImage :src="detailData.avatar" class="h-30px w-30px" />
-      </ElDescriptions>
+      </ElDescriptionsItem>
       <ElDescriptionsItem label="社交 token" min-width="120">
         {{ detailData.token }}
       </ElDescriptionsItem>

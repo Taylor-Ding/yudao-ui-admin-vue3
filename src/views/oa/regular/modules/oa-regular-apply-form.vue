@@ -19,7 +19,7 @@ const message = useMessage() // 消息弹窗
 const dialogVisible = ref(false) // 弹窗是否展示
 const dialogTitle = ref('') // 弹窗标题
 const formLoading = ref(false) // 表单的加载中：1）修改时的数据加载；2）提交的按钮禁用
-const formData = ref<OaRegularApplyRespVO>({}) // 表单数据
+const formData = ref<Partial<OaRegularApplyRespVO>>({}) // 表单数据
 const formRules = reactive<FormRules>({
   title: [{ required: true, whitespace: true, message: '标题不能为空', trigger: 'blur' }],
   urgency: [{ required: true, message: '紧急程度不能为空', trigger: 'change' }],
@@ -84,11 +84,10 @@ async function submitForm() {
   try {
     if (!formData.value.id) {
       await createRegularApply(formData.value)
-      message.success(t('common.createSuccess'))
     } else {
       await updateRegularApply(formData.value)
-      message.success(t('common.updateSuccess'))
     }
+    message.success('操作成功')
     dialogVisible.value = false
     // 发送操作成功的事件
     emit('success')

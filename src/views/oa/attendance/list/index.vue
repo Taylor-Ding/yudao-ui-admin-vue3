@@ -13,7 +13,6 @@ import OaAttendanceForm from './oa-attendance-form.vue'
 defineOptions({ name: 'OaAttendanceList' })
 
 const message = useMessage()
-const { t } = useI18n()
 
 const loading = ref(true)
 const list = ref<OaAttendanceRespVO[]>([])
@@ -67,7 +66,7 @@ async function handleDelete(id: number) {
   }
   // 发起删除
   await deleteAttendance(id)
-  message.success(t('common.delSuccess'))
+  message.success('删除成功')
   // 刷新列表
   await handleRefresh()
 }
@@ -77,7 +76,7 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <doc-alert
+  <DocAlert
     title="【流程】考勤、请假、加班、转正与离职"
     url="https://doc.iocoder.cn/oa/attendance-application/"
   />

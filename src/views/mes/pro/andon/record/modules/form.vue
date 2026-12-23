@@ -94,7 +94,7 @@ async function handleCreate() {
   formLoading.value = true
   try {
     await createAndonRecord(formData.value)
-    message.success(t('common.createSuccess'))
+    message.success('操作成功')
     dialogVisible.value = false
     // 发送操作成功的事件
     emit('success')
@@ -115,7 +115,7 @@ async function handleSave() {
       remark: formData.value.remark,
       status: MesProAndonStatusEnum.ACTIVE
     })
-    message.success('保存成功')
+    message.success(t('common.saveSuccess'))
     dialogVisible.value = false
     // 发送操作成功的事件
     emit('success')

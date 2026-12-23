@@ -13,20 +13,20 @@ export interface SalarySlipTemplateOptionVO {
 
 /** 工资条模板 VO */
 export interface HrmSalarySlipTemplateRespVO {
-  id?: number // 工资条模板编号
+  id: number // 编号
   name: string // 模板名称
-  hideEmpty?: boolean // 是否隐藏空工资项
+  hideEmpty?: boolean // 是否隐藏空值项
   defaultStatus?: boolean // 是否默认模板
-  options?: SalarySlipTemplateOptionVO[] // 模板工资项
+  options?: SalarySlipTemplateOptionVO[] // 选项列表
   createTime?: Date // 创建时间
 }
 
 /** HRM 工资条模板新增/修改 Request VO */
 export interface HrmSalarySlipTemplateSaveReqVO {
-  id?: number // 工资条模板编号
+  id?: number // 编号
   name: string // 模板名称
-  hideEmpty?: boolean // 是否隐藏空工资项
-  options?: SalarySlipTemplateOptionVO[] // 模板工资项
+  hideEmpty?: boolean // 是否隐藏空值项
+  options?: SalarySlipTemplateOptionVO[] // 选项列表
 }
 
 /** 新增工资条模板 */
@@ -44,7 +44,7 @@ export const deleteSalarySlipTemplate = async (id: number) => {
   return await request.delete<boolean>({ url: '/hrm/salary/slip-template/delete?id=' + id })
 }
 
-/** 获得工资条模板详情 */
+/** 查询工资条模板 */
 export const getSalarySlipTemplate = async (id: number) => {
   return await request.get<HrmSalarySlipTemplateRespVO>({
     url: '/hrm/salary/slip-template/get?id=' + id

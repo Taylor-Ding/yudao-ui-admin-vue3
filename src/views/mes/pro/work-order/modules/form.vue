@@ -43,7 +43,7 @@ const isDetail = computed(() => ['detail', 'confirm', 'finish'].includes(formTyp
 const isHeaderReadonly = computed(() => ['confirm', 'finish', 'detail'].includes(formType.value))
 const title = computed(() => {
   if (['create', 'update'].includes(formType.value) && formData.value.parentId) {
-    return formType.value === 'create' ? '新增子工单' : '编辑子工单'
+    return `${formType.value === 'create' ? '新增' : '编辑'}子工单`
   }
   const titles: Record<string, string> = {
     create: '新增工单',
@@ -80,7 +80,10 @@ const formRules = reactive<FormRules>({
   type: [{ required: true, message: '工单类型不能为空', trigger: 'change' }],
   orderSourceType: [{ required: true, message: '工单来源不能为空', trigger: 'change' }],
   productId: [{ required: true, message: '产品不能为空', trigger: 'change' }],
-  quantity: [{ required: true, message: '工单数量不能为空', trigger: 'blur' }],
+  quantity: [
+    { required: true, message: '工单数量不能为空', trigger: 'blur' },
+    { type: 'number', min: 0.01, message: '工单数量不能小于 0.01', trigger: 'blur' }
+  ],
   requestDate: [{ required: true, message: '需求日期不能为空', trigger: 'change' }]
 })
 const formRef = ref<FormInstance>()
@@ -194,14 +197,14 @@ async function submitForm() {
     const data = formData.value as MesProWorkOrderSaveReqVO
     if (formType.value === 'create') {
       const res = await createWorkOrder(data)
-      message.success('新增成功')
+      message.success('操作成功')
       // 创建成功后，更新表单数据和状态为编辑模式
       formData.value.id = res
       formData.value.status = MesProWorkOrderStatusEnum.PREPARE
       formType.value = 'update'
     } else {
       await updateWorkOrder(data)
-      message.success('修改成功')
+      message.success('操作成功')
     }
     // 更新快照
     originalFormData.value = JSON.stringify(formData.value)
@@ -362,7 +365,7 @@ defineExpose({ open })
           <ElFormItem label="工单数量" prop="quantity">
             <ElInputNumber
               v-model="formData.quantity"
-              :min="1"
+              :min="0.01"
               :precision="2"
               class="!w-1/1"
               :disabled="isHeaderReadonly"

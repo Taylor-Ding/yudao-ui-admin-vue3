@@ -11,7 +11,6 @@ import {
 defineOptions({ name: 'HrmPerformanceAssessment' })
 
 const message = useMessage() // 消息弹窗
-const { t } = useI18n() // 国际化
 const { push } = useRouter() // 路由操作
 const loading = ref(false) // 加载中
 const total = ref(0) // 列表总数
@@ -67,7 +66,7 @@ async function handleDelete(employeeIds: number[]) {
   }
   // 发起删除
   await deletePerformanceArchiveEmployeeRecords(employeeIds)
-  message.success(t('common.delSuccess'))
+  message.success('删除成功')
   // 刷新列表
   await handleRefresh()
 }
@@ -82,7 +81,7 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <doc-alert
+  <DocAlert
     title="【绩效】绩效考核、绩效档案"
     url="https://doc.iocoder.cn/hrm/performance/assessment/"
   />
@@ -141,7 +140,7 @@ onMounted(handleRefresh)
       <ElTableColumn label="手机号" prop="mobile" width="130" />
       <ElTableColumn label="员工状态" align="center" width="100">
         <template #default="scope">
-          <dict-tag
+          <DictTag
             v-if="scope.row.employeeStatus != null"
             :type="DICT_TYPE.HRM_EMPLOYEE_STATUS"
             :value="scope.row.employeeStatus"

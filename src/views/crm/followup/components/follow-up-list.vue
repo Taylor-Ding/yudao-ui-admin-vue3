@@ -16,7 +16,6 @@ const props = defineProps<{
 }>()
 
 const message = useMessage()
-const { t } = useI18n()
 const { push } = useRouter()
 
 const loading = ref(true)
@@ -56,7 +55,7 @@ async function handleDelete(id: number) {
   }
   // 发起删除
   await deleteFollowUpRecord(id)
-  message.success(t('common.delSuccess'))
+  message.success('删除成功')
   // 刷新列表
   await handleRefresh()
 }
@@ -163,7 +162,7 @@ watch(
           <ElLink
             v-for="contact in scope.row.contacts"
             :key="`key-${contact.id}`"
-            :underline="false"
+            underline="never"
             type="primary"
             @click="handleContactDetail(contact.id)"
             class="ml-5px"
@@ -182,7 +181,7 @@ watch(
           <ElLink
             v-for="business in scope.row.businesses"
             :key="`key-${business.id}`"
-            :underline="false"
+            underline="never"
             type="primary"
             @click="handleBusinessDetail(business.id)"
             class="ml-5px"

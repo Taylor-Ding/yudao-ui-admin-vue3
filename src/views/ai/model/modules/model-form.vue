@@ -20,7 +20,6 @@ import { buildReasoningSaveData, validateReasoningFormValue } from '@/views/ai/u
 defineOptions({ name: 'ModelForm' })
 const emit = defineEmits<{ success: [] }>()
 
-const { t } = useI18n()
 const message = useMessage()
 
 const dialogVisible = ref(false)
@@ -58,7 +57,7 @@ const formRules = reactive({
 })
 const formRef = ref<FormInstance>()
 
-// 思考配置：档位行只在表单内编辑，提交时转换成 reasoningConfig
+/** 思考配置：档位行只在表单内编辑，提交时转换成 reasoningConfig */
 interface ReasoningRow extends AiReasoningFormRow {
   key: number // 行标识
 }
@@ -209,11 +208,10 @@ async function submitForm() {
     }
     if (!formData.value.id) {
       await createModel(data)
-      message.success(t('common.createSuccess'))
     } else {
       await updateModel(data)
-      message.success(t('common.updateSuccess'))
     }
+    message.success('操作成功')
     dialogVisible.value = false
     // 发送操作成功的事件
     emit('success')

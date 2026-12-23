@@ -99,7 +99,7 @@ function getRowClassName({ row }: { row: FmsLedgerDetailRespVO }) {
 
 /** 打开凭证详情 */
 function openVoucher(row: FmsLedgerDetailRespVO) {
-  router.push({ path: '/fms/voucher/create', query: { id: row.voucherId } })
+  router.push({ name: 'FmsVoucherCreate', query: { id: row.voucherId } })
 }
 
 /** 导出多栏账 */
@@ -121,7 +121,7 @@ onMounted(init)
 </script>
 
 <template>
-  <doc-alert title="【账簿】账簿管理" url="https://doc.iocoder.cn/fms/ledger/" />
+  <DocAlert title="【账簿】账簿管理" url="https://doc.iocoder.cn/fms/ledger/" />
   <!-- 搜索工作栏 -->
   <ContentWrap>
     <FmsLedgerSearchBar

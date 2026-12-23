@@ -2,7 +2,10 @@
 <script setup lang="ts">
 import type { OaOfficialDocTemplateRespVO } from '@/api/oa/officialdoc/template'
 import type { FormInstance } from 'element-plus'
-import { deleteTemplate, getTemplatePage } from '@/api/oa/officialdoc/template'
+import {
+  deleteOfficialDocTemplate,
+  getOfficialDocTemplatePage
+} from '@/api/oa/officialdoc/template'
 import { DICT_TYPE } from '@/utils/constants'
 import { getIntDictOptions } from '@/utils/dict'
 import { dateTimeColumnFormatter } from '@/utils/date'
@@ -12,7 +15,6 @@ import OaOfficialDocTemplateForm from './modules/oa-official-doc-template-form.v
 defineOptions({ name: 'OaOfficialDocTemplate' })
 
 const message = useMessage() // 消息弹窗
-const { t } = useI18n() // 国际化
 
 const loading = ref(true) // 列表加载中
 const list = ref<OaOfficialDocTemplateRespVO[]>([]) // 列表数据
@@ -29,7 +31,7 @@ const queryFormRef = ref<FormInstance>() // 搜索表单
 async function handleRefresh() {
   loading.value = true
   try {
-    const data = await getTemplatePage(queryParams)
+    const data = await getOfficialDocTemplatePage(queryParams)
     list.value = data.list
     total.value = data.total
   } finally {
@@ -63,8 +65,8 @@ async function handleDelete(id: number) {
     return
   }
   // 发起删除
-  await deleteTemplate(id)
-  message.success(t('common.delSuccess'))
+  await deleteOfficialDocTemplate(id)
+  message.success('删除成功')
   // 刷新列表
   await handleRefresh()
 }
@@ -74,7 +76,7 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <doc-alert title="【流程】公文管理" url="https://doc.iocoder.cn/oa/official-doc/" />
+  <DocAlert title="【流程】公文管理" url="https://doc.iocoder.cn/oa/official-doc/" />
   <!-- 搜索工作栏 -->
   <ContentWrap>
     <ElForm

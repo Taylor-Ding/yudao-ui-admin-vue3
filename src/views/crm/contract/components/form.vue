@@ -22,7 +22,6 @@ type ContractFormData = Partial<CrmContractRespVO> & { products: ContractProduct
 
 const emit = defineEmits<{ success: [] }>()
 
-const { t } = useI18n()
 const message = useMessage()
 
 const dialogVisible = ref(false)
@@ -65,10 +64,10 @@ const subTabsName = ref('product') // 子表 tab
 const productFormRef = ref<InstanceType<typeof ContractProductForm>>()
 
 const getContactOptions = computed(() =>
-  contactList.value.filter((item) => item.customerId == formData.value.customerId)
+  contactList.value.filter((item) => item.customerId === formData.value.customerId)
 ) // 当前客户的联系人选项
 const getBusinessOptions = computed(() =>
-  businessList.value.filter((item) => item.customerId == formData.value.customerId)
+  businessList.value.filter((item) => item.customerId === formData.value.customerId)
 ) // 当前客户的商机选项
 
 watch(
@@ -132,11 +131,10 @@ async function submitForm() {
     const data = unref(formData.value) as CrmContractSaveReqVO
     if (!formData.value.id) {
       await createContract(data)
-      message.success(t('common.createSuccess'))
     } else {
       await updateContract(data)
-      message.success(t('common.updateSuccess'))
     }
+    message.success('操作成功')
     dialogVisible.value = false
     // 发送操作成功的事件
     emit('success')

@@ -12,7 +12,6 @@ import FmsVoucherWordForm from './modules/form.vue'
 defineOptions({ name: 'FmsVoucherWord' })
 
 const message = useMessage()
-const { t } = useI18n()
 const fmsStore = useFmsStore()
 
 const accountSetId = computed(() => fmsStore.getAccountSetId)
@@ -59,7 +58,7 @@ async function handleDelete(row: FmsVoucherWordRespVO) {
   }
   // 发起删除
   await deleteVoucherWord(accountSetId.value, row.id)
-  message.success(t('common.delSuccess'))
+  message.success('删除成功')
   // 刷新列表
   await handleRefresh()
 }
@@ -71,7 +70,7 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <doc-alert
+  <DocAlert
     title="【设置】凭证字、常用摘要、凭证模板"
     url="https://doc.iocoder.cn/fms/config/voucher/"
   />
@@ -99,7 +98,7 @@ onMounted(handleRefresh)
       <ElTableColumn label="打印标题" prop="printTitle" min-width="260" />
       <ElTableColumn label="是否默认" align="center" width="130">
         <template #default="scope">
-          <dict-tag :type="DICT_TYPE.INFRA_BOOLEAN_STRING" :value="scope.row.defaultStatus" />
+          <DictTag :type="DICT_TYPE.INFRA_BOOLEAN_STRING" :value="scope.row.defaultStatus" />
         </template>
       </ElTableColumn>
       <ElTableColumn

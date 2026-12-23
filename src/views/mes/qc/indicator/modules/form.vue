@@ -3,18 +3,17 @@
 import type { FormInstance, FormRules } from 'element-plus'
 
 import type { MesQcIndicatorRespVO, MesQcIndicatorSaveReqVO } from '@/api/mes/qc/indicator'
-import type { DictTypeSimpleRespVO } from '@/api/system/dict/dict.type'
+import type { DictTypeSimpleRespVO } from '@/api/system/dict/type'
 
 import { generateAutoCode } from '@/api/mes/md/auto-code/record'
 import { createIndicator, getIndicator, updateIndicator } from '@/api/mes/qc/indicator'
-import { getSimpleDictTypeList } from '@/api/system/dict/dict.type'
+import { getSimpleDictTypeList } from '@/api/system/dict/type'
 import { DICT_TYPE, MesAutoCodeRuleCode, MesQcResultValueType } from '@/utils/constants'
 import { getIntDictOptions } from '@/utils/dict'
 
 defineOptions({ name: 'IndicatorForm' })
 const emit = defineEmits<{ success: [] }>()
 
-const { t } = useI18n()
 const message = useMessage()
 
 const dialogVisible = ref(false)
@@ -94,11 +93,10 @@ async function submitForm() {
     const data = formData.value as MesQcIndicatorSaveReqVO
     if (formData.value.id) {
       await updateIndicator(data)
-      message.success(t('common.updateSuccess'))
     } else {
       await createIndicator(data)
-      message.success(t('common.createSuccess'))
     }
+    message.success('操作成功')
     dialogVisible.value = false
     // 发送操作成功的事件
     emit('success')

@@ -22,7 +22,6 @@ import OaMeetingRoomBookingForm from './modules/oa-meeting-room-booking-form.vue
 defineOptions({ name: 'OaMeetingRoomBooking' })
 
 const message = useMessage()
-const { t } = useI18n()
 const router = useRouter()
 const loading = ref(true)
 const list = ref<OaMeetingRoomBookingRespVO[]>([])
@@ -90,7 +89,7 @@ async function handleDelete(id: number) {
   }
   // 2. 发起删除
   await deleteMeetingRoomBooking(id)
-  message.success(t('common.delSuccess'))
+  message.success('删除成功')
   await handleRefresh()
 }
 
@@ -155,7 +154,7 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <doc-alert
+  <DocAlert
     title="【行政】会议室、车辆管理"
     url="https://doc.iocoder.cn/oa/administration/meeting-vehicle/"
   />

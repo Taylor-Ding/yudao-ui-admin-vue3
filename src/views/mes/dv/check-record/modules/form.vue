@@ -96,14 +96,14 @@ async function submitForm() {
     const data = formData.value as any
     if (formType.value === 'create') {
       const res = await createCheckRecord(data)
-      message.success('新增成功')
+      message.success('操作成功')
       // 创建成功后，更新表单数据和状态为编辑模式
       formData.value.id = res
       formData.value.status = MesDvCheckRecordStatusEnum.DRAFT
       formType.value = 'update'
     } else {
       await updateCheckRecord(data)
-      message.success('修改成功')
+      message.success('操作成功')
     }
     // 更新快照
     originalFormData.value = JSON.stringify(formData.value)

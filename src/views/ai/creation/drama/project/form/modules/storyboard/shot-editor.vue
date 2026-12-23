@@ -126,7 +126,7 @@ async function handleSave() {
   saving.value = true
   try {
     await save()
-    message.success('保存成功')
+    message.success(t('common.saveSuccess'))
     emit('refresh')
   } finally {
     saving.value = false
@@ -170,7 +170,7 @@ async function handleDelete() {
   }
   await deleteDramaStoryboard(storyboardId)
   drafts.delete(storyboardId)
-  message.success(t('common.delSuccess'))
+  message.success('删除成功')
   emit('refresh')
 }
 

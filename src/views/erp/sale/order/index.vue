@@ -24,7 +24,6 @@ import SaleOrderForm from './modules/form.vue'
 defineOptions({ name: 'ErpSaleOrder' })
 
 const message = useMessage()
-const { t } = useI18n()
 
 const loading = ref(true)
 const list = ref<ErpSaleOrderRespVO[]>([])
@@ -90,10 +89,13 @@ async function handleDelete(ids: number[]) {
   }
   // 发起删除
   await deleteSaleOrder(ids)
-  message.success(t('common.delSuccess'))
+  // 原地移出已删订单，表格随之取消其勾选，刷新失败时也不会再被批量操作选中
+  const deletedRows = list.value.filter((item) => ids.includes(item.id))
+  deletedRows.forEach((row) => list.value.splice(list.value.indexOf(row), 1))
+  total.value -= deletedRows.length
+  message.success('删除成功')
   // 刷新列表
   await handleRefresh()
-  selectionList.value = selectionList.value.filter((item) => !ids.includes(item.id))
 }
 
 /** 记录勾选的销售订单 */

@@ -2,7 +2,7 @@
 <script lang="ts" setup>
 import type { FormInstance, FormRules } from 'element-plus'
 
-import type { MenuSaveVO } from '@/api/system/menu'
+import type { MenuSaveReqVO } from '@/api/system/menu'
 
 import { createMenu, getMenu, updateMenu } from '@/api/system/menu'
 import { CACHE_KEY, useCache } from '@/hooks/web/useCache'
@@ -15,13 +15,12 @@ defineOptions({ name: 'SystemMenuForm' })
 const emit = defineEmits<{ success: [] }>()
 
 const { wsCache } = useCache()
-const { t } = useI18n()
 const message = useMessage()
 
 const dialogVisible = ref(false)
 const title = computed(() => `${formData.value.id ? '编辑' : '新增'}菜单`)
 const formLoading = ref(false)
-const defaultData: Partial<MenuSaveVO> = {
+const defaultData: Partial<MenuSaveReqVO> = {
   name: '',
   permission: '',
   type: SystemMenuTypeEnum.DIR,
@@ -36,12 +35,18 @@ const defaultData: Partial<MenuSaveVO> = {
   keepAlive: true,
   alwaysShow: true
 }
-const formData = ref<Partial<MenuSaveVO>>({ ...defaultData })
-const formRules = reactive<FormRules<MenuSaveVO>>({
-  name: [{ required: true, message: '菜单名称不能为空', trigger: 'blur' }],
+const formData = ref<Partial<MenuSaveReqVO>>({ ...defaultData })
+const formRules = reactive<FormRules<MenuSaveReqVO>>({
+  name: [
+    { required: true, message: '菜单名称不能为空', trigger: 'blur' },
+    { max: 50, message: '菜单名称长度不能超过 50 个字符', trigger: 'blur' }
+  ],
   type: [{ required: true, message: '菜单类型不能为空', trigger: 'blur' }],
   sort: [{ required: true, message: '菜单顺序不能为空', trigger: 'blur' }],
-  path: [{ required: true, message: '路由地址不能为空', trigger: 'blur' }],
+  path: [
+    { required: true, message: '路由地址不能为空', trigger: 'blur' },
+    { max: 200, message: '路由地址长度不能超过 200 个字符', trigger: 'blur' }
+  ],
   status: [{ required: true, message: '状态不能为空', trigger: 'blur' }]
 })
 const formRef = ref<FormInstance>()
@@ -95,14 +100,13 @@ async function submitForm() {
       }
     }
     // 提交请求
-    const data = formData.value as MenuSaveVO
+    const data = formData.value as MenuSaveReqVO
     if (data.id) {
       await updateMenu(data)
-      message.success(t('common.updateSuccess'))
     } else {
       await createMenu(data)
-      message.success(t('common.createSuccess'))
     }
+    message.success('操作成功')
     dialogVisible.value = false
     // 发送操作成功的事件
     emit('success')

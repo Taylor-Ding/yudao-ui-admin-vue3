@@ -23,7 +23,6 @@ defineOptions({ name: 'FmsSubject' })
 const subjectTypeOptions = getIntDictOptions(DICT_TYPE.FMS_SUBJECT_TYPE)
 
 const message = useMessage()
-const { t } = useI18n()
 const fmsStore = useFmsStore()
 
 const accountSetId = computed(() => fmsStore.getAccountSetId)
@@ -70,7 +69,7 @@ async function handleDelete(row: FmsSubjectRespVO) {
     return
   }
   await deleteSubjectList(accountSetId.value, [row.id])
-  message.success(t('common.delSuccess'))
+  message.success('删除成功')
   await handleRefresh()
 }
 
@@ -115,7 +114,7 @@ async function handleBatchStatus(status: number) {
       ids: selectedRows.value.map((item) => item.id),
       status
     })
-    message.success(t('common.updateSuccess'))
+    message.success('操作成功')
     await handleRefresh()
   } finally {
     batchLoading.value = false
@@ -144,7 +143,7 @@ async function handleDeleteBatch() {
       selectedRows.value.map((item) => item.id)
     )
     selectedRows.value = []
-    message.success(t('common.delSuccess'))
+    message.success('删除成功')
     await handleRefresh()
   } finally {
     batchLoading.value = false
@@ -218,7 +217,7 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <doc-alert
+  <DocAlert
     title="【设置】币别、科目、辅助核算、初始余额"
     url="https://doc.iocoder.cn/fms/config/accounting/"
   />
@@ -315,7 +314,7 @@ onMounted(handleRefresh)
       <ElTableColumn label="名称" min-width="190" prop="name" show-overflow-tooltip />
       <ElTableColumn label="类别" min-width="120">
         <template #default="scope">
-          <dict-tag
+          <DictTag
             :type="DICT_TYPE.FMS_SUBJECT_CATEGORY"
             :value="`${scope.row.type}-${scope.row.category}`"
           />
@@ -323,7 +322,7 @@ onMounted(handleRefresh)
       </ElTableColumn>
       <ElTableColumn align="center" label="余额方向" width="90">
         <template #default="scope">
-          <dict-tag
+          <DictTag
             :type="DICT_TYPE.FMS_DEBIT_CREDIT_DIRECTION"
             :value="scope.row.balanceDirection"
           />
@@ -341,7 +340,7 @@ onMounted(handleRefresh)
       </ElTableColumn>
       <ElTableColumn align="center" label="现金项" width="90">
         <template #default="scope">
-          <dict-tag :type="DICT_TYPE.INFRA_BOOLEAN_STRING" :value="scope.row.cash" />
+          <DictTag :type="DICT_TYPE.INFRA_BOOLEAN_STRING" :value="scope.row.cash" />
         </template>
       </ElTableColumn>
       <ElTableColumn align="center" label="状态" width="100">

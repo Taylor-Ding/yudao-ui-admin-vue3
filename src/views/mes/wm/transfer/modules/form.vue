@@ -113,13 +113,13 @@ async function submitForm() {
     const data = formData.value as MesWmTransferSaveReqVO
     if (formType.value === 'create') {
       const id = await createTransfer(data)
-      message.success('新增成功')
+      message.success('操作成功')
       formData.value.id = id
       formData.value.status = MesWmTransferStatusEnum.PREPARE
       formType.value = 'update'
     } else {
       await updateTransfer(data)
-      message.success('修改成功')
+      message.success('操作成功')
     }
     // 更新快照
     originalFormData.value = JSON.stringify(formData.value)

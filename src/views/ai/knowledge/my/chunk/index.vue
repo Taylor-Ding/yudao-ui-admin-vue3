@@ -20,7 +20,6 @@ defineOptions({ name: 'AiKnowledgeChunk' })
 const message = useMessage()
 const router = useRouter()
 const route = useRoute()
-const { t } = useI18n()
 
 const loading = ref(true)
 const list = ref<AiKnowledgeChunkRespVO[]>([])
@@ -79,7 +78,7 @@ async function handleDelete(id: number) {
     return
   }
   await deleteKnowledgeChunk(id)
-  message.success(t('common.delSuccess'))
+  message.success('删除成功')
   await handleRefresh()
 }
 
@@ -95,7 +94,7 @@ async function handleStatusChange(row: AiKnowledgeChunkRespVO) {
       row.status === CommonStatusEnum.ENABLE ? CommonStatusEnum.DISABLE : CommonStatusEnum.ENABLE
     return
   }
-  message.success(t('common.updateSuccess'))
+  message.success('操作成功')
   await handleRefresh()
 }
 
@@ -116,14 +115,12 @@ onMounted(async () => {
   // 读取路由参数：chunkId 来自召回测试等页面，用于定位到该分段
   queryParams.documentId = documentId
   queryParams.id = parseId(route.query.chunkId)
-  // 获得所属文档：用于展示文档名称、返回文档列表
-  try {
-    const document = await getKnowledgeDocument(queryParams.documentId)
-    documentName.value = document.name
-    knowledgeId.value = document.knowledgeId
-  } catch {}
-  // 查询分段列表
+  // 先查询分段列表，所属文档加载失败不影响分段展示
   await handleRefresh()
+  // 获得所属文档：用于展示文档名称、返回文档列表
+  const document = await getKnowledgeDocument(queryParams.documentId)
+  documentName.value = document.name
+  knowledgeId.value = document.knowledgeId
 })
 </script>
 

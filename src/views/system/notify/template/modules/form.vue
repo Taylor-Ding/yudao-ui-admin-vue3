@@ -72,11 +72,10 @@ async function submitForm() {
     const data = formData.value as NotifyTemplateSaveReqVO
     if (data.id) {
       await updateNotifyTemplate(data)
-      message.success('修改成功')
     } else {
       await createNotifyTemplate(data)
-      message.success('新增成功')
     }
+    message.success('操作成功')
     dialogVisible.value = false
     // 发送操作成功的事件
     emit('success')

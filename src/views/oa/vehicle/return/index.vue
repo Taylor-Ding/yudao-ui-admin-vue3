@@ -20,7 +20,6 @@ defineOptions({ name: 'OaVehicleReturn' })
 
 const router = useRouter()
 const message = useMessage()
-const { t } = useI18n()
 const loading = ref(true)
 const list = ref<OaVehicleReturnRespVO[]>([])
 const total = ref(0)
@@ -89,7 +88,7 @@ async function handleDelete(id: number) {
   }
   // 发起删除
   await deleteVehicleReturn(id)
-  message.success(t('common.delSuccess'))
+  message.success('删除成功')
   // 刷新列表
   await handleRefresh()
 }
@@ -129,7 +128,7 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <doc-alert
+  <DocAlert
     title="【行政】会议室、车辆管理"
     url="https://doc.iocoder.cn/oa/administration/meeting-vehicle/"
   />

@@ -94,7 +94,7 @@ async function handleDelete(id: number) {
   }
   // 发起删除
   await deleteFile(id)
-  message.success(t('common.delSuccess'))
+  message.success('删除成功')
   // 刷新列表
   await handleRefresh()
 }
@@ -114,7 +114,7 @@ async function handleDeleteBatch() {
   // 发起批量删除
   await deleteFileList(checkedIds.value)
   checkedIds.value = []
-  message.success(t('common.delSuccess'))
+  message.success('删除成功')
   // 刷新列表
   await handleRefresh()
 }
@@ -124,7 +124,7 @@ onMounted(handleQuery)
 </script>
 
 <template>
-  <doc-alert title="上传下载" url="https://doc.iocoder.cn/file/" />
+  <DocAlert title="上传下载" url="https://doc.iocoder.cn/file/" />
   <!-- 搜索 -->
   <ContentWrap>
     <ElForm
@@ -209,13 +209,13 @@ onMounted(handleQuery)
             @click="handlePreview(row)"
           />
           <template v-else>
-            <ElLink type="primary" :underline="false" @click="handlePreview(row)">预览</ElLink>
+            <ElLink type="primary" underline="never" @click="handlePreview(row)">预览</ElLink>
             <ElLink
               class="ml-12px"
               type="primary"
               download
               :href="row.url"
-              :underline="false"
+              underline="never"
               target="_blank"
             >
               下载

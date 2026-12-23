@@ -4,11 +4,11 @@ import request from '@/config/axios'
 // 工资条发放记录 VO
 /** HRM 工资条发放记录 Response VO */
 export interface HrmSalarySlipSendRecordRespVO {
-  id?: number // 工资条发放记录编号
-  monthRecordId?: number // 月度工资表编号
-  employeeCount?: number // 工资条数量
-  sendEmployeeCount?: number // 发放数量
-  readCount?: number // 已查看数量
+  id?: number // 编号
+  monthRecordId?: number // 工资表编号
+  employeeCount?: number // 计薪人数
+  sendEmployeeCount?: number // 发薪人数
+  readCount?: number // 已读人数
   year?: number // 年份
   month?: number // 月份
   creator?: string // 创建人编号
@@ -18,12 +18,12 @@ export interface HrmSalarySlipSendRecordRespVO {
 
 // 工资条发送 Request VO
 /** HRM 工资条发放 Request VO */
-export interface SalarySlipSendReqVO {
-  monthRecordId: number // 月度工资表编号
-  hideEmpty: boolean // 是否隐藏空工资项
-  options: SalarySlipTemplateOptionVO[] // 本次发放的工资条模板项
+export interface HrmSalarySlipSendReqVO {
+  monthRecordId: number // 工资表编号
+  hideEmpty: boolean // 是否隐藏空值项
+  options: SalarySlipTemplateOptionVO[] // 工资条模板项列表
   all: boolean // 是否发放全部筛选结果
-  employeeIds?: number[] // 员工编号数组
+  employeeIds?: number[] // 员工编号列表
   search?: string // 员工姓名、工号或手机号
   deptId?: number // 部门编号
   sent?: boolean // 是否已发送
@@ -60,7 +60,7 @@ export interface HrmSalarySlipSendRecordPageReqVO extends PageParam {
 }
 
 /** 发送工资条 */
-export const sendSalarySlip = async (data: SalarySlipSendReqVO) => {
+export const sendSalarySlip = async (data: HrmSalarySlipSendReqVO) => {
   return await request.post<number>({ url: '/hrm/salary/slip-send-record/create', data })
 }
 

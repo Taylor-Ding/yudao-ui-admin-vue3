@@ -2,7 +2,7 @@
 <script lang="ts" setup>
 import type {
   DiyPagePropertyRespVO,
-  DiyPagePropertyUpdateRequestVO
+  DiyPagePropertyUpdateReqVO
 } from '@/api/mall/promotion/diy/page'
 import type { DiyTemplatePropertyRespVO } from '@/api/mall/promotion/diy/template'
 import type { DiyComponentLibrary } from '@/views/mall/promotion/diy/components'
@@ -24,6 +24,7 @@ defineOptions({ name: 'DiyTemplateDecorate' })
 const DIY_PAGE_INDEX_KEY = 'diy_page_index' // 无感刷新：记录当前编辑页面的 sessionStorage 标识
 
 const message = useMessage()
+const { t } = useI18n()
 const { currentRoute } = useRouter()
 const { delView } = useTagsViewStore()
 const reload = inject<() => void>('reload') // 布局提供的无感刷新
@@ -113,8 +114,8 @@ async function submitForm() {
       }
       // 提交页面属性
       // 情况二：提交当前正在编辑的页面
-      if (currentFormData.value?.name.includes(templateItems[i].name)) {
-        await updateDiyPageProperty(unref(currentFormData) as DiyPagePropertyUpdateRequestVO)
+      if (currentFormData.value && selectedTemplateItem.value === i) {
+        await updateDiyPageProperty(unref(currentFormData) as DiyPagePropertyUpdateReqVO)
         continue
       }
       // 情况三：提交页面编辑缓存
@@ -122,7 +123,7 @@ async function submitForm() {
         await updateDiyPageProperty(data!)
       }
     }
-    message.success('保存成功')
+    message.success(t('common.saveSuccess'))
   } finally {
     formLoading.value = false
   }

@@ -1,4 +1,5 @@
 import {
+  BpmAutoApproveType,
   BpmUserTaskApproveTypeEnum,
   BpmUserTaskApproveMethodEnum,
   BpmSimpleModeConditionTypeEnum,
@@ -43,14 +44,13 @@ export interface SimpleFlowNode {
   rejectHandler?: RejectHandler // 审批任务拒绝处理
   returnApproveMode?: BpmReturnApproveModeEnum // 退回后的审批方式
   assignEmptyHandler?: AssignEmptyHandler // 审批人为空的处理
-  // 审批节点的审批人与发起人相同时，对应的处理类型
-  assignStartUserHandlerType?: number
+  assignStartUserHandlerType?: number // 审批节点的审批人与发起人相同时，对应的处理类型
+  autoApprovalType?: number // 自动去重类型，参见 BpmAutoApproveType 枚举；为空时跟随流程设置
   taskCreateListener?: ListenerHandler // 创建任务监听器
   taskAssignListener?: ListenerHandler // 指派任务监听器
   taskCompleteListener?: ListenerHandler // 完成任务监听器
   conditionSetting?: ConditionSetting // 条件设置
-  // 活动的状态，用于前端节点状态展示
-  activityStatus?: number
+  activityStatus?: number // 活动的状态，用于前端节点状态展示
   delaySetting?: DelaySetting // 延迟设置
   routerGroups?: RouterSetting[] // 路由分支
   defaultFlowId?: string
@@ -66,8 +66,7 @@ export interface SimpleFlowNode {
  */
 export type RejectHandler = {
   type: BpmUserTaskRejectHandlerTypeEnum // 审批拒绝类型
-  // 退回节点 Id
-  returnNodeId?: string
+  returnNodeId?: string // 退回节点 Id
 }
 
 /**
@@ -77,10 +76,8 @@ export type TimeoutHandler = {
   enable: boolean // 是否开启超时处理
   type?: number // 超时执行的动作
   timeDuration?: string // 超时时间设置
-  // 执行动作是自动提醒, 最大提醒次数
-  maxRemindCount?: number
-  // 执行动作是自动跳转, 跳转的目标节点 Id
-  jumpNodeId?: string
+  maxRemindCount?: number // 执行动作是自动提醒, 最大提醒次数
+  jumpNodeId?: string // 执行动作是自动跳转, 跳转的目标节点 Id
 }
 
 /**
@@ -288,6 +285,18 @@ export const ASSIGN_START_USER_HANDLER_TYPES: DictDataVO[] = [
   { label: '自动跳过', value: 2 },
   { label: '转交给部门负责人审批', value: 3 }
 ]
+export const AUTO_APPROVAL_TYPES: DictDataVO[] = [
+  { label: '不自动通过', value: BpmAutoApproveType.NONE },
+  {
+    label: '仅审批一次，后续重复的审批节点均自动通过',
+    value: BpmAutoApproveType.APPROVE_ALL
+  },
+  { label: '仅针对连续审批的节点自动通过', value: BpmAutoApproveType.APPROVE_SEQUENT }
+] // 自动去重类型
+export const NODE_AUTO_APPROVAL_TYPES: DictDataVO[] = [
+  { label: '跟随流程设置', value: '' },
+  ...AUTO_APPROVAL_TYPES
+] // 审批节点的自动去重类型，空串表示跟随流程，保存时不写入节点
 
 export const COMPARISON_OPERATORS: DictDataVO[] = [
   {
@@ -414,8 +423,7 @@ export type TriggerSetting = {
  * HTTP 请求触发器结构定义
  */
 export type HttpRequestTriggerSetting = {
-  // 请求 URL
-  url: string
+  url: string // 请求 URL
   header?: HttpRequestParam[] // 请求头参数设置
   body?: HttpRequestParam[] // 请求体参数设置
   response?: Record<string, string>[] // 请求响应设置

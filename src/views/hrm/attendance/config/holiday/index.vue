@@ -13,7 +13,6 @@ import AttendanceHolidayForm from './modules/attendance-holiday-form.vue'
 defineOptions({ name: 'HrmAttendanceHoliday' })
 
 const message = useMessage() // 消息弹窗
-const { t } = useI18n() // 国际化
 
 const loading = ref(true) // 列表的加载中
 const total = ref(0) // 列表的总数
@@ -73,7 +72,7 @@ async function handleDelete(id?: number) {
   }
   // 发起删除
   await deleteAttendanceHoliday(id)
-  message.success(t('common.delSuccess'))
+  message.success('删除成功')
   // 刷新列表
   await handleRefresh()
 }
@@ -83,7 +82,7 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <doc-alert title="【考勤】考勤管理" url="https://doc.iocoder.cn/hrm/attendance/" />
+  <DocAlert title="【考勤】考勤管理" url="https://doc.iocoder.cn/hrm/attendance/" />
 
   <ContentWrap>
     <!-- 搜索工作栏 -->
@@ -143,7 +142,7 @@ onMounted(handleRefresh)
       </ElTableColumn>
       <ElTableColumn label="日期类型" align="center" prop="type" width="140">
         <template #default="scope">
-          <dict-tag :type="DICT_TYPE.HRM_ATTENDANCE_HOLIDAY_TYPE" :value="scope.row.type" />
+          <DictTag :type="DICT_TYPE.HRM_ATTENDANCE_HOLIDAY_TYPE" :value="scope.row.type" />
         </template>
       </ElTableColumn>
       <ElTableColumn

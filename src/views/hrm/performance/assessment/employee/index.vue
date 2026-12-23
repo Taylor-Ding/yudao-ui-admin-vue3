@@ -18,7 +18,6 @@ import { formatHrmPerformanceCycleType } from '@/views/hrm/utils'
 defineOptions({ name: 'HrmPerformanceAssessmentEmployee' })
 
 const message = useMessage() // 消息弹窗
-const { t } = useI18n() // 国际化
 const route = useRoute() // 当前路由
 const { currentRoute, push } = useRouter() // 路由操作
 const { delView } = useTagsViewStore() // 页签操作
@@ -111,7 +110,7 @@ async function handleDelete(ids: number[]) {
   }
   // 发起删除
   await deletePerformanceArchiveRecords(ids)
-  message.success(t('common.delSuccess'))
+  message.success('删除成功')
   // 刷新列表
   await handleRefresh()
   if (!total.value) {
@@ -129,7 +128,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <doc-alert
+  <DocAlert
     title="【绩效】绩效考核、绩效档案"
     url="https://doc.iocoder.cn/hrm/performance/assessment/"
   />
@@ -158,7 +157,7 @@ onMounted(() => {
       <ElDescriptionsItem label="职位">{{ employee.postName }}</ElDescriptionsItem>
       <ElDescriptionsItem label="工号">{{ employee.jobNumber }}</ElDescriptionsItem>
       <ElDescriptionsItem label="聘用形式">
-        <dict-tag
+        <DictTag
           v-if="employee.employeeType != null"
           :type="DICT_TYPE.HRM_EMPLOYEE_TYPE"
           :value="employee.employeeType"
@@ -168,7 +167,7 @@ onMounted(() => {
   </ContentWrap>
 
   <ContentWrap>
-    <ElForm :model="queryParams" :inline="true" label-width="68px">
+    <ElForm class="-mb-15px" :model="queryParams" :inline="true" label-width="68px">
       <ElFormItem label="考核计划">
         <PerformanceArchivePlanSelect
           v-model="queryParams.planId"
@@ -183,7 +182,9 @@ onMounted(() => {
         <ElButton @click="handleReset"><Icon icon="ep:refresh" class="mr-5px" /> 重置</ElButton>
       </ElFormItem>
     </ElForm>
+  </ContentWrap>
 
+  <ContentWrap>
     <ElTable v-loading="loading" :data="list" @selection-change="handleSelectionChange">
       <ElTableColumn type="selection" width="46" />
       <ElTableColumn label="考核方案名称" prop="name" min-width="180" show-overflow-tooltip>

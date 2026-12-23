@@ -11,7 +11,6 @@ import OaPlanForm from './modules/oa-plan-form.vue'
 
 defineOptions({ name: 'OaPlanList' })
 
-const { t } = useI18n() // 国际化
 const message = useMessage() // 消息弹窗
 const loading = ref(true) // 列表加载中
 const list = ref<OaPlanRespVO[]>([]) // 工作计划列表
@@ -66,7 +65,7 @@ async function handleDelete(id: number) {
   }
   // 发起删除
   await deletePlan(id)
-  message.success(t('common.delSuccess'))
+  message.success('删除成功')
   // 刷新列表
   await handleRefresh()
 }
@@ -76,7 +75,7 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <doc-alert
+  <DocAlert
     title="【协作】日程、任务、计划与汇报"
     url="https://doc.iocoder.cn/oa/collaboration/work/"
   />
@@ -164,12 +163,12 @@ onMounted(handleRefresh)
       <ElTableColumn label="标签" prop="label" width="120" show-overflow-tooltip />
       <ElTableColumn label="类型" prop="type" width="90">
         <template #default="scope">
-          <dict-tag :type="DICT_TYPE.OA_PLAN_TYPE" :value="scope.row.type ?? ''" />
+          <DictTag :type="DICT_TYPE.OA_PLAN_TYPE" :value="scope.row.type ?? ''" />
         </template>
       </ElTableColumn>
       <ElTableColumn label="状态" prop="status" width="90">
         <template #default="scope">
-          <dict-tag :type="DICT_TYPE.OA_PLAN_STATUS" :value="scope.row.status" />
+          <DictTag :type="DICT_TYPE.OA_PLAN_STATUS" :value="scope.row.status" />
         </template>
       </ElTableColumn>
       <ElTableColumn

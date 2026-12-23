@@ -13,7 +13,6 @@ import { UserSelect } from '@/views/system/user/components'
 defineOptions({ name: 'AiMusicManager' })
 
 const message = useMessage()
-const { t } = useI18n()
 
 const loading = ref(true)
 const list = ref<AiMusicRespVO[]>([])
@@ -64,7 +63,7 @@ async function handlePublicStatus(row: AiMusicRespVO) {
     return
   }
   await updateMusic({ id: row.id, publicStatus })
-  message.success(t('common.updateSuccess'))
+  message.success('操作成功')
   await handleRefresh()
 }
 
@@ -239,7 +238,7 @@ onDeactivated(stopPlay)
               </div>
               <ElPopover v-if="row.lyric" placement="right" :width="360" trigger="click">
                 <template #reference>
-                  <ElLink type="primary" :underline="false" class="!text-12px"> 查看歌词 </ElLink>
+                  <ElLink type="primary" underline="never" class="!text-12px"> 查看歌词 </ElLink>
                 </template>
                 <div class="max-h-360px overflow-y-auto whitespace-pre-wrap text-13px leading-20px">
                   {{ row.lyric }}

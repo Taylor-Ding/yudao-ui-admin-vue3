@@ -18,7 +18,6 @@ import ChannelForm from './modules/form.vue'
 defineOptions({ name: 'AiChannelMy' })
 
 const message = useMessage()
-const { t } = useI18n()
 
 const loading = ref(true)
 const list = ref<AiChannelRespVO[]>([])
@@ -88,7 +87,7 @@ async function handleStatusChange(row: AiChannelRespVO) {
     row.status = enable ? CommonStatusEnum.DISABLE : CommonStatusEnum.ENABLE
     return
   }
-  message.success(t('common.updateSuccess'))
+  message.success('操作成功')
   await handleRefresh()
 }
 
@@ -100,7 +99,7 @@ async function handleDelete(row: AiChannelRespVO) {
     return
   }
   await deleteChannelMy(row.id!)
-  message.success(t('common.delSuccess'))
+  message.success('删除成功')
   await handleRefresh()
 }
 
@@ -173,7 +172,7 @@ onMounted(handleRefresh)
       <ElTableColumn label="渠道名称" align="center" prop="name" min-width="140" />
       <ElTableColumn label="渠道类型" align="center" prop="type" width="100">
         <template #default="scope">
-          <dict-tag :type="DICT_TYPE.AI_CHANNEL_TYPE" :value="scope.row.type" />
+          <DictTag :type="DICT_TYPE.AI_CHANNEL_TYPE" :value="scope.row.type" />
         </template>
       </ElTableColumn>
       <ElTableColumn label="状态" align="center" prop="status" width="90">

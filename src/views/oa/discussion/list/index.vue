@@ -70,7 +70,7 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <doc-alert
+  <DocAlert
     title="【协作】公告、讨论、通讯录与笔记"
     url="https://doc.iocoder.cn/oa/collaboration/communication/"
   />
@@ -126,14 +126,14 @@ onMounted(handleRefresh)
     <ElTable v-loading="loading" :data="list" @sort-change="handleSortChange">
       <ElTableColumn label="标题" prop="title" min-width="220" show-overflow-tooltip>
         <template #default="scope">
-          <ElLink type="primary" :underline="false" @click="handleDetail(scope.row.id)">
+          <ElLink type="primary" underline="never" @click="handleDetail(scope.row.id)">
             {{ scope.row.title }}
           </ElLink>
         </template>
       </ElTableColumn>
       <ElTableColumn label="类型" prop="type" width="90" sortable="custom">
         <template #default="scope">
-          <dict-tag :type="DICT_TYPE.OA_DISCUSSION_TYPE" :value="scope.row.type ?? ''" />
+          <DictTag :type="DICT_TYPE.OA_DISCUSSION_TYPE" :value="scope.row.type ?? ''" />
         </template>
       </ElTableColumn>
       <ElTableColumn label="发布人" prop="userName" width="120" />

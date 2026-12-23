@@ -55,7 +55,7 @@ const emit = defineEmits<{
           >
             {{ scope.row.currentStage?.name }}
           </span>
-          <dict-tag
+          <DictTag
             v-else
             :type="DICT_TYPE.HRM_PERFORMANCE_STAGE_STATUS"
             :value="scope.row.stageType ?? 0"
@@ -126,7 +126,7 @@ const emit = defineEmits<{
         <template #default="scope">
           {{ scope.row.employeeName }}
           <span class="ml-6px text-12px text-[var(--el-text-color-secondary)]">
-            {{ scope.row.jobNumber || '' }}
+            {{ scope.row.jobNumber }}
           </span>
         </template>
       </ElTableColumn>
@@ -143,7 +143,7 @@ const emit = defineEmits<{
           >
             {{ scope.row.currentStage?.name || '待处理' }}
           </span>
-          <dict-tag
+          <DictTag
             v-else
             :type="DICT_TYPE.HRM_PERFORMANCE_STAGE_STATUS"
             :value="scope.row.stageType ?? 0"

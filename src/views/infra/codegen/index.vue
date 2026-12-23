@@ -79,7 +79,7 @@ async function handleDelete(id: number) {
   }
   // 发起删除
   await deleteCodegenTable(id)
-  message.success(t('common.delSuccess'))
+  message.success('删除成功')
   // 刷新列表
   await handleRefresh()
 }
@@ -99,7 +99,7 @@ async function handleDeleteBatch() {
   // 发起批量删除
   await deleteCodegenTableList(checkedIds.value)
   checkedIds.value = []
-  message.success(t('common.delSuccess'))
+  message.success('删除成功')
   // 刷新列表
   await handleRefresh()
 }
@@ -139,10 +139,10 @@ onMounted(async () => {
 </script>
 
 <template>
-  <doc-alert title="代码生成（单表）" url="https://doc.iocoder.cn/new-feature/" />
-  <doc-alert title="代码生成（树表）" url="https://doc.iocoder.cn/new-feature/tree/" />
-  <doc-alert title="代码生成（主子表）" url="https://doc.iocoder.cn/new-feature/master-sub/" />
-  <doc-alert title="单元测试" url="https://doc.iocoder.cn/unit-test/" />
+  <DocAlert title="代码生成（单表）" url="https://doc.iocoder.cn/new-feature/" />
+  <DocAlert title="代码生成（树表）" url="https://doc.iocoder.cn/new-feature/tree/" />
+  <DocAlert title="代码生成（主子表）" url="https://doc.iocoder.cn/new-feature/master-sub/" />
+  <DocAlert title="单元测试" url="https://doc.iocoder.cn/unit-test/" />
 
   <!-- 搜索 -->
   <ContentWrap>

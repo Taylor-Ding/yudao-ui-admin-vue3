@@ -133,11 +133,10 @@ async function submitForm() {
     // 提交请求
     if (formData.id) {
       await updateClosingTemplate(data)
-      message.success('修改成功')
     } else {
       await createClosingTemplate(data)
-      message.success('新增成功')
     }
+    message.success('操作成功')
     dialogVisible.value = false
     emit('success')
   } finally {

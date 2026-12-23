@@ -42,6 +42,7 @@ const props = defineProps<{
 }>()
 const emit = defineEmits<{ success: [] }>()
 const message = useMessage()
+const { t } = useI18n()
 const dialogVisible = ref(false)
 const submitting = ref(false)
 const formRef = ref<FormInstance>()
@@ -55,7 +56,10 @@ const closingSubjects = computed(() =>
 const formData = reactive<ProfitLossSettingsFormData>(createDefaultForm())
 const formRules = reactive<FormRules>({
   voucherWordId: [{ required: true, message: '凭证字不能为空', trigger: 'change' }],
-  digest: [{ required: true, message: '凭证摘要不能为空', trigger: 'blur' }],
+  digest: [
+    { required: true, message: '凭证摘要不能为空', trigger: 'blur' },
+    { max: 500, message: '凭证摘要长度不能超过 500 个字符', trigger: 'blur' }
+  ],
   voucherType: [{ required: true, message: '凭证分类不能为空', trigger: 'change' }],
   priorYearAdjustmentSubjectId: [
     { required: true, message: '以前年度损益调整科目不能为空', trigger: 'change' }
@@ -134,7 +138,7 @@ async function submitForm() {
   try {
     // 提交请求
     await saveProfitLossSettings(data)
-    message.success('保存成功')
+    message.success(t('common.saveSuccess'))
     dialogVisible.value = false
     emit('success')
   } finally {

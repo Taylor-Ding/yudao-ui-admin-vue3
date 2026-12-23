@@ -13,7 +13,6 @@ import FmsCurrencyForm from './modules/form.vue'
 defineOptions({ name: 'FmsCurrency' })
 
 const message = useMessage()
-const { t } = useI18n()
 const fmsStore = useFmsStore()
 
 const accountSetId = computed(() => fmsStore.getAccountSetId)
@@ -56,7 +55,7 @@ async function handleDelete(row: FmsCurrencyRespVO) {
   }
   // 发起删除
   await deleteCurrency(accountSetId.value, row.id)
-  message.success(t('common.delSuccess'))
+  message.success('删除成功')
   // 刷新列表
   await handleRefresh()
 }
@@ -68,7 +67,7 @@ onMounted(handleRefresh)
 </script>
 
 <template>
-  <doc-alert
+  <DocAlert
     title="【设置】币别、科目、辅助核算、初始余额"
     url="https://doc.iocoder.cn/fms/config/accounting/"
   />
@@ -101,7 +100,7 @@ onMounted(handleRefresh)
       </ElTableColumn>
       <ElTableColumn label="本位币" align="center" width="130">
         <template #default="scope">
-          <dict-tag :type="DICT_TYPE.INFRA_BOOLEAN_STRING" :value="scope.row.standard" />
+          <DictTag :type="DICT_TYPE.INFRA_BOOLEAN_STRING" :value="scope.row.standard" />
         </template>
       </ElTableColumn>
       <ElTableColumn

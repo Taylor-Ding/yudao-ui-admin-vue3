@@ -15,7 +15,6 @@ import ConfigForm from './modules/form.vue'
 defineOptions({ name: 'InfraConfig' })
 
 const message = useMessage()
-const { t } = useI18n()
 
 const loading = ref(true)
 const total = ref(0)
@@ -71,7 +70,7 @@ async function handleDelete(id: number) {
   }
   // 发起删除
   await deleteConfig(id)
-  message.success(t('common.delSuccess'))
+  message.success('删除成功')
   // 刷新列表
   await handleRefresh()
 }
@@ -91,7 +90,7 @@ async function handleDeleteBatch() {
   // 发起批量删除
   await deleteConfigList(checkedIds.value)
   checkedIds.value = []
-  message.success(t('common.delSuccess'))
+  message.success('删除成功')
   // 刷新列表
   await handleRefresh()
 }
@@ -118,7 +117,7 @@ onMounted(handleQuery)
 </script>
 
 <template>
-  <doc-alert title="配置中心" url="https://doc.iocoder.cn/config-center/" />
+  <DocAlert title="配置中心" url="https://doc.iocoder.cn/config-center/" />
 
   <!-- 搜索 -->
   <ContentWrap>
@@ -212,12 +211,12 @@ onMounted(handleQuery)
       <ElTableColumn label="参数键值" align="center" prop="value" />
       <ElTableColumn label="是否可见" align="center" prop="visible">
         <template #default="scope">
-          <dict-tag :type="DICT_TYPE.INFRA_BOOLEAN_STRING" :value="scope.row.visible" />
+          <DictTag :type="DICT_TYPE.INFRA_BOOLEAN_STRING" :value="scope.row.visible" />
         </template>
       </ElTableColumn>
       <ElTableColumn label="系统内置" align="center" prop="type">
         <template #default="scope">
-          <dict-tag :type="DICT_TYPE.INFRA_CONFIG_TYPE" :value="scope.row.type" />
+          <DictTag :type="DICT_TYPE.INFRA_CONFIG_TYPE" :value="scope.row.type" />
         </template>
       </ElTableColumn>
       <ElTableColumn label="备注" align="center" prop="remark" :show-overflow-tooltip="true" />

@@ -166,11 +166,10 @@ async function submitForm() {
 
   if (replyForm.value.id !== undefined) {
     await updateAutoReply(data)
-    message.success('修改成功')
   } else {
     await createAutoReply(data)
-    message.success('新增成功')
   }
+  message.success('操作成功')
 
   showDialog.value = false
   await handleRefresh()

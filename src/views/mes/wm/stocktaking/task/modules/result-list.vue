@@ -31,7 +31,6 @@ const props = defineProps<{
   formType?: string
 }>()
 
-const { t } = useI18n()
 const message = useMessage()
 
 const isReadOnly = computed(() => props.formType === 'detail')
@@ -75,14 +74,14 @@ async function handleDelete(id: number) {
   }
   // 发起删除
   await deleteStockTakingResult(id)
-  message.success(t('common.delSuccess'))
+  message.success('删除成功')
   // 刷新列表
   await handleRefresh()
 }
 
 const dialogVisible = ref(false)
+const title = computed(() => `${dialogFormType.value === 'update' ? '编辑' : '新增'}盘点结果`)
 const formLoading = ref(false)
-const title = computed(() => (dialogFormType.value === 'update' ? '编辑盘点结果' : '新增盘点结果'))
 const dialogFormType = ref('') // 表单的类型：create - 新增；update - 修改
 const taskLineList = ref<MesWmStockTakingTaskLineRespVO[]>([])
 const defaultData: Partial<MesWmStockTakingTaskResultRespVO> = {
@@ -156,11 +155,10 @@ async function submitForm() {
     } as MesWmStockTakingTaskResultSaveReqVO
     if (dialogFormType.value === 'create') {
       await createStockTakingResult(data)
-      message.success(t('common.createSuccess'))
     } else {
       await updateStockTakingResult(data)
-      message.success(t('common.updateSuccess'))
     }
+    message.success('操作成功')
     dialogVisible.value = false
     await handleRefresh()
   } finally {

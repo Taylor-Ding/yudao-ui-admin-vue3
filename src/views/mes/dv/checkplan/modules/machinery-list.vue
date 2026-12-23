@@ -72,7 +72,7 @@ async function submitForm() {
     // 提交请求
     const data = formData.value as MesDvCheckPlanMachinerySaveReqVO
     await createCheckPlanMachinery(data)
-    message.success(t('common.createSuccess'))
+    message.success('操作成功')
     dialogVisible.value = false
     // 刷新列表
     await handleRefresh()

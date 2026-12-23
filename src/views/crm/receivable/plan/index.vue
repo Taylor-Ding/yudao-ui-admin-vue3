@@ -21,7 +21,6 @@ import { ReceivablePlanForm } from './components'
 defineOptions({ name: 'CrmReceivablePlan' })
 
 const message = useMessage()
-const { t } = useI18n()
 const { push } = useRouter()
 
 const loading = ref(true)
@@ -102,7 +101,7 @@ async function handleDelete(id: number) {
   }
   // 发起删除
   await deleteReceivablePlan(id)
-  message.success(t('common.delSuccess'))
+  message.success('删除成功')
   // 刷新列表
   await handleRefresh()
 }
@@ -199,7 +198,7 @@ onMounted(handleRefresh)
       <ElTableColumn align="center" fixed="left" label="客户名称" prop="customerName" width="150">
         <template #default="scope">
           <ElLink
-            :underline="false"
+            underline="never"
             type="primary"
             @click="handleCustomerDetail(scope.row.customerId)"
           >
@@ -210,7 +209,7 @@ onMounted(handleRefresh)
       <ElTableColumn align="center" label="合同编号" prop="contractNo" width="200px" />
       <ElTableColumn align="center" label="期数" prop="period">
         <template #default="scope">
-          <ElLink :underline="false" type="primary" @click="handleDetail(scope.row.id)">
+          <ElLink underline="never" type="primary" @click="handleDetail(scope.row.id)">
             {{ scope.row.period }}
           </ElLink>
         </template>
