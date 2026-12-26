@@ -9,6 +9,7 @@ import type { AjExcelParamConfig, AjExcelViewConfig } from '../../components/vie
 
 import { getSimpleDictTypeList } from '@/api/system/dict/type'
 import { AJ_EXCEL_PARAM_TYPE } from '@/utils/constants'
+import { buildStatusOptions } from '@/utils/format'
 import { AJ_EXCEL_PAGE_ORIENTATION, AJ_EXCEL_PAGE_SIZES } from '@/views/report/ajreport/utils'
 
 defineOptions({ name: 'AjExcelViewConfigDialog' })
@@ -104,6 +105,8 @@ watch(
   { immediate: true }
 )
 
+const dictTypeOptions = computed(() => buildStatusOptions(dictTypes.value))
+
 /** 固定选项文本转成选项：每行「值=显示名」，没有等号时显示名同值 */
 function parseOptions(text: string) {
   return text
@@ -113,7 +116,10 @@ function parseOptions(text: string) {
     .map((line) => {
       const index = line.indexOf('=')
       const value = index < 0 ? line : line.slice(0, index).trim()
-      return { value, label: index < 0 ? line : line.slice(index + 1).trim() || value }
+      return {
+        value,
+        label: index < 0 ? line : line.slice(index + 1).trim() || value
+      }
     })
 }
 
@@ -269,10 +275,11 @@ function confirm() {
               filterable
             >
               <ElOption
-                v-for="dictType in dictTypes"
+                v-for="dictType in dictTypeOptions"
                 :key="dictType.type"
                 :label="dictType.name + '（' + dictType.type + '）'"
                 :value="dictType.type"
+                :disabled="dictType.disabled"
               />
             </ElSelect>
             <ElInput

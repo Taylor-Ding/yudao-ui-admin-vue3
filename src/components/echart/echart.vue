@@ -37,8 +37,7 @@ const darkMode = computed(() => {
   return echartTheme
 })
 
-/** ECharts 内置主题：暗色 'dark'、浅色 'default'；指定了固定主题时用固定主题 */
-const echartThemeName = computed(() => props.theme ?? (unref(isDark) ? 'dark' : 'default'))
+const echartThemeName = computed(() => props.theme ?? (unref(isDark) ? 'dark' : 'default')) // ECharts 内置主题：暗色 'dark'、浅色 'default'；指定了固定主题时用固定主题
 
 // 浅拷贝后再设置 darkMode，不原地修改父组件传入的 options；固定主题时不注入 darkMode
 // 背景默认透明，调用方设置了背景时以调用方为准
@@ -216,7 +215,11 @@ function recordOption(option: EChartsOption, replace: boolean) {
 
 function getMergedOption({ base, timeline, media }: MergedOption) {
   if (timeline?.length || media?.length) {
-    return { baseOption: base, options: timeline, media } as EChartsOption
+    return {
+      baseOption: base,
+      options: timeline,
+      media
+    } as EChartsOption
   }
   return base as EChartsOption
 }

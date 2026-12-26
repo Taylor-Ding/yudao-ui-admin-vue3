@@ -151,8 +151,7 @@ let unmounted = false // 页面已离开：打印请求返回后不再创建 ifr
 const currentReportCode = computed(
   () => props.reportCode || (route.query.reportCode as string | undefined) || ''
 )
-/** 分享场景由令牌决定报表，没有 reportCode，也要显示导出按钮 */
-const canExport = computed(() => !!props.shareToken || !!currentReportCode.value)
+const canExport = computed(() => !!props.shareToken || !!currentReportCode.value) // 分享场景由令牌决定报表，没有 reportCode，也要显示导出按钮
 // 当前查看的报表：管理端为报表编码；匿名分享的报表由分享页按分享编码决定，同一查看器内不变，
 // 访问令牌续期（换新令牌）不算换报表，不清导出依据
 const viewIdentity = computed(() =>
@@ -335,7 +334,11 @@ function renderForm(
     name,
     children: Object.entries(params ?? {}).map(([paramName, value]) => {
       const config = viewConfig?.params?.[name]?.[paramName]
-      return { name: paramName, value: toFormValue(value, config), config }
+      return {
+        name: paramName,
+        value: toFormValue(value, config),
+        config
+      }
     })
   }))
 }
@@ -602,7 +605,10 @@ async function encodeBrowserXlsx(): Promise<{ blob: Blob; warnings: string[] } |
     return null
   }
   assertCurrent()
-  return { blob: new Blob([bytes], { type: XLSX_MIME_TYPE }), warnings }
+  return {
+    blob: new Blob([bytes], { type: XLSX_MIME_TYPE }),
+    warnings
+  }
 }
 
 /**

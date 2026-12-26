@@ -3,14 +3,12 @@
 import type { FormInstance, FormRules } from 'element-plus'
 
 import type { CrmBusinessRespVO, CrmBusinessSaveReqVO } from '@/api/crm/business'
-import type { CrmBusinessStatusRespVO } from '@/api/crm/business/status'
-import type { CrmCustomerRespVO } from '@/api/crm/customer'
 
 import { createBusiness, getBusiness, updateBusiness } from '@/api/crm/business'
-import { getSimpleBusinessStatusTypeList } from '@/api/crm/business/status'
-import { getSimpleCustomerList } from '@/api/crm/customer'
 import { formatYuan, multiplyAmount, percentToRatio } from '@/utils'
 import { getCurrentUserId } from '@/utils/auth'
+import { BusinessStatusTypeSelect } from '@/views/crm/business/status/components'
+import { CustomerSelect } from '@/views/crm/customer/components'
 import { UserSelect } from '@/views/system/user/components'
 
 import BusinessProductForm from './product-form.vue'
@@ -57,8 +55,6 @@ const formRules = reactive<FormRules>({
   discountPercent: [{ required: true, message: '整单折扣不能为空', trigger: 'blur' }]
 })
 const formRef = ref<FormInstance>()
-const statusTypeList = ref<CrmBusinessStatusRespVO[]>([])
-const customerList = ref<CrmCustomerRespVO[]>([])
 const subTabsName = ref('product') // 子表 tab
 const productFormRef = ref<InstanceType<typeof BusinessProductForm>>()
 
@@ -112,8 +108,6 @@ async function open(id?: number, customerId?: number, contactId?: number) {
       formData.value.contactId = contactId
     }
   }
-  customerList.value = await getSimpleCustomerList()
-  statusTypeList.value = await getSimpleBusinessStatusTypeList()
   // 新增时默认负责人为当前用户
   if (!formData.value.id) {
     formData.value.ownerUserId = getCurrentUserId()
@@ -185,39 +179,25 @@ defineExpose({ open })
         </ElCol>
         <ElCol :span="8">
           <ElFormItem label="客户名称" prop="customerId">
-            <ElSelect
+            <CustomerSelect
               :disabled="formData.customerDefault"
               v-model="formData.customerId"
               placeholder="请选择客户"
               class="w-1/1"
-            >
-              <ElOption
-                v-for="item in customerList"
-                :key="item.id"
-                :label="item.name"
-                :value="item.id"
-              />
-            </ElSelect>
+            />
           </ElFormItem>
         </ElCol>
       </ElRow>
       <ElRow>
         <ElCol :span="8">
           <ElFormItem label="商机状态组" prop="statusTypeId">
-            <ElSelect
+            <BusinessStatusTypeSelect
               v-model="formData.statusTypeId"
               placeholder="请选择商机状态组"
               clearable
               class="w-1/1"
               :disabled="!!formData.id"
-            >
-              <ElOption
-                v-for="item in statusTypeList"
-                :key="item.id!"
-                :label="item.name"
-                :value="item.id!"
-              />
-            </ElSelect>
+            />
           </ElFormItem>
         </ElCol>
         <ElCol :span="8">

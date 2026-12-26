@@ -482,7 +482,6 @@ const groupMembers = computed<GroupMemberLite[]>(() => {
   })
 }) // 从 groupStore 读当前激活群的成员（切会话时由 MessagePanel 预拉）
 
-/** 当前用户是否能 @ 全员；群主 + 管理员都允许（对齐微信 PC：admin 也能 @ 所有人） */
 const canAtAll = computed<boolean>(() => {
   const conversation = conversationStore.activeConversation
   if (!conversation || conversation.type !== ImConversationType.GROUP) {
@@ -500,7 +499,7 @@ const canAtAll = computed<boolean>(() => {
     return true
   }
   return group.members?.find((member) => member.userId === myId)?.role === ImGroupMemberRole.ADMIN
-})
+}) // 当前用户是否能 @ 全员；群主 + 管理员都允许（对齐微信 PC：admin 也能 @ 所有人）
 
 const mentionVisible = ref(false)
 const mentionSearchText = ref('')
@@ -689,7 +688,10 @@ function prepareMediaUpload(): { conversation: Conversation; quote?: QuoteMessag
   if (!conversation) {
     return undefined
   }
-  return { conversation, quote: consumeReply() }
+  return {
+    conversation,
+    quote: consumeReply()
+  }
 }
 
 /** 上传并发送 IMAGE 消息（占位 + 进度 + 真实 url ack 由 useMediaUploader 处理） */
@@ -864,7 +866,10 @@ async function probeVideoFile(file: File): Promise<VideoProbe> {
     } catch (e) {
       console.warn('[IM] 视频封面截取失败', e)
     }
-    return { ...meta, cover }
+    return {
+      ...meta,
+      cover
+    }
   } finally {
     // 3. 显式释放 video 资源
     // 3.1 revoke 本地 objectUrl
@@ -938,7 +943,9 @@ async function uploadAndSendVideo(file: File) {
       )) as { data?: string }
     } catch (e) {
       console.warn('[IM] 视频本体上传失败', e)
-      return { data: undefined }
+      return {
+        data: undefined
+      }
     }
   })()
   // 2.2 probe 拿元信息 + 封面 blob：解码失败降级为空 probe，不阻断视频上传
@@ -961,10 +968,16 @@ async function uploadAndSendVideo(file: File) {
         new File([probe.cover], `cover-${Date.now()}.jpg`, { type: 'image/jpeg' })
       )
       const coverUrl = ((await updateFile(coverForm)) as { data?: string })?.data || undefined
-      return { probe, coverUrl }
+      return {
+        probe,
+        coverUrl
+      }
     } catch (e) {
       console.warn('[IM] 视频封面上传失败', e)
-      return { probe, coverUrl: undefined as string | undefined }
+      return {
+        probe,
+        coverUrl: undefined as string | undefined
+      }
     }
   })
 
